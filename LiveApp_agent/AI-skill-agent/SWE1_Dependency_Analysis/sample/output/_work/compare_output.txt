@@ -1,0 +1,12 @@
+P (pre-filled, not T.B.D) = 8; P1 (same target set, kept) = 1; P2 (target set changed) = 7; check P = P1 + P2: True
+
+| Scenario | Before (IDs) | After (IDs) | Kind |
+| --- | --- | --- | --- |
+| LD_GuardianAlert_UC_001_SC_MAIN_001 | LD_NFR_PERFORMANCE_001 | LD_LivePrecheck_UC_001_SC_MAIN_001; LD_NFR_PERFORMANCE_001 | missing link added |
+| LD_GuardianAlert_UC_001_SC_MAIN_002 | LD_NFR_PERFORMANCE_001 | LD_LivePrecheck_UC_001_SC_MAIN_001; LD_NFR_PERFORMANCE_001 | missing link added |
+| LD_GuardianAlert_UC_001_SC_ALTERNATE_001 | LD_GuardianAlert_UC_001_SC_MAIN_001 | LD_GuardianAlert_UC_001_SC_MAIN_001; LD_LivePrecheck_UC_001_SC_MAIN_001 | missing link added |
+| LD_GuardianAlert_UC_001_SC_EDGE_001 | None | LD_LivePrecheck_UC_001_SC_MAIN_001 | missing link added |
+| LD_GuardianAlert_UC_001_SC_EXCEPTION_001 | None | LD_LivePrecheck_UC_001_SC_MAIN_001 | missing link added |
+| LD_MandatoryPhrase_UC_001_SC_MAIN_001 | None | LD_LivePrecheck_UC_001_SC_MAIN_001 | missing link added |
+| LD_LivePrecheck_UC_001_SC_ALTERNATE_002 | LD_LivePrecheck_UC_001_SC_MAIN_001 | LD_LivePrecheck_UC_001_SC_ALTERNATE_001; LD_NFR_PERFORMANCE_003 | retargeted |
+exit=0

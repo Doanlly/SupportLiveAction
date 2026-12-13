@@ -1,0 +1,4 @@
+SYNTHETIC FIXTURE (SWE4_UnitTest_Generator smoke test) - NOT real Gradle output.
+build/test-results/test/TEST-*.xml and build/reports/kover/report.xml were written by hand in the exact
+format Gradle (JUnit Platform) and Kover emit, so build_report.py / verify_report.py can be exercised
+without a Gradle wrapper. Numbers are invented; never use them as evidence for the real matcher module.

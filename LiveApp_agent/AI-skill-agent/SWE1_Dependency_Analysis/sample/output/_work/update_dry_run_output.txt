@@ -1,0 +1,4 @@
+  LD_SWE1_LiveGuardian_SRS.md: 6 dong Dependency doi
+  LD_SWE1_LiveSessionLifecycle_SRS.md: 4 dong Dependency doi
+OK update 11/11 dong 'Dependency' trong 2 file (dry-run, khong ghi)
+exit=0

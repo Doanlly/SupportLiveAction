@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+*.pyc
+
+# Output generation (không commit — digest/log vùng đệm)
+output/

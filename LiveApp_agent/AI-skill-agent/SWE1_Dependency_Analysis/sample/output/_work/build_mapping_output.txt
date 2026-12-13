@@ -1,0 +1,2 @@
+[build-mapping] 11 entr(y/ies) -> sample/output/_work/mapping.json; next: update_dependency_field.py --mapping sample/output/_work/mapping.json
+exit=0

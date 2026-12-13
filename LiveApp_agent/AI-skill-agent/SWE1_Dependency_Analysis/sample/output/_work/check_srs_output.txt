@@ -1,0 +1,29 @@
+$ check_srs.py <both outputs> --known-ids known_ids.txt
+== LD_SWE1_LiveGuardian_SRS.md: 0 error(s), 0 warning(s)
+== LD_SWE1_LiveSessionLifecycle_SRS.md: 0 error(s), 0 warning(s)
+exit=0
+
+$ check_srs.py <both outputs> --known-ids known_ids.txt --strict
+== LD_SWE1_LiveGuardian_SRS.md: 0 error(s), 0 warning(s)
+== LD_SWE1_LiveSessionLifecycle_SRS.md: 0 error(s), 0 warning(s)
+exit=0
+
+$ check_srs.py LD_SWE1_LiveGuardian_SRS.md (WITHOUT --known-ids)
+== LD_SWE1_LiveGuardian_SRS.md: 0 error(s), 6 warning(s)
+  [W] L150 W-DEP: cited ID LD_LivePrecheck_UC_001_SC_MAIN_001 not found in this file or --known-ids
+  [W] L178 W-DEP: cited ID LD_LivePrecheck_UC_001_SC_MAIN_001 not found in this file or --known-ids
+  [W] L207 W-DEP: cited ID LD_LivePrecheck_UC_001_SC_MAIN_001 not found in this file or --known-ids
+  [W] L236 W-DEP: cited ID LD_LivePrecheck_UC_001_SC_MAIN_001 not found in this file or --known-ids
+  [W] L265 W-DEP: cited ID LD_LivePrecheck_UC_001_SC_MAIN_001 not found in this file or --known-ids
+  [W] L303 W-DEP: cited ID LD_LivePrecheck_UC_001_SC_MAIN_001 not found in this file or --known-ids
+exit=0
+
+$ check_srs.py LD_SWE1_LiveSessionLifecycle_SRS.md (WITHOUT --known-ids)
+== LD_SWE1_LiveSessionLifecycle_SRS.md: 0 error(s), 1 warning(s)
+  [W] L261 W-DEP: cited ID LD_GuardianAlert_UC_001_SC_EXCEPTION_001 not found in this file or --known-ids
+exit=0
+
+$ check_srs.py <both inputs> (raw, before)
+== LD_SWE1_LiveGuardian_SRS.md: 0 error(s), 0 warning(s)
+== LD_SWE1_LiveSessionLifecycle_SRS.md: 0 error(s), 0 warning(s)
+exit=0

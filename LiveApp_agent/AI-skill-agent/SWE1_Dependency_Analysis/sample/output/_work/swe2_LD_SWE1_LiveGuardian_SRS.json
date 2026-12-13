@@ -1,0 +1,87 @@
+{
+  "srs_file": "sample/output/LD_SWE1_LiveGuardian_SRS.md",
+  "total_usecases": 2,
+  "total_scenarios": 6,
+  "cycles_detected": [],
+  "dependency_graph": {},
+  "usecases_srs_order": [
+    {
+      "usecase_id": "LD_GuardianAlert_UC_001",
+      "title": "GuardianAlert – Alert on Prohibited Phrase",
+      "description": "The SW shall detect a prohibited phrase in the ASR partial/final text of a LIVE session and shall alert the user according to the phrase severity.",
+      "feature": "GuardianAlert",
+      "section": "3.2",
+      "scenarios": [
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_MAIN_002",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_ALTERNATE_001",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_EDGE_001",
+          "type": "EDGE"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_EXCEPTION_001",
+          "type": "EXCEPTION"
+        }
+      ]
+    },
+    {
+      "usecase_id": "LD_MandatoryPhrase_UC_001",
+      "title": "MandatoryPhrase – Remind Missing Mandatory Phrase",
+      "description": "The SW shall remind the user to say a mandatory phrase when the phrase has not been recognized in the last 15 minutes at a reminder trigger.",
+      "feature": "MandatoryPhrase",
+      "section": "3.3",
+      "scenarios": [
+        {
+          "id": "LD_MandatoryPhrase_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        }
+      ]
+    }
+  ],
+  "processing_order": [
+    {
+      "usecase_id": "LD_GuardianAlert_UC_001",
+      "scenarios": [
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_MAIN_002",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_ALTERNATE_001",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_EDGE_001",
+          "type": "EDGE"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_EXCEPTION_001",
+          "type": "EXCEPTION"
+        }
+      ]
+    },
+    {
+      "usecase_id": "LD_MandatoryPhrase_UC_001",
+      "scenarios": [
+        {
+          "id": "LD_MandatoryPhrase_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        }
+      ]
+    }
+  ]
+}

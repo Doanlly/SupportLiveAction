@@ -1,0 +1,39 @@
+{
+  "LD_GuardianAlert_UC_001_SC_MAIN_001": {
+    "links": [{"to": "LD_LivePrecheck_UC_001_SC_MAIN_001", "type": "State", "atoms": [1, 2, 3]}],
+    "nfr": [{"to": "LD_NFR_PERFORMANCE_001", "type": "NFR-Timing", "note": "partial result to alert display ≤ 300 ms (p95)"}]
+  },
+  "LD_GuardianAlert_UC_001_SC_MAIN_002": {
+    "links": [{"to": "LD_LivePrecheck_UC_001_SC_MAIN_001", "type": "State", "atoms": [1, 2, 3]}],
+    "nfr": [{"to": "LD_NFR_PERFORMANCE_001", "type": "NFR-Timing", "note": "partial result to alert display ≤ 300 ms (p95)"}]
+  },
+  "LD_GuardianAlert_UC_001_SC_ALTERNATE_001": {
+    "links": [
+      {"to": "LD_GuardianAlert_UC_001_SC_MAIN_001", "type": "State", "atoms": [4]},
+      {"to": "LD_LivePrecheck_UC_001_SC_MAIN_001", "type": "State", "atoms": [1, 2, 3]}
+    ]
+  },
+  "LD_GuardianAlert_UC_001_SC_EDGE_001": {
+    "links": [{"to": "LD_LivePrecheck_UC_001_SC_MAIN_001", "type": "State", "atoms": [1, 2, 3]}]
+  },
+  "LD_GuardianAlert_UC_001_SC_EXCEPTION_001": {
+    "links": [{"to": "LD_LivePrecheck_UC_001_SC_MAIN_001", "type": "State", "atoms": [1, 2, 3]}]
+  },
+  "LD_MandatoryPhrase_UC_001_SC_MAIN_001": {
+    "links": [{"to": "LD_LivePrecheck_UC_001_SC_MAIN_001", "type": "State", "atoms": [1, 2, 3]}],
+    "gaps": [{"atom": 4, "type": "Data", "q": "Q-spec-01"}]
+  },
+  "LD_LivePrecheck_UC_001_SC_MAIN_001": {
+    "nfr": [{"to": "LD_NFR_PERFORMANCE_003", "type": "NFR-Timing", "note": "ASR running ≤ 5 s after the user taps the start button"}]
+  },
+  "LD_LivePrecheck_UC_001_SC_ALTERNATE_001": {"none": true},
+  "LD_LivePrecheck_UC_001_SC_ALTERNATE_002": {
+    "links": [{"to": "LD_LivePrecheck_UC_001_SC_ALTERNATE_001", "type": "State", "atoms": [3]}],
+    "nfr": [{"to": "LD_NFR_PERFORMANCE_003", "type": "NFR-Timing", "note": "ASR running ≤ 5 s after the user confirms the override"}]
+  },
+  "LD_LivePrecheck_UC_001_SC_EXCEPTION_001": {"none": true},
+  "LD_LiveInterruption_UC_001_SC_MAIN_001": {
+    "links": [{"to": "LD_GuardianAlert_UC_001_SC_EXCEPTION_001", "type": "State", "atoms": [1, 2]}],
+    "nfr": [{"to": "LD_NFR_RELIABILITY_001", "type": "NFR-Reliability", "note": "ASR restarts ≤ 2 s after the error or interruption ends"}]
+  }
+}

@@ -1,0 +1,7 @@
+input/*
+!input/.gitkeep
+!input/non_functional_template.md
+output/*
+!output/.gitkeep
+__pycache__/
+*.pyc

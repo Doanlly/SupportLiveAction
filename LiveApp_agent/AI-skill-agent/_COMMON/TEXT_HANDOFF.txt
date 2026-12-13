@@ -1,0 +1,99 @@
+LIVEAPP — HIỂU BIẾT GIỮA CÁC SESSION (HANDOFF DẠNG VĂN BẢN THUẦN)
+Cập nhật: 2026-12-13. Dành cho: một session/agent mới, chưa biết gì về dự án. Tự chứa đủ; không cần truy cập máy của chủ dự án.
+
+## 1. MỤC ĐÍCH VÀ CÁCH DÙNG
+Chủ dự án chỉ gửi được VĂN BẢN (Outlook hoặc MS Teams). Vì vậy bộ "agent skill" của dự án được đóng gói thành các PLAYBOOK văn bản thuần. Mỗi playbook là quy tắc làm việc đầy đủ của một agent nhỏ. Mục tiêu chính của chủ dự án: có một SƯỜN AGENT tốt để huấn luyện/chỉ dẫn các agent nhỏ sinh code ứng dụng. Chủ dự án KHÔNG cần sinh sản phẩm (SRS, code) ở giai đoạn này; chỉ cần bộ quy tắc/tool agent.
+Thứ tự nhận (mỗi cái là một chuỗi tin nhắn có đánh số phần):
+  00_COMMON    bối cảnh và quy tắc chung (đọc đầu tiên)
+  01_SWE1      SWE.1 điều phối: intake, registry Function, review, truy vết
+  01a_SWE1_FUNC  SWE.1 Functional: viết SRS mục 1-3 (Use Case / Scenario)
+  01b_SWE1_NFR   SWE.1 Non-functional: SRS mục 4
+  01c_SWE1_ENV   SWE.1 Environment Impact: SRS mục 5
+  01d_SWE1_DEP   SWE.1 Dependency: trường Dependency, liên file
+  02_SWE2      thiết kế kiến trúc (SAD)
+  03_SWE3A     thiết kế chi tiết (SDD), phần thiết kế
+  04_SWE3B     phần viết code từ SDD
+  05_SCREEN    sinh màn hình Jetpack Compose
+  06_SWE4      unit test
+  07_HANDOFF   tài liệu này
+  08_SWE1_TOOLS (tùy chọn) script Python kiểm tra SRS
+  09_DICT      quy tắc nội dung và review từ điển (từ cấm + câu bắt buộc); gửi kèm khi làm việc với từ điển/Guardian/PreCheck/ScriptAI/DictionarySync
+Cách xử lý khi nhận: ghép các phần theo thứ tự (dòng đầu "[LIVEAPP | mã | PHẦN i/N]", dòng cuối "[HẾT PHẦN i/N]"), lưu nguyên văn thành file <mã>.txt, kiểm đủ các mục "## n.". Chỉ bắt đầu làm việc khi người dùng giao nhiệm vụ rõ ràng.
+Gói đầy đủ (tùy chọn): ngoài playbook đọc được ở trên, chủ dự án có thể gửi GÓI ĐẦY ĐỦ của từng agent (mã PK00, PK01, PK01a..PK01d, PK02, PK03, PK05, PK06, PK10_SOURCE) dưới dạng các khối base64 đánh số "[LIVEAPP-PACK <mã> nn/NN]" ... "[END ...]", kèm tin BOOTSTRAP để tạo script khôi phục (restore_text.ps1 hoặc restore_text.py). Lưu nguyên văn các tin vào file .txt rồi chạy script: script kiểm hash từng phần, từng tệp, báo phần nào thiếu hoặc sai để xin gửi lại, rồi dựng lại đúng cây thư mục (không ghi đè tệp đã có trừ khi dùng -Force/--force). Gói không đọc được bằng mắt: nếu bạn là chat AI không chạy được lệnh, hãy dùng các playbook đọc được.
+Quy tắc an toàn: không gửi/đăng nội dung ra bên ngoài; không tự thêm dữ liệu cá nhân; không giả định có kho git công ty.
+
+## 2. DỰ ÁN LÀ GÌ
+Ứng dụng Android cá nhân "Trợ lý Đạo diễn Livestream" (mã dự án LD, package app.livedirector). Chạy trên thiết bị thứ hai đặt cạnh camera chính. Hỗ trợ người bán hàng/KOC livestream TikTok, Shopee, Facebook ở ba giai đoạn:
+- Pre-Live: tạo kịch bản bằng AI, tiền kiểm (checklist), lập timeline.
+- Live: teleprompter cuộn theo giọng nói, cảnh báo từ cấm (guardian), nhắc câu bắt buộc, đồng hồ đạo diễn, nút khẩn cấp.
+- Post-Live: báo cáo sau buổi live.
+Không phát livestream, không đọc/can thiệp dữ liệu app của sàn.
+Quy trình phát triển (cách gọi của chủ dự án): SRS = SWE.1 → SAD = SWE.2 → SDD + Code = SWE.3 → Unit test = SWE.4.
+Ngăn xếp đã chốt: Kotlin + Jetpack Compose (Material 3), MVVM + Clean Architecture, Hilt, Room, Coroutines/Flow; Supabase (Auth, Postgres có RLS, Edge Functions generate-script, verify-purchase, rtdn-webhook, dict-delta); ASR qua interface AsrEngine (SpeechRecognizer hoặc sherpa-onnx); thanh toán chỉ Google Play Billing. Module Gradle: ui, live-engine, asr, matcher, dict-store, sync, billing, core.
+Ràng buộc cứng: C-1 không có khóa AI trong APK; C-2 chỉ Play Billing; C-3 micro Foreground Service chỉ khởi động khi app ở foreground; C-4 không đọc dữ liệu app sàn; BR-004 không lưu âm thanh; partial ASR → cảnh báo ≤ 300 ms (p95); Live Mode chạy offline.
+
+## 3. TÀI LIỆU NGUỒN
+Chỉ có một tài liệu nguồn: "Đặc tả yêu cầu phần mềm Trợ lý Đạo diễn Livestream v1.0" (tiếng Việt, ≈58 KB, 667 dòng, theo ISO 29148; do một research agent soạn 12/2026, đã sửa 4 giả định của PRD gốc). Nó giống "System Requirements", KHÔNG phải SWE.1: viết FR/AC dạng gạch đầu dòng; SWE.1 cần dạng Use Case → Scenario (Given/When/Then) với Input/Output/AC đo được. Nếu session mới chưa có tài liệu này, hãy yêu cầu chủ dự án dán thành nhiều tin (≈7 tin Teams).
+Bản đồ nội dung: §1–2 mục đích, thuật ngữ, KPI BG-1..5, persona, ràng buộc C-1..4, giả định A-1..6, rủi ro RK-1..6. §3 phân tích PRD cũ (G1..G13, không phải yêu cầu). §4 yêu cầu chức năng FR (55 mục) + AC = nguồn chính. §5 màn hình S01–S14 và sơ đồ trạng thái phiên (viết bằng mermaid). §6 giao diện ngoài (màu, font, bố cục, AsrEngine). §7 mô hình dữ liệu (16 bảng), đồng bộ, BR-001..008. §8 NFR (17 mục). §9 đối chiếu sàn/pháp lý/Google Play. §10–11 kiếm tiền, lộ trình. Phụ lục A–E: từ điển mẫu, câu bắt buộc mẫu, prompt AI + JSON schema, 6 câu hỏi mở, ghi chú bàn giao SAD.
+Số liệu ID đã kiểm bằng công cụ: 135 ID = FR 55, NFR 17, BR 8, AC 8, C 4, A 6, RK 6, BG 5, G 12, S 14. FR theo release: 47 MVP; 5 P2 (FR-PRD-002, FR-LIVE-013, FR-RPT-002, FR-DICT-003, FR-SET-003); 1 P3 (FR-PRD-003); 1 hỗn hợp (FR-LIVE-017: chỉ viết phần MVP rút gọn); 1 Won't (FR-PAY-003).
+
+## 4. BẪY TRONG TÀI LIỆU NGUỒN (đã biết, đừng mắc lại)
+1) Không phải mọi ID in đậm đều là yêu cầu: G1..G13 là vấn đề của PRD cũ; A, RK, BG là giả định/rủi ro/mục tiêu (thông tin).
+2) FR-PAY-003 (Won't) là ràng buộc CẤM (không VietQR/PayOS/SePay trong app) — vẫn phải phủ: viết scenario kiểm tra (Inspection) hoặc nêu ở Out of Scope + Traceability.
+3) FR-SES-002 là MVP nhưng nhắc "P2: Talkshow/đấu giá/co-host" → chỉ viết 3 loại MVP (Bán hàng, Review, Chia sẻ kiến thức), phần P2 ghi vào deferred.
+4) Sơ đồ trạng thái phiên (§5.2) viết bằng mermaid: chuyển thành bảng T-STM, không chép khối mermaid. Trạng thái: DRAFT, READY, PRECHECK, LIVE, PAUSED_MANUAL, PAUSED_INTERRUPTED, FALLBACK, ENDED, REPORTED, RECOVERABLE.
+5) Số liệu phải giữ nguyên văn: partial → cảnh báo ≤ 300 ms (p95); không báo lặp cùng mục trong 10 giây; severity 2: banner vàng 3 giây, không rung; severity 3: viền đỏ nhấp nháy 3 giây (≤ 3 lần/giây), rung 200 ms, banner 5 giây; Smart Pause khi ≥ 3 giây không khớp; fallback khi ASR lỗi ≥ 3 lần trong 60 giây; checkpoint 5 giây; entitlement cache offline ≤ 7 ngày; Free: 30 phút/phiên, 3 kịch bản AI/tuần; Pro: 100/tháng; regenerate 1 block = 0,25 lượt; edge function 10 request/phút/user; thời gian AI ≤ 30 giây (p90); mốc nhắc câu bắt buộc 15 phút, khớp ≥ 80% âm tiết; màu #000000 #FFFFFF #FBBF24 #DC2626 #60A5FA #6B7280.
+6) Ngưỡng BR-006/007 là hành vi quan sát được → thuộc Function TextMatcher: điểm khớp có dấu 1, không dấu 0,7, sai −0,5; N = 12 âm tiết; cụm ≥ 3 âm tiết mới khớp không dấu; fuzzy chỉ cụm ≥ 4 âm tiết; cụm 1 âm tiết chỉ khớp chính xác.
+7) "Không mặc định là đúng" (Phụ lục E.4 của nguồn): tắt beep bằng STREAM_SYSTEM; tiếng Việt on-device có sẵn trên mọi máy; có API comment TikTok; dùng VietQR trong app.
+8) MÂU THUẪN NỘI TẠI: NFR-A11Y-001 đòi tương phản ≥ 7:1 trong Live, nhưng bảng màu §6 không đạt: #DC2626 trên nền #000000 chỉ 4,35:1; #6B7280 chỉ 4,34:1; #FBBF24 và #60A5FA đạt. Đề xuất (ghi A-nnn, chờ chủ dự án): dùng #DC2626 chỉ cho viền/khối/icon (chữ trắng trên nền đỏ chỉ 4,83:1, cũng không đạt), chữ luôn trắng trên nền đen; đổi dòng đã đọc sang #9CA3AF (8,27:1). SWE.1 ghi đúng như nguồn + Q-spec, không tự đổi màu.
+9) Dữ kiện chưa xác minh (giá model AI từ trang thứ cấp, API livestream Shopee, Facebook Commerce Policies chi tiết): ghi UNKNOWN + Q-code, không tự khẳng định.
+10) 6 câu hỏi mở của chủ sản phẩm (Phụ lục D của nguồn) ĐÃ được chủ dự án trả lời ngày 2026-12-13 (riêng kênh bán web chưa trả lời, dùng mặc định không có): xem mục 5, quyết định PD-01..PD-08. Nguồn vẫn in 49k/69k/99k, "Pro 69.000đ/590.000đ", "cần luật sư", "Admin CRUD từ điển": đó là đề xuất/bối cảnh cũ, KHÔNG phải quyết định; khi mâu thuẫn với PD-xx thì PD-xx thắng, nhưng ID nguồn và con số kỹ thuật vẫn giữ nguyên.
+
+## 5. QUYẾT ĐỊNH ĐÃ CHỐT (đừng đảo ngược)
+- Đầu ra TEXT-ONLY: không sơ đồ/ảnh/mermaid/plantuml. Dùng bảng chuẩn: T-SEQ (tuần tự), T-CMP (thành phần), T-CLS (lớp/phân rã), T-STM (trạng thái), T-FLOW (luồng màn hình). DIAGRAM_MODE=text là mặc định; phương pháp .puml chỉ còn nhãn [DORMANT: DIAGRAM_MODE=puml].
+- Ngôn ngữ tài liệu: câu chuẩn tắc (Given/When/Then, AC, NFR, "The SW shall ...", định danh) bằng tiếng Anh; diễn giải/ghi chú/QA bằng tiếng Việt; chuỗi UI, từ cấm, câu bắt buộc trích nguyên văn tiếng Việt. Chat với chủ dự án: tiếng Việt.
+- ID: tài liệu LD_SWE1_<Function>_SRS.md, LD_SWE2_SAD_<tên>.md, LD_SWE3_SDD_<Component>.md. UC: LD_<Feature>_UC_nnn. Scenario: LD_<Feature>_UC_nnn_SC_<MAIN|ALTERNATE|EDGE|EXCEPTION>_nnn. NFR: LD_NFR_<CAT>_nnn. Thực thể ngoài EXT-..., giao diện IF-...
+- Từ vựng UI thống nhất: UiState (StateFlow); UiEvent = hành động người dùng từ UI sang ViewModel qua onEvent; UiEffect = tác dụng một lần từ ViewModel sang UI (Channel BUFFERED → receiveAsFlow).
+- Thiếu dữ kiện/không có tài liệu đặc tả → agent tự thiết kế + ghi ASSUMPTION A-nnn trong QA Log; chỉ hỏi chủ dự án các quyết định sản phẩm (Q-prod). Q-code: Q-spec (mâu thuẫn/thiếu trong nguồn), Q-beh (hành vi), Q-des (thiết kế), Q-prod (sản phẩm).
+- Dữ liệu của app gốc (ô tô) đã xóa hoàn toàn khỏi bộ agent; không lưu trữ lại.
+- QUYẾT ĐỊNH SẢN PHẨM của chủ dự án (trả lời 2026-12-13; chi tiết đầy đủ ở LIVEAPP_PROFILE mục 3A và TEXT_PLAYBOOK_COMMON mục 2A):
+  PD-01 Giá gói: giá tạm là tham số PRICE_X1 = Pro tháng, PRICE_X2 = Pro năm (hai SKU Pro); số tiền thật điền sau, không hard-code, giá lấy từ Play Billing ProductDetails.
+  PD-02 Kotlin native + Compose (Flutter loại).
+  PD-03 Kênh bán web: chưa trả lời; mặc định KHÔNG có kênh web (ASSUMPTION), không hỏi lại.
+  PD-04 Từ điển do AI tìm kiếm và phân tích, không có biên tập viên người; AI chạy ngoài APK (C-1); nguồn trích dẫn mỗi mục là bắt buộc (FR-ADM-002), không nguồn thì không publish; bước reviewed = chạy checklist trong DICTIONARY_RULES (bộ 09_DICT), không cần người.
+  PD-05 Bỏ luật sư; chuẩn pháp lý do agent tự tìm trên mạng từ nguồn chính thống rồi thêm vào kèm trích dẫn; không bao giờ viết "đã được rà soát pháp lý/bảo đảm tuân thủ".
+  PD-06 API sàn (Shopee...): không đăng ký đối tác; tự tìm khi cần, chỉ API chính thức, miễn phí; chưa xác minh → UNKNOWN; MVP không phụ thuộc.
+  PD-07 Miễn phí trước, chạy trên máy trước, dùng RAM để mượt (từ điển trong RAM, cache LRU, checkpoint 5 s); ngân sách RAM chưa có số: đề xuất ASSUMPTION "đo lại khi có thiết bị/người dùng thật"; AI gói miễn phí có thể không đạt hạn mức nguồn: giữ số nguồn, không hỏi.
+  PD-08 Rủi ro tạm bỏ qua, khi có người dùng thật mới tính: không thêm yêu cầu/scenario hay dừng việc vì rủi ro vận hành/quy mô; RK-1..RK-6 chỉ liệt kê trong Traceability nhãn Deferred-Risk (PD-08); ràng buộc cứng C-1..C-4, BR-004, BR-005 và mọi FR/NFR/AC/BR của nguồn KHÔNG thuộc diện hoãn.
+- Thư mục đầu ra khi chạy thật: docs/SWE.1, docs/SWE.2, docs/SWE.3/<Component>, docs/SWE.4/<Component>, docs/REVIEW, docs/**/QA; mã nguồn trong src/<module>.
+
+## 6. BỘ AGENT VÀ VAI TRÒ
+- SWE.1 gồm 5 agent. Điều phối (01, viết mới): INTAKE, REVIEW, truy vết; 14 Function đề xuất F01–F14; công cụ Python build_traceability (inventory/check), check_srs, update_toc. Đã kiểm: inventory ra đúng 135 ID; check_srs bắt đủ 4/4 lỗi cố ý, 0 lỗi/0 cảnh báo trên mẫu. Bốn skill chuyên biệt chuyển thể từ repo công ty: Functional (01a: mục 1-3, quy trình 5 bước có cổng xác nhận, quy tắc Scenario Separation/Cross-UC Merge; có tool kiểm phủ, ghi scenario, sinh mục lục), Non-functional (01b: mục 4, 5 bước, tool write_nfr_entry), Environment Impact (01c: mục 5, bảng tham chiếu 25 hàng môi trường Android, quy tắc Severity máy kiểm), Dependency (01d: trường Dependency kể cả liên file, đồ thị dạng bảng). Mỗi skill đã chạy tool trên mẫu LiveGuardian và đều qua check_srs; chưa có agent AI nhỏ nào chạy thử từ playbook.
+- Khác biệt đã biết giữa skill con và điều phối: skill con chặt hơn (Functional: gộp cơ chế tương đương bằng OR; severity 2 là ALTERNATE; ID chỉ ở mục Traceability là cảnh báo; NFR: số NFR duy nhất toàn dự án). Khi mâu thuẫn, ưu tiên skill con.
+- SWE.2: thiết kế kiến trúc (SAD) từ các SRS; xem playbook 02.
+- SWE.3 phần A: thiết kế chi tiết từng Component (SDD): phân rã đơn vị, thiết kế động (bảng T-SEQ), hoàn thiện (từ điển dữ liệu, T-CLS), tự soát; phần B: viết code Kotlin từ SDD và soát code; xem playbook 03 và 04.
+- SWE.3 Screen: sinh màn hình Compose từ SDD/spec màn hình: spec màn hình, layout, theme Pure Black, kiểm mã Compose; có mẫu màn hình S10 Live Mode; xem playbook 05. Việc còn thiếu: tương phản (mục 4.8), cần cung cấp font Be Vietnam Pro, mới có spec mẫu S10.
+- SWE.4: sinh test case (Markdown), mã test Kotlin (JUnit 5, MockK, Turbine, coroutines-test, Kover), báo cáo test; có chế độ RUN (Gradle) và STATIC (bàn giao thủ công); xem playbook 06. Chưa chạy Gradle thật; số liệu mẫu là fixture.
+Điều chưa kiểm chứng chung: chưa biên dịch Kotlin mẫu, chưa chạy Gradle/detekt/ktlint; các agent mới chạy trên fixture tổng hợp; parser Kotlin của SWE.4 là heuristic; sự kiện API Android trong skill Environment Impact viết từ kiến thức chung, chưa đối chiếu tài liệu chính thức; mọi ASSUMPTION mẫu (A-nnn) còn Open; không agent AI nhỏ nào đã chạy thử từ playbook. Nên thử một Function nhỏ (TextMatcher) với playbook rồi sửa playbook theo kết quả.
+
+## 7. QUY TRÌNH SWE.1 (nếu session mới được giao viết SRS)
+1) INTAKE: lập inventory ID từ nguồn; đối chiếu 14 Function (F01–F14) sao cho 0 ID chưa gán; hỏi chủ dự án MỘT lần: chấp nhận danh sách hay gộp/tách; ghi function_registry, common_blocks, deferred, status, QA Log.
+2) WRITE-SRS từng Function (lần lượt Functional 01a → Non-functional 01b → Environment 01c → Dependency 01d), thứ tự Function: TextMatcher → LiveGuardian (pilot, dừng cho chủ dự án duyệt định dạng) → LiveTeleprompter → LiveSessionLifecycle → LiveDirectorClock → TimelinePlanner → PreCheck → ScriptAI → SessionSetup → DictionarySync → PostLiveReport → BillingEntitlement → AccountPrivacy → AppSettings. Mỗi UC xong dừng cho duyệt.
+3) REVIEW (chỉ đọc) từng file; sửa toàn cục theo finding; status = REVIEWED.
+4) Kiểm phủ toàn cục: mọi FR (MVP), NFR, BR, AC, C xuất hiện trong Source reference hoặc Traceability; P2/P3/Won't có lý do.
+5) Tạo chỉ mục: Function, số UC/Scenario/NFR, trạng thái, câu hỏi mở.
+Definition of Done: mọi Function có file REVIEWED; không còn lỗi cấu trúc E-*; kiểm phủ = 0 UNCOVERED, 0 mã lạ; không có sơ đồ/ảnh; QA Log đủ (mỗi "⚠️ Not yet confirmed (Qn)" có mục); Section 2 và 3.1 đồng bộ giữa các file; Dependency chéo file trỏ ID tồn tại; chủ dự án đã duyệt pilot.
+
+## 8. VIỆC CÒN MỞ (cần chủ dự án; không chặn)
+- Duyệt danh sách Function F01–F14 và thứ tự viết.
+- Xác nhận package app.livedirector và mã dự án LD (đổi một chỗ trong COMMON nếu muốn đổi).
+- Không còn câu hỏi sản phẩm nào chặn việc: số tiền thật của PRICE_X1 (Pro tháng) và PRICE_X2 (Pro năm) điền sau; kênh bán web mặc định không có (PD-03). Đừng hỏi lại Phụ lục D.
+- Quyết định màu/tương phản (mục 4.8).
+- Cung cấp: font Be Vietnam Pro (.ttf); corpus kiểm thử từ cấm do chủ dự án gán nhãn (guardian_corpus_v1.jsonl).
+- Chạy thử Gradle/Kover và biên dịch Kotlin mẫu khi có JDK/wrapper.
+
+## 9. PROMPT KHỞI ĐỘNG (dán vào session mới, sau khi đã gửi COMMON và playbook cần dùng)
+[BLOCK]
+Bạn là agent <SWE.1 | SWE.2 | SWE.3 | Screen | SWE.4>. Đã nhận phần COMMON và playbook của vai trò này (nếu thiếu, dừng và báo). Làm theo playbook, tài liệu đầu ra text-only (không sơ đồ/ảnh), chat bằng tiếng Việt. Thiếu dữ kiện: chọn phương án khuyến nghị, ghi ASSUMPTION A-nnn, chỉ hỏi tôi quyết định sản phẩm. Không gửi nội dung ra ngoài. Bước đầu tiên: <nêu nhiệm vụ, ví dụ "chạy INTAKE trên tài liệu nguồn tôi sẽ dán tiếp theo">.
+[/BLOCK]
+Gợi ý cho mục đích huấn luyện agent nhỏ: dùng COMMON + playbook của đúng một vai trò làm system prompt; dùng mục "WORKED EXAMPLE" và "COMMON MISTAKES" của playbook làm ví dụ few-shot; chạy thử trên một Function nhỏ (TextMatcher) rồi dùng "SELF-CHECK CHECKLIST" chấm kết quả.

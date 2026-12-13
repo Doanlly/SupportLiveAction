@@ -1,0 +1,236 @@
+{
+ "classes": {
+  "A": [
+   "LD_LivePrecheck_UC_001_SC_ALTERNATE_001",
+   "LD_LivePrecheck_UC_001_SC_EXCEPTION_001"
+  ],
+  "B": [
+   "LD_GuardianAlert_UC_001_SC_MAIN_001",
+   "LD_GuardianAlert_UC_001_SC_MAIN_002",
+   "LD_GuardianAlert_UC_001_SC_ALTERNATE_001",
+   "LD_GuardianAlert_UC_001_SC_EDGE_001",
+   "LD_GuardianAlert_UC_001_SC_EXCEPTION_001",
+   "LD_LivePrecheck_UC_001_SC_MAIN_001",
+   "LD_LivePrecheck_UC_001_SC_ALTERNATE_002",
+   "LD_LiveInterruption_UC_001_SC_MAIN_001"
+  ],
+  "C": [
+   "LD_MandatoryPhrase_UC_001_SC_MAIN_001"
+  ],
+  "D": [],
+  "L": [],
+  "X": []
+ },
+ "scenario_edges": [
+  [
+   "LD_GuardianAlert_UC_001_SC_MAIN_001",
+   "LD_LivePrecheck_UC_001_SC_MAIN_001",
+   "State",
+   "Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory"
+  ],
+  [
+   "LD_GuardianAlert_UC_001_SC_MAIN_002",
+   "LD_LivePrecheck_UC_001_SC_MAIN_001",
+   "State",
+   "Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory"
+  ],
+  [
+   "LD_GuardianAlert_UC_001_SC_ALTERNATE_001",
+   "LD_GuardianAlert_UC_001_SC_MAIN_001",
+   "State",
+   "an alert for the same term was shown less than 10 seconds ago"
+  ],
+  [
+   "LD_GuardianAlert_UC_001_SC_ALTERNATE_001",
+   "LD_LivePrecheck_UC_001_SC_MAIN_001",
+   "State",
+   "Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory"
+  ],
+  [
+   "LD_GuardianAlert_UC_001_SC_EDGE_001",
+   "LD_LivePrecheck_UC_001_SC_MAIN_001",
+   "State",
+   "Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory"
+  ],
+  [
+   "LD_GuardianAlert_UC_001_SC_EXCEPTION_001",
+   "LD_LivePrecheck_UC_001_SC_MAIN_001",
+   "State",
+   "Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory"
+  ],
+  [
+   "LD_MandatoryPhrase_UC_001_SC_MAIN_001",
+   "LD_LivePrecheck_UC_001_SC_MAIN_001",
+   "State",
+   "Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory"
+  ],
+  [
+   "LD_LivePrecheck_UC_001_SC_ALTERNATE_002",
+   "LD_LivePrecheck_UC_001_SC_ALTERNATE_001",
+   "State",
+   "the override confirmation dialog is displayed"
+  ],
+  [
+   "LD_LiveInterruption_UC_001_SC_MAIN_001",
+   "LD_GuardianAlert_UC_001_SC_EXCEPTION_001",
+   "State",
+   "Session state = FALLBACK AND Guardian state = Paused"
+  ]
+ ],
+ "nfr_edges": [
+  [
+   "LD_GuardianAlert_UC_001_SC_MAIN_001",
+   "LD_NFR_PERFORMANCE_001",
+   "NFR-Timing",
+   "partial result to alert display ≤ 300 ms (p95)"
+  ],
+  [
+   "LD_GuardianAlert_UC_001_SC_MAIN_002",
+   "LD_NFR_PERFORMANCE_001",
+   "NFR-Timing",
+   "partial result to alert display ≤ 300 ms (p95)"
+  ],
+  [
+   "LD_LivePrecheck_UC_001_SC_MAIN_001",
+   "LD_NFR_PERFORMANCE_003",
+   "NFR-Timing",
+   "ASR running ≤ 5 s after the user taps the start button"
+  ],
+  [
+   "LD_LivePrecheck_UC_001_SC_ALTERNATE_002",
+   "LD_NFR_PERFORMANCE_003",
+   "NFR-Timing",
+   "ASR running ≤ 5 s after the user confirms the override"
+  ],
+  [
+   "LD_LiveInterruption_UC_001_SC_MAIN_001",
+   "LD_NFR_RELIABILITY_001",
+   "NFR-Reliability",
+   "ASR restarts ≤ 2 s after the error or interruption ends"
+  ]
+ ],
+ "uc_edges": [
+  [
+   "LD_GuardianAlert_UC_001",
+   "LD_LivePrecheck_UC_001",
+   5
+  ],
+  [
+   "LD_MandatoryPhrase_UC_001",
+   "LD_LivePrecheck_UC_001",
+   1
+  ],
+  [
+   "LD_LiveInterruption_UC_001",
+   "LD_GuardianAlert_UC_001",
+   1
+  ]
+ ],
+ "file_edges": [
+  [
+   "LD_SWE1_LiveGuardian_SRS.md",
+   "LD_SWE1_LiveSessionLifecycle_SRS.md",
+   6
+  ],
+  [
+   "LD_SWE1_LiveSessionLifecycle_SRS.md",
+   "LD_SWE1_LiveGuardian_SRS.md",
+   1
+  ]
+ ],
+ "cycles": {
+  "scenario": [],
+  "uc": [],
+  "file": [
+   [
+    "LD_SWE1_LiveGuardian_SRS.md",
+    "LD_SWE1_LiveSessionLifecycle_SRS.md",
+    "LD_SWE1_LiveGuardian_SRS.md"
+   ]
+  ]
+ },
+ "problems": [
+  "[I] I-CYCLE-FILE file: LD_SWE1_LiveGuardian_SRS.md -> LD_SWE1_LiveSessionLifecycle_SRS.md -> LD_SWE1_LiveGuardian_SRS.md (aggregated; fine while the UC graph is acyclic)",
+  "[I] I-SWE2-MERGED-CYCLE corpus: LD_GuardianAlert_UC_001 -> LD_LiveInterruption_UC_001 -> LD_GuardianAlert_UC_001 (only if the files were merged into one SRS: MAIN Output state of one UC equals MAIN Input state of another)",
+  "[I] I-NFR-UNUSED LD_NFR_PERFORMANCE_002: no scenario cites this NFR (goes to the 'NFR not applicable' table)"
+ ],
+ "swe2_view": [
+  {
+   "file": "LD_SWE1_LiveGuardian_SRS.md",
+   "uc_order": [
+    "LD_GuardianAlert_UC_001",
+    "LD_MandatoryPhrase_UC_001"
+   ],
+   "edges": [],
+   "graph": {},
+   "cycles": []
+  },
+  {
+   "file": "LD_SWE1_LiveSessionLifecycle_SRS.md",
+   "uc_order": [
+    "LD_LivePrecheck_UC_001",
+    "LD_LiveInterruption_UC_001"
+   ],
+   "edges": [],
+   "graph": {},
+   "cycles": []
+  }
+ ],
+ "swe2_view_merged": [
+  {
+   "file": "ALL FILES (hypothetical merge)",
+   "uc_order": [
+    "LD_LivePrecheck_UC_001",
+    "LD_MandatoryPhrase_UC_001",
+    "LD_GuardianAlert_UC_001",
+    "LD_LiveInterruption_UC_001"
+   ],
+   "edges": [
+    [
+     "LD_GuardianAlert_UC_001",
+     "LD_LivePrecheck_UC_001",
+     "state session state = live"
+    ],
+    [
+     "LD_GuardianAlert_UC_001",
+     "LD_LiveInterruption_UC_001",
+     "state session state = live"
+    ],
+    [
+     "LD_GuardianAlert_UC_001",
+     "LD_LivePrecheck_UC_001",
+     "Dependency field"
+    ],
+    [
+     "LD_MandatoryPhrase_UC_001",
+     "LD_LivePrecheck_UC_001",
+     "Dependency field"
+    ],
+    [
+     "LD_LiveInterruption_UC_001",
+     "LD_GuardianAlert_UC_001",
+     "Dependency field"
+    ]
+   ],
+   "graph": {
+    "LD_GuardianAlert_UC_001": [
+     "LD_LiveInterruption_UC_001",
+     "LD_LivePrecheck_UC_001"
+    ],
+    "LD_MandatoryPhrase_UC_001": [
+     "LD_LivePrecheck_UC_001"
+    ],
+    "LD_LiveInterruption_UC_001": [
+     "LD_GuardianAlert_UC_001"
+    ]
+   },
+   "cycles": [
+    [
+     "LD_GuardianAlert_UC_001",
+     "LD_LiveInterruption_UC_001",
+     "LD_GuardianAlert_UC_001"
+    ]
+   ]
+  }
+ ]
+}

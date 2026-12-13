@@ -1,0 +1,79 @@
+{
+  "srs_file": "sample/output/LD_SWE1_LiveSessionLifecycle_SRS.md",
+  "total_usecases": 2,
+  "total_scenarios": 5,
+  "cycles_detected": [],
+  "dependency_graph": {},
+  "usecases_srs_order": [
+    {
+      "usecase_id": "LD_LivePrecheck_UC_001",
+      "title": "LivePrecheck – Start Live After Checklist",
+      "description": "The SW shall start a LIVE session from the PRECHECK state when the checklist allows it or the user overrides the remaining severity 3 findings.",
+      "feature": "LivePrecheck",
+      "section": "3.2",
+      "scenarios": [
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_ALTERNATE_001",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_ALTERNATE_002",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_EXCEPTION_001",
+          "type": "EXCEPTION"
+        }
+      ]
+    },
+    {
+      "usecase_id": "LD_LiveInterruption_UC_001",
+      "title": "LiveInterruption – Resume Live After ASR Recovery",
+      "description": "The SW shall resume the LIVE session from the FALLBACK state when the cause of the ASR errors has ended.",
+      "feature": "LiveInterruption",
+      "section": "3.3",
+      "scenarios": [
+        {
+          "id": "LD_LiveInterruption_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        }
+      ]
+    }
+  ],
+  "processing_order": [
+    {
+      "usecase_id": "LD_LivePrecheck_UC_001",
+      "scenarios": [
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_ALTERNATE_001",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_ALTERNATE_002",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_EXCEPTION_001",
+          "type": "EXCEPTION"
+        }
+      ]
+    },
+    {
+      "usecase_id": "LD_LiveInterruption_UC_001",
+      "scenarios": [
+        {
+          "id": "LD_LiveInterruption_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        }
+      ]
+    }
+  ]
+}

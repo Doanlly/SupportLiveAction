@@ -1,0 +1,104 @@
+### Statistics (every number in the report comes from this block)
+| File | N | A none | B full | C partial | D gap only | L legacy | X unprocessed/invalid |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| LD_SWE1_LiveGuardian_SRS.md | 6 | 0 | 5 | 1 | 0 | 0 | 0 |
+| LD_SWE1_LiveSessionLifecycle_SRS.md | 5 | 2 | 3 | 0 | 0 | 0 | 0 |
+| TOTAL | 11 | 2 | 8 | 1 | 0 | 0 | 0 |
+
+A+B+C+D+L+X = 11 (N = 11); scenario links = 9; NFR links = 5; gap items = 1; UC-level edges = 3; file-level edges = 2
+
+### Edge table (scenario level; read: Dependent needs Source to have run first)
+| # | Dependent | Source | Type | Scope | Condition (Given atom) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | LD_GuardianAlert_UC_001_SC_MAIN_001 | LD_LivePrecheck_UC_001_SC_MAIN_001 | State | cross-file | Session state = LIVE AND ASR is running and delivering partial/final… |
+| 2 | LD_GuardianAlert_UC_001_SC_MAIN_002 | LD_LivePrecheck_UC_001_SC_MAIN_001 | State | cross-file | Session state = LIVE AND ASR is running and delivering partial/final… |
+| 3 | LD_GuardianAlert_UC_001_SC_ALTERNATE_001 | LD_GuardianAlert_UC_001_SC_MAIN_001 | State | same-UC | an alert for the same term was shown less than 10 seconds ago |
+| 4 | LD_GuardianAlert_UC_001_SC_ALTERNATE_001 | LD_LivePrecheck_UC_001_SC_MAIN_001 | State | cross-file | Session state = LIVE AND ASR is running and delivering partial/final… |
+| 5 | LD_GuardianAlert_UC_001_SC_EDGE_001 | LD_LivePrecheck_UC_001_SC_MAIN_001 | State | cross-file | Session state = LIVE AND ASR is running and delivering partial/final… |
+| 6 | LD_GuardianAlert_UC_001_SC_EXCEPTION_001 | LD_LivePrecheck_UC_001_SC_MAIN_001 | State | cross-file | Session state = LIVE AND ASR is running and delivering partial/final… |
+| 7 | LD_MandatoryPhrase_UC_001_SC_MAIN_001 | LD_LivePrecheck_UC_001_SC_MAIN_001 | State | cross-file | Session state = LIVE AND ASR is running and delivering partial/final… |
+| 8 | LD_LivePrecheck_UC_001_SC_ALTERNATE_002 | LD_LivePrecheck_UC_001_SC_ALTERNATE_001 | State | same-UC | the override confirmation dialog is displayed |
+| 9 | LD_LiveInterruption_UC_001_SC_MAIN_001 | LD_GuardianAlert_UC_001_SC_EXCEPTION_001 | State | cross-file | Session state = FALLBACK AND Guardian state = Paused |
+
+| # | Scenario | NFR | Type | Threshold / applicability |
+| --- | --- | --- | --- | --- |
+| 1 | LD_GuardianAlert_UC_001_SC_MAIN_001 | LD_NFR_PERFORMANCE_001 | NFR-Timing | partial result to alert display ≤ 300 ms (p95) |
+| 2 | LD_GuardianAlert_UC_001_SC_MAIN_002 | LD_NFR_PERFORMANCE_001 | NFR-Timing | partial result to alert display ≤ 300 ms (p95) |
+| 3 | LD_LivePrecheck_UC_001_SC_MAIN_001 | LD_NFR_PERFORMANCE_003 | NFR-Timing | ASR running ≤ 5 s after the user taps the start button |
+| 4 | LD_LivePrecheck_UC_001_SC_ALTERNATE_002 | LD_NFR_PERFORMANCE_003 | NFR-Timing | ASR running ≤ 5 s after the user confirms the override |
+| 5 | LD_LiveInterruption_UC_001_SC_MAIN_001 | LD_NFR_RELIABILITY_001 | NFR-Reliability | ASR restarts ≤ 2 s after the error or interruption ends |
+
+### Adjacency lists
+Mode: single list (30 linked scenarios or fewer)
+
+Depends-on (scenario -> sources it needs; Type in brackets):
+- LD_GuardianAlert_UC_001_SC_MAIN_001 -> LD_LivePrecheck_UC_001_SC_MAIN_001 [State]; LD_NFR_PERFORMANCE_001 [NFR-Timing]
+- LD_GuardianAlert_UC_001_SC_MAIN_002 -> LD_LivePrecheck_UC_001_SC_MAIN_001 [State]; LD_NFR_PERFORMANCE_001 [NFR-Timing]
+- LD_GuardianAlert_UC_001_SC_ALTERNATE_001 -> LD_GuardianAlert_UC_001_SC_MAIN_001 [State]; LD_LivePrecheck_UC_001_SC_MAIN_001 [State]
+- LD_GuardianAlert_UC_001_SC_EDGE_001 -> LD_LivePrecheck_UC_001_SC_MAIN_001 [State]
+- LD_GuardianAlert_UC_001_SC_EXCEPTION_001 -> LD_LivePrecheck_UC_001_SC_MAIN_001 [State]
+- LD_MandatoryPhrase_UC_001_SC_MAIN_001 -> LD_LivePrecheck_UC_001_SC_MAIN_001 [State]
+- LD_LivePrecheck_UC_001_SC_MAIN_001 -> LD_NFR_PERFORMANCE_003 [NFR-Timing]
+- LD_LivePrecheck_UC_001_SC_ALTERNATE_002 -> LD_LivePrecheck_UC_001_SC_ALTERNATE_001 [State]; LD_NFR_PERFORMANCE_003 [NFR-Timing]
+- LD_LiveInterruption_UC_001_SC_MAIN_001 -> LD_GuardianAlert_UC_001_SC_EXCEPTION_001 [State]; LD_NFR_RELIABILITY_001 [NFR-Reliability]
+
+Used-by (source <- dependents, with counts):
+- LD_LivePrecheck_UC_001_SC_MAIN_001 <- (6) LD_GuardianAlert_UC_001_SC_MAIN_001, LD_GuardianAlert_UC_001_SC_MAIN_002, LD_GuardianAlert_UC_001_SC_ALTERNATE_001, LD_GuardianAlert_UC_001_SC_EDGE_001, LD_GuardianAlert_UC_001_SC_EXCEPTION_001, LD_MandatoryPhrase_UC_001_SC_MAIN_001
+- LD_NFR_PERFORMANCE_001 <- (2) LD_GuardianAlert_UC_001_SC_MAIN_001, LD_GuardianAlert_UC_001_SC_MAIN_002
+- LD_NFR_PERFORMANCE_003 <- (2) LD_LivePrecheck_UC_001_SC_MAIN_001, LD_LivePrecheck_UC_001_SC_ALTERNATE_002
+- LD_GuardianAlert_UC_001_SC_EXCEPTION_001 <- (1) LD_LiveInterruption_UC_001_SC_MAIN_001
+- LD_GuardianAlert_UC_001_SC_MAIN_001 <- (1) LD_GuardianAlert_UC_001_SC_ALTERNATE_001
+- LD_LivePrecheck_UC_001_SC_ALTERNATE_001 <- (1) LD_LivePrecheck_UC_001_SC_ALTERNATE_002
+- LD_NFR_RELIABILITY_001 <- (1) LD_LiveInterruption_UC_001_SC_MAIN_001
+
+### UC-level edges and layers (what SWE.2 aggregates; same-UC links are ignored there)
+| # | UC (dependent) | UC (source) | Scenario links | File (dep.) | File (src.) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | LD_GuardianAlert_UC_001 | LD_LivePrecheck_UC_001 | 5 | LD_SWE1_LiveGuardian_SRS.md | LD_SWE1_LiveSessionLifecycle_SRS.md |
+| 2 | LD_MandatoryPhrase_UC_001 | LD_LivePrecheck_UC_001 | 1 | LD_SWE1_LiveGuardian_SRS.md | LD_SWE1_LiveSessionLifecycle_SRS.md |
+| 3 | LD_LiveInterruption_UC_001 | LD_GuardianAlert_UC_001 | 1 | LD_SWE1_LiveSessionLifecycle_SRS.md | LD_SWE1_LiveGuardian_SRS.md |
+
+Layers (level 0 = no dependency; process lower levels first; ties keep document order):
+| Level | UC ids |
+| --- | --- |
+| 0 | LD_LivePrecheck_UC_001 |
+| 1 | LD_GuardianAlert_UC_001, LD_MandatoryPhrase_UC_001 |
+| 2 | LD_LiveInterruption_UC_001 |
+
+Recommended UC processing order: LD_LivePrecheck_UC_001 [LiveSessionLifecycle] > LD_GuardianAlert_UC_001 [LiveGuardian] > LD_MandatoryPhrase_UC_001 [LiveGuardian] > LD_LiveInterruption_UC_001 [LiveSessionLifecycle]
+
+### File (Function) level edges and order
+| # | File (dependent) | File (source) | UC-level links |
+| --- | --- | --- | --- |
+| 1 | LD_SWE1_LiveGuardian_SRS.md | LD_SWE1_LiveSessionLifecycle_SRS.md | 6 |
+| 2 | LD_SWE1_LiveSessionLifecycle_SRS.md | LD_SWE1_LiveGuardian_SRS.md | 1 |
+
+File order: none. The aggregated file graph has a cycle, so neither Function can be finished as a whole before the other; follow the UC order above (the Function of each UC is shown in brackets).
+
+### Chain mapping (longest chain per Feature; read left to right: the left side runs first)
+| # | Feature of last scenario | Length | Chain |
+| --- | --- | --- | --- |
+| 1 | GuardianAlert | 3 | LD_LivePrecheck_UC_001_SC_MAIN_001 -> LD_GuardianAlert_UC_001_SC_MAIN_001 -> LD_GuardianAlert_UC_001_SC_ALTERNATE_001 |
+| 2 | MandatoryPhrase | 2 | LD_LivePrecheck_UC_001_SC_MAIN_001 -> LD_MandatoryPhrase_UC_001_SC_MAIN_001 |
+| 3 | LivePrecheck | 2 | LD_LivePrecheck_UC_001_SC_ALTERNATE_001 -> LD_LivePrecheck_UC_001_SC_ALTERNATE_002 |
+| 4 | LiveInterruption | 3 | LD_LivePrecheck_UC_001_SC_MAIN_001 -> LD_GuardianAlert_UC_001_SC_EXCEPTION_001 -> LD_LiveInterruption_UC_001_SC_MAIN_001 |
+
+2 shorter chain(s) not shown (they end at other sinks of the same Feature).
+
+### Same-UC links to re-verify (sibling over-link test, V3)
+| Dependent | Source | Type | Condition |
+| --- | --- | --- | --- |
+| LD_GuardianAlert_UC_001_SC_ALTERNATE_001 | LD_GuardianAlert_UC_001_SC_MAIN_001 | State | an alert for the same term was shown less than 10 seconds ago |
+| LD_LivePrecheck_UC_001_SC_ALTERNATE_002 | LD_LivePrecheck_UC_001_SC_ALTERNATE_001 | State | the override confirmation dialog is displayed |
+
+### Checks
+- [I] I-CYCLE-FILE file: LD_SWE1_LiveGuardian_SRS.md -> LD_SWE1_LiveSessionLifecycle_SRS.md -> LD_SWE1_LiveGuardian_SRS.md (aggregated; fine while the UC graph is acyclic)
+- [I] I-NFR-UNUSED LD_NFR_PERFORMANCE_002: no scenario cites this NFR (goes to the 'NFR not applicable' table)
+- [I] I-SWE2-MERGED-CYCLE corpus: LD_GuardianAlert_UC_001 -> LD_LiveInterruption_UC_001 -> LD_GuardianAlert_UC_001 (only if the files were merged into one SRS: MAIN Output state of one UC equals MAIN Input state of another)
+
+Result: 0 error(s), 0 warning(s), 3 info
+
+### SWE.2 view (mirror of get_dependency_graph.py: per file; Dependency field + MAIN state match)
+- LD_SWE1_LiveGuardian_SRS.md: UC order = LD_GuardianAlert_UC_001 > LD_MandatoryPhrase_UC_001; edges = none; cycles = 0
+- LD_SWE1_LiveSessionLifecycle_SRS.md: UC order = LD_LivePrecheck_UC_001 > LD_LiveInterruption_UC_001; edges = none; cycles = 0
+- ALL FILES (hypothetical merge): UC order = LD_LivePrecheck_UC_001 > LD_MandatoryPhrase_UC_001 > LD_GuardianAlert_UC_001 > LD_LiveInterruption_UC_001; edges = LD_GuardianAlert_UC_001 -> LD_LivePrecheck_UC_001 [state session state = live]; LD_GuardianAlert_UC_001 -> LD_LiveInterruption_UC_001 [state session state = live]; LD_GuardianAlert_UC_001 -> LD_LivePrecheck_UC_001 [Dependency field]; LD_MandatoryPhrase_UC_001 -> LD_LivePrecheck_UC_001 [Dependency field]; LD_LiveInterruption_UC_001 -> LD_GuardianAlert_UC_001 [Dependency field]; cycles = 1

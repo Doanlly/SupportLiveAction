@@ -1,0 +1,4 @@
+input/*
+!input/operating-environment-fields-reference.md
+output/*
+!output/.gitkeep

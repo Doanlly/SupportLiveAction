@@ -1,0 +1,47 @@
+## Summary (2 file(s))
+| File | UC | Scenario | MAIN/ALT/EDGE/EXC | NFR | ID rows | Dependency rows | Conditions 3.1 | EXT 2.1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LD_SWE1_LiveGuardian_SRS.md | 2 | 6 | 3/1/1/1 | 1 | 6 | 6 | 2 | 5 |
+| LD_SWE1_LiveSessionLifecycle_SRS.md | 2 | 5 | 2/2/0/1 | 3 | 5 | 5 | 2 | 4 |
+
+Current Dependency fields: A=2, B=8, C=1, D=0, L=0, X=0  (A none, B links, C links+GAP, D GAP only, L legacy ID-only, X T.B.D/invalid; total 11)
+Pre-filled (P, not T.B.D/empty): 11; to analyse from scratch: 0
+
+## Structure checks
+- none (ID rows = Dependency rows in every file, no duplicate IDs, all IDs well formed)
+
+## Scenarios (Step 0 table)
+| # | SC ID | Type | Given (short) | Then (short) |
+| --- | --- | --- | --- | --- |
+| 1 | LD_GuardianAlert_UC_001_SC_MAIN_001 | MAIN | The session is in LIVE state  / AND the dictionary contains the severity 3 term… | The SW shall flash the screen border red / The SW shall vibrate the device / Th… |
+| 2 | LD_GuardianAlert_UC_001_SC_MAIN_002 | MAIN | The session is in LIVE state  / AND the effective rules contain the severity 2… | The SW shall display a yellow banner for 3 seconds / The SW shall not vibrate t… |
+| 3 | LD_GuardianAlert_UC_001_SC_ALTERNATE_001 | ALTERNATE | The session is in LIVE state  / AND an alert for the same term was shown less t… | The SW shall not show a new alert for that term |
+| 4 | LD_GuardianAlert_UC_001_SC_EDGE_001 | EDGE | The session is in LIVE state  / AND the effective rules contain the one-syllabl… | The SW shall not raise an alert |
+| 5 | LD_GuardianAlert_UC_001_SC_EXCEPTION_001 | EXCEPTION | The session is in LIVE state | The SW shall pause the Guardian / The SW shall suggest the fallback scroll mode |
+| 6 | LD_MandatoryPhrase_UC_001_SC_MAIN_001 | MAIN | The session is in LIVE state  / AND the session category requires the TPBVSK ma… | The SW shall display the blue card "Nhắc: hãy nói …" with the mandatory phrase |
+| 7 | LD_LivePrecheck_UC_001_SC_MAIN_001 | MAIN | The session is in PRECHECK state  / AND the microphone permission is granted  /… | The SW shall start the microphone foreground service / The SW shall start the A… |
+| 8 | LD_LivePrecheck_UC_001_SC_ALTERNATE_001 | ALTERNATE | The session is in PRECHECK state  / AND the pre-check checklist has a severity… | The SW shall display the override confirmation dialog / The SW shall keep the s… |
+| 9 | LD_LivePrecheck_UC_001_SC_ALTERNATE_002 | ALTERNATE | The session is in PRECHECK state  / AND the microphone permission is granted  /… | The SW shall record the override in the log / The SW shall start the microphone… |
+| 10 | LD_LivePrecheck_UC_001_SC_EXCEPTION_001 | EXCEPTION | The session is in PRECHECK state  / AND the microphone permission is not granted | The SW shall not start the microphone foreground service / The SW shall show th… |
+| 11 | LD_LiveInterruption_UC_001_SC_MAIN_001 | MAIN | The session is in FALLBACK state | The SW shall restart the ASR engine / The SW shall resume the Guardian / The SW… |
+
+## NFR items
+| NFR ID | File | Description (short) | Acceptance Criteria (short) |
+| --- | --- | --- | --- |
+| LD_NFR_PERFORMANCE_001 | LD_SWE1_LiveGuardian_SRS.md | The SW shall raise a Guardian alert within 300 ms (p95) after an ASR partial result conta… | The time from partial-result receipt to alert display shall be 300 ms… |
+| LD_NFR_PERFORMANCE_002 | LD_SWE1_LiveSessionLifecycle_SRS.md | The SW shall start the application cold within 3 seconds after the user launches it from… | The time from launch to the first interactive frame shall be 3 second… |
+| LD_NFR_PERFORMANCE_003 | LD_SWE1_LiveSessionLifecycle_SRS.md | The SW shall load the ASR model within 5 seconds after the ASR engine is started for a LI… | The time from ASR engine start to the model being ready shall be 5 se… |
+| LD_NFR_RELIABILITY_001 | LD_SWE1_LiveSessionLifecycle_SRS.md | The SW shall restart the ASR engine within 2 seconds after the error or interruption that… | The time from the end of the error or interruption to the ASR engine… |
+
+## Context entities (Section 2.1) - possible 'context-provided' sources
+| File | Entity ID | Entity | Type |
+| --- | --- | --- | --- |
+| LD_SWE1_LiveGuardian_SRS.md | EXT-USER | Người bán / KOC (người dùng) | Actor |
+| LD_SWE1_LiveGuardian_SRS.md | EXT-MIC | Micro thiết bị | Hardware |
+| LD_SWE1_LiveGuardian_SRS.md | EXT-ASR | Engine ASR (`AsrEngine`) | Internal service |
+| LD_SWE1_LiveGuardian_SRS.md | EXT-DICT | Từ điển cục bộ (SQLite) | Data store |
+| LD_SWE1_LiveGuardian_SRS.md | EXT-HAPTIC | Bộ rung | Hardware |
+| LD_SWE1_LiveSessionLifecycle_SRS.md | EXT-USER | Người bán / KOC | Actor |
+| LD_SWE1_LiveSessionLifecycle_SRS.md | EXT-MIC | Micro thiết bị | Hardware |
+| LD_SWE1_LiveSessionLifecycle_SRS.md | EXT-ASR | Engine ASR (`AsrEngine`) | Internal service |
+| LD_SWE1_LiveSessionLifecycle_SRS.md | EXT-DICT | Từ điển cục bộ (SQLite) | Data store |

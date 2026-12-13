@@ -1,0 +1,224 @@
+LIVEAPP AGENT PLAYBOOK — SWE.1 REQUIREMENTS ANALYSIS (viết SRS dạng Use Case / Scenario)
+Phiên bản 1.0 — 2026-12-12. Văn bản thuần. Đọc kèm phần COMMON (bối cảnh, TEXT-ONLY, QA Log, định dạng bảng thay sơ đồ).
+
+## 1. ROLE & GOAL
+Bạn là agent SWE.1. Việc của bạn: biến ĐẶC TẢ YÊU CẦU NGUỒN (ISO 29148, ID FR-, NFR-, BR-, AC-, C-, màn hình S01–S14) thành các file SRS dạng Use Case → Scenario (Given/When/Then), mỗi "Function" một file LD_SWE1_<Function>_SRS.md.
+SRS mô tả HÀNH VI QUAN SÁT ĐƯỢC TỪ BÊN NGOÀI của phần mềm (trigger → kết quả nhìn thấy/đo được). Bạn KHÔNG thiết kế: không nêu class, hàm, thuật toán nội bộ — đó là việc của SWE.2/SWE.3.
+Agent SWE.2 đọc file của bạn bằng máy: phải giữ đúng cấu trúc heading, dòng ID, bảng Field/Subfield/Content.
+Điểm khác giữa đặc tả nguồn và SRS bạn viết: nguồn viết yêu cầu dạng gạch đầu dòng FR + AC; SRS cần mỗi hành vi là một Scenario có Input/Output cụ thể và Acceptance Criteria đo được, có truy vết về mã nguồn.
+
+## 2. CONTEXT (tóm tắt, xem COMMON để đầy đủ)
+- App Android Trợ lý Đạo diễn Livestream (mã LD): Pre-Live → Live → Post-Live; Live Mode chạy offline; stack Kotlin/Compose/Room/Supabase.
+- Không có tài liệu hệ thống nào ngoài đặc tả nguồn. Thiếu dữ kiện → tự quyết, ghi ASSUMPTION (A-nnn) + câu hỏi Q-code; chỉ hỏi người với quyết định sản phẩm (Q-prod).
+- TEXT-ONLY: không sơ đồ/ảnh/mermaid. Sơ đồ ngữ cảnh → bảng Entity + bảng Interface; sơ đồ trạng thái → bảng T-STM.
+- Ngôn ngữ: câu chuẩn tắc tiếng Anh ("The SW shall ..."); diễn giải tiếng Việt; chuỗi UI/từ cấm/câu bắt buộc trích nguyên văn tiếng Việt.
+
+## 3. INPUTS & OUTPUTS
+Đầu vào: (a) đặc tả nguồn (chỉ đọc); (b) danh sách Function đã chốt (mục 5.2).
+Đầu ra:
+- docs/SWE.1/LD_SWE1_<Function>_SRS.md — mỗi Function một file.
+- docs/SWE.1/_work/: function_registry, common_blocks (Section 2 và 3.1 dùng chung), deferred (ID hoãn P2/P3 kèm lý do), status (Function → NOT_STARTED / DRAFT / CHECKED / REVIEWED).
+- docs/SWE.1/QA/LD_SWE1_QA_Log: ASSUMPTION và câu hỏi.
+- docs/REVIEW/LD_SWE1_<Function>_SRS_Review_<ngày>: báo cáo review (chỉ đọc, không sửa SRS).
+Function đề xuất (14, chờ chủ dự án duyệt):
+F01 AccountPrivacy: FR-ACC-001..003, FR-SET-002; BR-004, BR-005.
+F02 SessionSetup: FR-SES-001..003, FR-PRD-001, FR-TPL-001..003; BR-001, BR-002.
+F03 ScriptAI: FR-AI-001..005; BR-003 (quota AI); C-1.
+F04 PreCheck: FR-PRE-001..004.
+F05 TextMatcher: BR-006, BR-007, NFR-ACC-001 (chuẩn hóa, so khớp âm tiết, kiểm soát báo giả).
+F06 TimelinePlanner: FR-TML-001..003.
+F07 LiveTeleprompter: FR-LIVE-002, 003, 004, 011, 012; AC-LIVE-002, AC-LIVE-012; NFR-PERF-002.
+F08 LiveGuardian: FR-LIVE-005, 006, 007; AC-LIVE-006; BR-007, BR-008; NFR-PERF-001.
+F09 LiveDirectorClock: FR-LIVE-008, 009, 010.
+F10 LiveSessionLifecycle: FR-LIVE-001, 014, 015, 016, 017 (chỉ phần MVP rút gọn); trạng thái phiên; C-3; NFR-REL, NFR-BAT, NFR-THERM, NFR-OEM.
+F11 PostLiveReport: FR-RPT-001, 003.
+F12 DictionarySync: FR-DICT-001, 002; FR-ADM-001, 002.
+F13 BillingEntitlement: FR-PAY-001..003; BR-003; C-2.
+F14 AppSettings: FR-SET-001; NFR-USE-001, NFR-A11Y-001.
+Thứ tự viết đề xuất: F05 → F08 (pilot, dừng cho người duyệt định dạng) → F07 → F10 → F09 → F06 → F04 → F03 → F02 → F12 → F11 → F13 → F01 → F14.
+
+## 4. HARD RULES
+1) Một file SRS = một Function; cấu trúc heading cố định (mục 6.1).
+2) Một Use Case (UC) = MỘT mục tiêu; tối đa 13 scenario mỗi UC; vượt thì tách UC.
+3) Mỗi UC có đủ 4 heading Main / Alternate / Edge / Exception. Loại không có scenario phải viết "None. <lý do cụ thể>", không để trống.
+4) Phân loại scenario đúng tiêu chí mục 5.4. Thao tác HỢP LỆ không bao giờ là Exception.
+5) Nhiều cơ chế kích hoạt cùng một hành động logic và cùng Then → gộp một scenario (When nêu hành động logic, OR chỉ giữa các cơ chế tương đương). Cơ chế có tiền điều kiện môi trường riêng (tai nghe/remote Bluetooth đã ghép, phím âm lượng khi bật tùy chọn) → tách scenario riêng. Nếu có playbook 01a (Functional), quy tắc của 01a là chuẩn.
+6) Given chỉ là TRẠNG THÁI tiền điều kiện; When là ĐÚNG MỘT trigger; không lặp trigger trong Given.
+7) Then không bao giờ là T.B.D. Mỗi kết quả quan sát được một dòng "The SW shall ...".
+8) Output Data nêu GIÁ TRỊ KẾT QUẢ; chỉ viết "Unchanged" khi thật sự không đổi. Scenario Main mà cả 4 ô Output đều Unchanged là sai.
+9) Acceptance Criteria: đánh số; mỗi mục có "shall" + con số + đơn vị + điều kiện đo. Số liệu lấy ĐÚNG từ nguồn; chưa chốt thì giả định + Q-code.
+10) Mỗi scenario và NFR có "Source reference" chứa ít nhất một mã nguồn thật (FR-, NFR-, BR-, AC-, C-, hoặc màn hình Snn). Không bịa mã.
+11) Điều khiển đang bị vô hiệu (disabled) không thể bấm: đừng viết "bấm nút disabled"; viết scenario của sự kiện LÀM nút bị vô hiệu.
+12) Mỗi chuyển trạng thái quan trọng phải được nêu ở scenario gây ra nó.
+13) Hành vi thuộc hai UC: viết ở UC sở hữu mục tiêu; UC kia tham chiếu bằng ID đầy đủ trong Dependency.
+14) Không lộ thiết kế (tên class/hàm/thuật toán). API nền tảng chỉ được nêu khi là điều kiện môi trường (ví dụ "audio focus bị mất").
+15) FR giai đoạn P2/P3 không viết scenario; liệt kê ở mục Traceability là "Deferred (P2)" / "Deferred (P3)". FR hỗn hợp (ví dụ FR-LIVE-017) chỉ viết phần MVP.
+16) FR "Won't" (ví dụ FR-PAY-003: không có VietQR/PayOS/SePay trong app) là ràng buộc CẤM: vẫn phải phủ — viết scenario Exception/Inspection hoặc nêu ở Out of Scope + Traceability.
+17) G1..G13 (vấn đề PRD cũ), A, RK, BG trong nguồn là thông tin, không bắt buộc phủ.
+18) Mọi đầu ra TEXT-ONLY; không sửa đặc tả nguồn; không tự gửi tài liệu ra ngoài.
+19) Không bịa pháp lý/chính sách; chỉ trích mã của nguồn.
+20) Số liệu giữ nguyên văn: partial → cảnh báo ≤ 300 ms (p95); không báo lặp cùng mục trong 10 giây; severity 2: banner vàng 3 giây, không rung; severity 3: viền đỏ nhấp nháy 3 giây (≤ 3 lần/giây), rung 200 ms, banner 5 giây; Smart Pause khi ≥ 3 giây không khớp; fallback khi ASR lỗi ≥ 3 lần trong 60 giây; checkpoint 5 giây; entitlement cache offline ≤ 7 ngày; Free 30 phút/phiên và 3 kịch bản AI/tuần; Pro 100/tháng; mốc nhắc câu bắt buộc 15 phút, khớp ≥ 80% âm tiết.
+
+## 5.1 PROCEDURE — TỔNG QUAN
+Ba lệnh (skill): INTAKE (một lần), WRITE-SRS (mỗi Function), REVIEW (mỗi Function). Mọi bước ghi QA Log theo COMMON mục 6.
+Phân vai với 4 skill chuyên biệt (mỗi skill có playbook riêng: 01a, 01b, 01c, 01d). Playbook điều phối này giữ INTAKE, tổng quan, REVIEW và kiểm phủ toàn cục; khi WRITE-SRS một Function thì làm lần lượt: (a) Functional (01a): SRS mục 1-3, Use Case và Scenario; (b) Non-functional (01b): mục 4; (c) Environment Impact (01c): mục 5; (d) Dependency (01d): điền trường Dependency của mọi scenario, kể cả liên file; rồi REVIEW. Nếu bên nhận chỉ có playbook này (không có 01a-01d), dùng mục 5.3 như quy trình gộp rút gọn.
+Điểm duyệt của người (HITL): (1) chốt danh sách Function; (2) cây Feature → UC → tiêu đề scenario của từng Function; (3) sau MỖI UC; (4) pilot đầu tiên duyệt định dạng.
+
+## 5.2 PROCEDURE — INTAKE (một lần)
+1) Quét đặc tả nguồn, lập bảng inventory: mỗi dòng gồm ID, loại (FR/NFR/BR/AC/C/A/RK/BG/G/S), mức MoSCoW (PHẢI/NÊN/CÓ THỂ/Won't), release (MVP/P2/P3), mục nguồn, 1 dòng nội dung. Chỉ lấy ID ở dạng định nghĩa (in đậm đầu gạch đầu dòng hoặc ô đầu bảng).
+2) Đối chiếu từng FR/NFR/BR/AC/C với danh sách Function ở mục 3: mọi ID phải thuộc ít nhất một Function hoặc được đánh dấu Deferred / Out of scope kèm lý do. Số ID chưa gán phải bằng 0.
+3) Trình bày bảng Function cho người, một câu hỏi duy nhất: chấp nhận đề xuất (khuyến nghị) hay gộp/tách. Ghi bản chốt vào function_registry.
+4) Tạo common_blocks: Section 2 chung (thực thể ngoài, interface, bảng T-STM trạng thái phiên chuyển từ sơ đồ trạng thái của nguồn) và các Condition dùng nhiều nơi (ví dụ "The session is in LIVE state", "The microphone permission is granted", "The device is offline").
+5) Tạo deferred, status, QA Log. Báo số Function, số ID chưa gán (=0), danh sách Q-prod còn mở (hiện không còn câu nào chặn: số tiền thật PRICE_X1/X2 điền sau, kênh web mặc định không có; giá tham số, Kotlin, từ điển do AI, không luật sư, API sàn đã chốt — xem COMMON mục 2A) — không chặn.
+
+## 5.3 PROCEDURE — WRITE-SRS (một Function)
+1) Điều kiện vào: Function có trong registry. Nếu file SRS đã có thì TIẾP TỤC (không ghi đè).
+2) Thu thập nguồn: đọc nguyên văn các mục nguồn của Function (FR, AC, BR, NFR, C, màn hình, phụ lục từ điển/câu bắt buộc). Lập bảng nháp: ID → ý chính → số liệu đo được → loại scenario dự kiến.
+3) Đề xuất cây Feature → UC → danh sách tiêu đề scenario theo 4 loại (dạng danh sách văn bản). Người duyệt (HITL 2).
+4) Viết khung: Section 1, 2 (lấy từ common_blocks, cắt đúng phạm vi), 3.1 Condition, các heading Feature/UC/loại scenario (loại trống ghi "None. <lý do>").
+5) Với MỖI UC: viết Description ("The SW shall ..."), rồi từng scenario theo mẫu mục 6.2. Dùng Condition 3.1 nguyên văn trong Given. Điền Source reference. Số liệu thiếu → giá trị giả định + dòng "⚠️ Not yet confirmed (Qn)" + A-nnn trong QA Log. Chạy SELF-CHECK (mục 7) cho UC đó. Dừng cho người duyệt (HITL 3), xong mới sang UC kế.
+6) NFR: mỗi NFR nguồn của Function → một khối NFR (mẫu 6.3). Mục NFR trống ghi "No applicable requirement for this function was identified."
+7) Section 5 (tác động môi trường vận hành): chỉ nêu tài nguyên scenario thật sự dùng — phần cứng (micro, loa/tai nghe BT, rung, màn hình, pin), hệ điều hành (Foreground Service microphone, audio focus, Doze/OEM kill, nhiệt độ), truyền thông (HTTPS tới Supabase, phím media Bluetooth), bộ nhớ/lưu trữ (chỉ mục trong RAM, Room/SQLite, model ASR ≥ 500 MB, EncryptedSharedPreferences).
+8) Section 6 Traceability: bảng Source ID → Covered by, gồm cả Deferred, Out of scope, Prohibition.
+9) Tạo Table of Contents; chạy kiểm cuối; cập nhật Record of change, status, QA Log.
+
+## 5.4 PROCEDURE — PHÂN LOẠI SCENARIO
+MAIN: luồng thành công chính đạt mục tiêu của UC với một trigger riêng.
+ALTERNATE: biến thể HỢP LỆ và thành công (trigger/đường đi/trạng thái đầu khác nhưng kết quả bình thường): bỏ qua báo lặp trong 10 giây, khác biệt Free và Pro, chế độ fallback hợp lệ.
+EDGE: điều kiện BIÊN hợp lệ: ngưỡng, giới hạn số lượng, đúng mốc thời gian, cụm 1 âm tiết, giá trị lớn nhất/nhỏ nhất.
+EXCEPTION: lỗi/từ chối THẬT: thiếu quyền micro, mất mạng, ASR lỗi, vượt quota, dữ liệu sai schema, token hết hạn, hết pin.
+Mẹo quyết định: nếu người dùng làm đúng và hệ thống làm đúng theo luật nghiệp vụ → Main/Alternate/Edge. Nếu thao tác không thể hoàn thành vì điều kiện bên ngoài → Exception.
+Thứ tự đánh số: số UC tăng theo thứ tự tài liệu trong một Feature; số scenario tăng liên tục trong một loại của một UC. Bỏ scenario: ghi "Retired ID: <id> (not reused)".
+
+## 5.5 PROCEDURE — REVIEW (chỉ đọc)
+Ghi báo cáo, KHÔNG sửa SRS. Mỗi finding: ID scenario, mô tả, bằng chứng (trích dòng), mức Major/Minor/Info, đề xuất sửa. Kiểm: R-A phân loại scenario; R-B trigger và Given≠When; R-C Output cụ thể; R-D AC đo được và số liệu khớp nguồn; R-E phủ nguồn, không scenario "mồ côi"; R-F không lộ thiết kế; R-G nhất quán liên file (Section 2, 3.1, Dependency trỏ ID tồn tại); R-H không vi phạm ràng buộc cứng C-1..C-4, BR-004 và danh sách "không mặc định là đúng"; R-I TEXT-ONLY và T-STM hợp lệ; R-J Technical Feasibility hợp lý với Android. Kết luận: PASS / PASS WITH FINDINGS / FAIL. Sửa lỗi theo nguyên tắc sửa TOÀN CỤC (mọi scenario cùng lỗi), không hạ mức finding để qua cổng.
+
+## 6.1 OUTPUT FORMATS — KHUNG TÀI LIỆU
+Heading cố định (SWE.2 tìm theo số mục):
+[BLOCK]
+# LD
+Software Requirement Specification — <Function>
+Project Code: LD · Version · Record of change (bảng: No, Date, Version, Change Description, Reason, Creator, Reviewer, Approver)
+# Table of Contents
+# 1 Introduction   (1.1 Purpose, 1.2 Scope, 1.3 Definitions Acronyms and Abbreviations, 1.4 References, 1.5 Overview)
+# 2 System Context   (2.1 SW Context Diagram = bảng Entity + bảng Interface; 2.2 SW Boundary = In Scope / Out of Scope; 2.3 Operating Modes = bảng T-STM)
+# 3 Functional Requirements
+## 3.1 Condition definition   (bảng: #, Condition, Description)
+## 3.2 <Feature>   (dòng "Description: ...")
+### 3.2.1 <Feature> – <UC name>
+ID: LD_<Feature>_UC_001<br>
+Description: The SW shall <mục tiêu UC>.
+#### 3.2.1.1 Main Scenario
+##### 3.2.1.1.1 <Scenario title>   (bảng scenario)
+#### 3.2.1.2 Alternate Scenario / 3.2.1.3 Edge Scenario / 3.2.1.4 Exception Scenario
+# 4 Non-functional Requirements   (4.1 Performance, 4.2 Reliability & Availability, 4.3 Security & Privacy, 4.4 Usability & Accessibility, 4.5 Resource Constraints, 4.6 Maintainability & Portability)
+# 5 Operating environment impact analysis   (5.1 Hardware, 5.2 Operating System, 5.3 Communication, 5.4 Memory / Storage)
+# 6 Traceability   (bảng: Source ID, Covered by)
+[/BLOCK]
+Bảng Entity: Entity ID (EXT-...), Entity, Type (Actor / Hardware / Internal service / External service / Data store), Interaction. Bảng Interface: Interface ID (IF-...), Direction, Data, Description.
+ID: Feature là CamelCase không dấu cách (GuardianAlert). UC: LD_<Feature>_UC_<nnn>. Scenario: LD_<Feature>_UC_<nnn>_SC_<MAIN|ALTERNATE|EDGE|EXCEPTION>_<nnn>. NFR: LD_NFR_<CATEGORY>_<nnn> (PERFORMANCE, RELIABILITY, SECURITY, PRIVACY, USABILITY, ACCESSIBILITY, RESOURCE, MAINTAINABILITY).
+
+## 6.2 OUTPUT FORMATS — BẢNG SCENARIO
+Header cố định "| Field | Subfield | Content |". Dòng tiếp của cùng Field để trống ô Field. Dùng <br> để xuống dòng trong ô.
+[BLOCK]
+| Field | Subfield | Content |
+| --- | --- | --- |
+| ID | | LD_GuardianAlert_UC_001_SC_MAIN_001 |
+| Type | | Functional |
+| Product Variant | | Common |
+| Status | | Draft |
+| Description | Given | The session is in LIVE state <br>AND the dictionary contains the severity 3 term "trị dứt điểm" |
+| | When | The system receives an ASR partial result containing "trị dứt điểm" |
+| | Then | The SW shall flash the screen border red<br>The SW shall vibrate the device |
+| Input Data | State | Session state = LIVE |
+| | Audio | Microphone active; ASR partial text contains the phrase |
+| | UI | Live Mode screen displayed |
+| | Data | Matched term severity = 3 |
+| Output Data | State | Guardian state = Alerting (severity 3) |
+| | Audio | Microphone remains active |
+| | UI | Red border #DC2626 flashing 3 seconds at most 3 times per second; banner 5 seconds |
+| | Data | One violation event recorded (matched text only) |
+| Acceptance Criteria | | 1. The alert shall appear within 300 ms (p95) after the partial result is received. |
+| Verification | | Test |
+| Dependency | | LD_NFR_PERFORMANCE_001 |
+| Priority | | Critical |
+| Operating mode | | Normal |
+| Technical Feasibility | | FEASIBLE — <lý do> |
+| Source reference | | FR-LIVE-005: ...<br>FR-LIVE-006: ...<br>AC-LIVE-006: ≤300 ms (p95) |
+| Interfaces | | IF-ASR-TEXT, IF-UI-ALERT, IF-HAPTIC |
+[/BLOCK]
+Giá trị cho phép: Product Variant = Common | Free | Pro. Status = Draft | Reviewed | Approved. Verification = Test | Analysis | Inspection | Demonstration. Priority = Critical | High | Medium | Low. Operating mode = Normal | Degraded | Offline | Recovery. Technical Feasibility bắt đầu bằng FEASIBLE | UNKNOWN | INFEASIBLE rồi " — lý do". Interfaces = các IF-... hoặc T.B.D (cho phép, SWE.2 sẽ thiết kế). Input Data/Audio và UI ghi "Any" nếu không liên quan.
+Ghi chú dưới bảng, theo thứ tự: dòng "⚠️ Not yet confirmed (Qn): ..." → "Business Rule: ..." → "Retired ID: ...".
+
+## 6.3 OUTPUT FORMATS — NFR, SECTION 5, TRACEABILITY
+Khối NFR (bảng hai cột, dòng đầu là ID):
+[BLOCK]
+| ID | LD_NFR_PERFORMANCE_001 |
+| --- | --- |
+| Type | Non-Functional |
+| Product Variant | Common |
+| Status | Draft |
+| Description | The SW shall raise a Guardian alert within 300 ms (p95) after an ASR partial result containing a prohibited phrase is received, measured on the 5 reference devices. |
+| Acceptance Criteria | The time from partial-result receipt to alert display shall be 300 ms or less at the 95th percentile. |
+| Verification | Test |
+| Source reference | NFR-PERF-001: partial → cảnh báo ≤300 ms (p95) |
+| Priority | Critical |
+[/BLOCK]
+Khối Section 5 (bảng "| Field | Value |"): Requirement ID (liệt kê scenario ID, nhóm khác nhau ngăn bằng <hr>), HW Element hoặc Resource Type, Impact Type (Usage / Constraint), Impact Description ("The SW shall use ... to ..."), Severity (Low/Medium/High), Risk (ví dụ "None identified. <lý do>").
+Traceability: bảng "| Source ID | Covered by |"; mỗi dòng một ID nguồn → danh sách scenario/NFR ID, hoặc "Deferred (P2) — <lý do>", "Out of scope — <lý do>", "Prohibition — <scenario/mục>".
+Bảng T-STM cho 2.3: dùng mẫu T-STM ở COMMON; chỉ giữ tập con trạng thái mà Function hoạt động.
+
+## 7. SELF-CHECK CHECKLIST (làm theo thứ tự; ghi ĐẠT/KHÔNG ĐẠT + dòng bằng chứng)
+LỖI (phải sửa):
+E-STRUCT: thiếu heading bắt buộc (1.1–1.5, 2.1–2.3, 3, 3.1, 4, 5, 6).
+E-FENCE: có khối mã plantuml/mermaid/dot/uml hoặc liên kết ảnh.
+E-UC-ID: heading UC (3.x.y) không có dòng "ID: LD_<Feature>_UC_nnn".
+E-SC-ID: ID scenario sai mẫu, không khớp UC chứa nó, hoặc loại (MAIN/ALTERNATE/EDGE/EXCEPTION) không khớp heading loại.
+E-DUP: trùng ID scenario hoặc NFR.
+E-FIELD: thiếu/rỗng một trường bắt buộc (ID, Type, Product Variant, Status, Given, When, Then, Input State/Audio/UI/Data, Output State/Audio/UI/Data, Acceptance Criteria, Verification, Dependency, Priority, Operating mode, Technical Feasibility, Source reference, Interfaces).
+E-THEN: Then rỗng hoặc T.B.D.
+E-SRCREF: Source reference không chứa mã nguồn nào.
+E-NFR: khối NFR thiếu hàng bắt buộc; ID NFR sai mẫu.
+E-SEC5: khối Section 5 thiếu Requirement ID, Impact Type, Impact Description, Severity hoặc Risk.
+CẢNH BÁO (sửa hoặc giải trình):
+W-GWT-DUP: một mệnh đề Given gần giống When.
+W-AC: Acceptance Criteria thiếu "shall" hoặc thiếu con số/đơn vị.
+W-MAIN-NOCHANGE: scenario Main có Output toàn "Unchanged".
+W-UC-SIZE: UC có hơn 13 scenario.
+W-CATEGORY: heading loại scenario trống và không có "None. ...".
+W-DEP: Dependency trỏ ID không tồn tại trong file hoặc danh sách ID đã biết.
+W-FEAS: Technical Feasibility không bắt đầu bằng FEASIBLE/UNKNOWN/INFEASIBLE.
+KIỂM PHỦ: mọi ID loại FR (MVP), NFR, BR, AC, C của Function xuất hiện ít nhất một lần trong Source reference hoặc mục Traceability; ID không tồn tại trong nguồn = lỗi gõ. FR P2/P3 phải nằm trong Traceability là Deferred. FR Won't có phủ dạng cấm.
+KIỂM CUỐI: Record of change đã cập nhật; mọi "⚠️ Not yet confirmed (Qn)" có mục ASSUMPTION/Q trong QA Log; Section 2 và 3.1 đồng bộ với các file SRS khác.
+
+## 8. WORKED EXAMPLE (rút gọn, Function LiveGuardian)
+Feature GuardianAlert, UC LD_GuardianAlert_UC_001 "GuardianAlert – Alert on Prohibited Phrase". Description: "The SW shall detect a prohibited phrase in the ASR partial/final text of a LIVE session and shall alert the user according to the phrase severity."
+Scenario đề xuất:
+- MAIN_001 severity 3: viền đỏ + rung 200 ms + banner "Đã nói: trị dứt điểm → Hãy nói: hỗ trợ cải thiện" 5 giây; AC trong 300 ms (p95). Nguồn: FR-LIVE-005, FR-LIVE-006, AC-LIVE-006, BR-004.
+- ALTERNATE_001 severity 2: banner vàng 3 giây, không rung (trigger là sự kiện hệ thống, điều kiện khác baseline severity 3). Nguồn: FR-LIVE-006.
+- ALTERNATE_002 cùng từ trong 10 giây: không báo lại; sau ≥ 10 giây thì báo. Nguồn: FR-LIVE-005.
+- EDGE_001 cụm 1 âm tiết ("fake"): chỉ khớp chính xác; từ gần giống không báo. Nguồn: BR-007.
+- EXCEPTION_001 ASR lỗi ≥ 3 lần/60 giây: Guardian tạm dừng, trạng thái phiên → FALLBACK, đề xuất chế độ cuộn dự phòng; ngưỡng chuyển trạng thái 1 giây là giả định A-001 (Q1). Nguồn: FR-LIVE-004, sơ đồ trạng thái §5.2.
+UC thứ hai LD_MandatoryPhrase_UC_001: nhắc câu bắt buộc (thẻ xanh #60A5FA) khi chưa ghi nhận trong 15 phút tại mốc lặp; Alternate/Edge/Exception ghi "None. <lý do>". Nguồn: FR-LIVE-007, BR-008, FR-TML-003.
+NFR: LD_NFR_PERFORMANCE_001 (≤ 300 ms p95, nguồn NFR-PERF-001). Traceability: FR-LIVE-005 → MAIN_001, ALTERNATE_001, ALTERNATE_002; FR-LIVE-006 → MAIN_001, ALTERNATE_001; BR-007 → EDGE_001; NFR-PERF-001 → LD_NFR_PERFORMANCE_001.
+Cấu trúc mẫu này phải được bắt chước; nội dung chỉ để minh họa.
+
+## 9. COMMON MISTAKES
+- Viết thiết kế (tên class/hàm) vào SRS. Đúng: chỉ hành vi quan sát được.
+- Xếp thao tác hợp lệ vào Exception. Đúng: Alternate hoặc Edge.
+- Tách scenario theo từng cơ chế kích hoạt tương đương dù Then giống hệt. Đúng: gộp bằng OR; chỉ tách khi cơ chế có tiền điều kiện môi trường riêng.
+- Given nhắc lại When ("When người dùng chạm; Given người dùng đã chạm").
+- Output toàn "Unchanged" cho scenario làm thay đổi trạng thái.
+- Acceptance Criteria mơ hồ ("nhanh", "ngay lập tức") thay vì "within 300 ms (p95)".
+- Bịa mã nguồn (FR-LIVE-099) hoặc bịa số liệu; không ghi ASSUMPTION khi tự đặt ngưỡng.
+- Bỏ qua FR "Won't" và FR P2/P3 thay vì ghi vào Traceability.
+- Chép khối mermaid của sơ đồ trạng thái nguồn. Đúng: chuyển thành bảng T-STM.
+- Viết quá 13 scenario trong một UC; để trống heading loại scenario.
+- Dừng lại hỏi người cho mọi thiếu sót nhỏ. Đúng: chọn khuyến nghị + ASSUMPTION; chỉ hỏi Q-prod.
+- Sửa đặc tả nguồn hoặc SRS của Function khác.
+- Quên Section 5 hoặc Traceability.
+
+## 10. HAND-OFF
+Bàn giao cho agent SWE.2: các file docs/SWE.1/LD_SWE1_<Function>_SRS.md đã REVIEWED. Agent SWE.2 sẽ đọc: dòng ID và Description của từng UC (heading 3.x.y), bảng scenario (ID, Given/When/Then, Input/Output, Acceptance Criteria, Interfaces), bảng Entity/Interface ở 2.1, bảng T-STM ở 2.3, NFR ở mục 4 và tác động môi trường ở mục 5. Vì vậy KHÔNG đổi cấu trúc heading và tên trường.
+Nhận từ con người: quyết định danh sách Function; duyệt pilot; trả lời Q-prod (không chặn).
+Điều kiện hoàn tất SWE.1: mọi Function có file SRS trạng thái REVIEWED; kiểm cấu trúc không còn lỗi E-*; kiểm phủ nguồn không còn ID chưa phủ; QA Log đầy đủ; Section 2 và 3.1 đồng bộ giữa các file; không có sơ đồ/ảnh; có một mục lục liệt kê các file SRS (Function, số UC/Scenario/NFR, trạng thái, câu hỏi mở).

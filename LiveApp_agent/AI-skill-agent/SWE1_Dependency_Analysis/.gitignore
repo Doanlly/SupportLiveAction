@@ -1,0 +1,4 @@
+# Working data of a run (not part of the skill definition)
+/input/
+/output/
+__pycache__/

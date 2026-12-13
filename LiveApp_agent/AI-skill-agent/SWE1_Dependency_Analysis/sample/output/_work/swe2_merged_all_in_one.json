@@ -1,0 +1,172 @@
+{
+  "srs_file": "sample/output/_work/merged_all_in_one.md",
+  "total_usecases": 4,
+  "total_scenarios": 11,
+  "cycles_detected": [
+    [
+      "LD_GuardianAlert_UC_001",
+      "LD_LiveInterruption_UC_001",
+      "LD_GuardianAlert_UC_001"
+    ]
+  ],
+  "dependency_graph": {
+    "LD_GuardianAlert_UC_001": [
+      "LD_LiveInterruption_UC_001",
+      "LD_LivePrecheck_UC_001"
+    ],
+    "LD_MandatoryPhrase_UC_001": [
+      "LD_LivePrecheck_UC_001"
+    ],
+    "LD_LiveInterruption_UC_001": [
+      "LD_GuardianAlert_UC_001"
+    ]
+  },
+  "usecases_srs_order": [
+    {
+      "usecase_id": "LD_GuardianAlert_UC_001",
+      "title": "GuardianAlert – Alert on Prohibited Phrase",
+      "description": "The SW shall detect a prohibited phrase in the ASR partial/final text of a LIVE session and shall alert the user according to the phrase severity.",
+      "feature": "GuardianAlert",
+      "section": "3.2",
+      "scenarios": [
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_MAIN_002",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_ALTERNATE_001",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_EDGE_001",
+          "type": "EDGE"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_EXCEPTION_001",
+          "type": "EXCEPTION"
+        }
+      ]
+    },
+    {
+      "usecase_id": "LD_MandatoryPhrase_UC_001",
+      "title": "MandatoryPhrase – Remind Missing Mandatory Phrase",
+      "description": "The SW shall remind the user to say a mandatory phrase when the phrase has not been recognized in the last 15 minutes at a reminder trigger.",
+      "feature": "MandatoryPhrase",
+      "section": "3.3",
+      "scenarios": [
+        {
+          "id": "LD_MandatoryPhrase_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        }
+      ]
+    },
+    {
+      "usecase_id": "LD_LivePrecheck_UC_001",
+      "title": "LivePrecheck – Start Live After Checklist",
+      "description": "The SW shall start a LIVE session from the PRECHECK state when the checklist allows it or the user overrides the remaining severity 3 findings.",
+      "feature": "LivePrecheck",
+      "section": "3.4",
+      "scenarios": [
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_ALTERNATE_001",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_ALTERNATE_002",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_EXCEPTION_001",
+          "type": "EXCEPTION"
+        }
+      ]
+    },
+    {
+      "usecase_id": "LD_LiveInterruption_UC_001",
+      "title": "LiveInterruption – Resume Live After ASR Recovery",
+      "description": "The SW shall resume the LIVE session from the FALLBACK state when the cause of the ASR errors has ended.",
+      "feature": "LiveInterruption",
+      "section": "3.5",
+      "scenarios": [
+        {
+          "id": "LD_LiveInterruption_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        }
+      ]
+    }
+  ],
+  "processing_order": [
+    {
+      "usecase_id": "LD_LivePrecheck_UC_001",
+      "scenarios": [
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_ALTERNATE_001",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_ALTERNATE_002",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_LivePrecheck_UC_001_SC_EXCEPTION_001",
+          "type": "EXCEPTION"
+        }
+      ]
+    },
+    {
+      "usecase_id": "LD_MandatoryPhrase_UC_001",
+      "scenarios": [
+        {
+          "id": "LD_MandatoryPhrase_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        }
+      ]
+    },
+    {
+      "usecase_id": "LD_GuardianAlert_UC_001",
+      "scenarios": [
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_MAIN_002",
+          "type": "MAIN"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_ALTERNATE_001",
+          "type": "ALTERNATE"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_EDGE_001",
+          "type": "EDGE"
+        },
+        {
+          "id": "LD_GuardianAlert_UC_001_SC_EXCEPTION_001",
+          "type": "EXCEPTION"
+        }
+      ]
+    },
+    {
+      "usecase_id": "LD_LiveInterruption_UC_001",
+      "scenarios": [
+        {
+          "id": "LD_LiveInterruption_UC_001_SC_MAIN_001",
+          "type": "MAIN"
+        }
+      ]
+    }
+  ]
+}

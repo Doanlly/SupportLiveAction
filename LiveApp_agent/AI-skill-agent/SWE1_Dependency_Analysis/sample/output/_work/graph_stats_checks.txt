@@ -1,0 +1,16 @@
+### Statistics (every number in the report comes from this block)
+| File | N | A none | B full | C partial | D gap only | L legacy | X unprocessed/invalid |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| LD_SWE1_LiveGuardian_SRS.md | 6 | 0 | 5 | 1 | 0 | 0 | 0 |
+| LD_SWE1_LiveSessionLifecycle_SRS.md | 5 | 2 | 3 | 0 | 0 | 0 | 0 |
+| TOTAL | 11 | 2 | 8 | 1 | 0 | 0 | 0 |
+
+A+B+C+D+L+X = 11 (N = 11); scenario links = 9; NFR links = 5; gap items = 1; UC-level edges = 3; file-level edges = 2
+
+### Checks
+- [I] I-CYCLE-FILE file: LD_SWE1_LiveGuardian_SRS.md -> LD_SWE1_LiveSessionLifecycle_SRS.md -> LD_SWE1_LiveGuardian_SRS.md (aggregated; fine while the UC graph is acyclic)
+- [I] I-NFR-UNUSED LD_NFR_PERFORMANCE_002: no scenario cites this NFR (goes to the 'NFR not applicable' table)
+- [I] I-SWE2-MERGED-CYCLE corpus: LD_GuardianAlert_UC_001 -> LD_LiveInterruption_UC_001 -> LD_GuardianAlert_UC_001 (only if the files were merged into one SRS: MAIN Output state of one UC equals MAIN Input state of another)
+
+Result: 0 error(s), 0 warning(s), 3 info
+exit=0

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!DOCTYPE report PUBLIC "-//JACOCO//DTD Report 1.1//EN" "report.dtd">
+<report name="Kover Gradle Plugin report for :matcher (fixture)">
+  <package name="app/livedirector/matcher/domain">
+    <class name="app/livedirector/matcher/domain/ForbiddenPhraseMatcher" sourcefilename="ForbiddenPhraseMatcher.kt">
+      <method name="findMatches" desc="(Ljava/lang/String;)Ljava/util/List;" line="49">
+        <counter type="INSTRUCTION" missed="3" covered="61"/><counter type="BRANCH" missed="0" covered="4"/><counter type="LINE" missed="0" covered="11"/>
+      </method>
+      <counter type="INSTRUCTION" missed="9" covered="258"/>
+      <counter type="BRANCH" missed="3" covered="33"/>
+      <counter type="LINE" missed="4" covered="61"/>
+      <counter type="METHOD" missed="0" covered="8"/>
+      <counter type="CLASS" missed="0" covered="1"/>
+    </class>
+    <class name="app/livedirector/matcher/domain/ForbiddenPhraseMatcher$Indexed" sourcefilename="ForbiddenPhraseMatcher.kt">
+      <counter type="INSTRUCTION" missed="0" covered="21"/><counter type="LINE" missed="0" covered="3"/><counter type="METHOD" missed="0" covered="1"/><counter type="CLASS" missed="0" covered="1"/>
+    </class>
+    <class name="app/livedirector/matcher/domain/ForbiddenPhraseMatcher$Companion" sourcefilename="ForbiddenPhraseMatcher.kt">
+      <counter type="INSTRUCTION" missed="0" covered="6"/><counter type="LINE" missed="0" covered="2"/><counter type="METHOD" missed="0" covered="1"/><counter type="CLASS" missed="0" covered="1"/>
+    </class>
+    <class name="app/livedirector/matcher/domain/SyllableNormalizer" sourcefilename="SyllableNormalizer.kt">
+      <counter type="INSTRUCTION" missed="0" covered="74"/>
+      <counter type="LINE" missed="0" covered="12"/>
+      <counter type="METHOD" missed="0" covered="4"/>
+      <counter type="CLASS" missed="0" covered="1"/>
+    </class>
+    <class name="app/livedirector/matcher/domain/SyllableNormalizer$Syllable" sourcefilename="SyllableNormalizer.kt">
+      <counter type="INSTRUCTION" missed="0" covered="15"/><counter type="LINE" missed="0" covered="2"/><counter type="METHOD" missed="0" covered="3"/><counter type="CLASS" missed="0" covered="1"/>
+    </class>
+  </package>
+  <counter type="INSTRUCTION" missed="9" covered="374"/>
+  <counter type="BRANCH" missed="3" covered="33"/>
+  <counter type="LINE" missed="4" covered="80"/>
+</report>

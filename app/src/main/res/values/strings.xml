@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Support Live</string>
+    <string name="service_channel_name">Live Service</string>
+    <string name="service_channel_description">Background foreground service for Support Live</string>
+    <string name="service_running_notification">Service đang chạy nền</string>
+    <string name="service_status_running">Service: Đang chạy</string>
+    <string name="service_status_stopped">Service: Đã dừng</string>
+    <string name="action_start">Bắt đầu Service</string>
+    <string name="action_stop">Dừng Service</string>
+</resources>

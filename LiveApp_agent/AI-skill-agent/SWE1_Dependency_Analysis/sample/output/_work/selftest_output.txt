@@ -1,0 +1,24 @@
+PASS parse: 2 scenarios, 2 UCs, 1 condition
+PASS class A for None/None
+PASS condition expanded into 2 atoms
+PASS candidate: state-eq producer found
+PASS cycle A<->B detected (scenario + UC level)
+PASS cycle is an error
+PASS acyclic: no cycle, class B for B-scenario
+PASS UC levels 0 and 1
+PASS swe2 view mirrors the explicit edge
+PASS T.B.D -> class X + E-FORMAT
+PASS legacy ID-only -> class L + W-LEGACY
+PASS candidates: a scenario that only KEEPS a state is not a producer
+PASS dangling target -> E-DANGLING
+PASS gap-only -> class D
+PASS link+gap -> class C
+PASS ID inside quote -> E-IDINQUOTE
+PASS self reference -> E-SELF
+PASS unknown Type -> E-TYPE
+PASS swe2_dep_ucs: SC id -> parent UC, NFR ignored
+PASS update tool: valid mapping -> exit 0, source untouched
+PASS update tool: T.B.D value rejected, nothing written
+
+selftest: 21 passed, 0 failed
+exit=0

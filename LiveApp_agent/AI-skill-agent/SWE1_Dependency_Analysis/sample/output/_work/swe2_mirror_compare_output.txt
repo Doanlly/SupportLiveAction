@@ -1,0 +1,5 @@
+LD_SWE1_LiveGuardian_SRS.md: graph equal=True; UC order equal=True; cycles equal (as node sets)=True; real cycles=0
+LD_SWE1_LiveSessionLifecycle_SRS.md: graph equal=True; UC order equal=True; cycles equal (as node sets)=True; real cycles=0
+ALL FILES (hypothetical merge): graph equal=True; UC order equal=True; cycles equal (as node sets)=True; real cycles=1
+ALL EQUAL
+exit=0

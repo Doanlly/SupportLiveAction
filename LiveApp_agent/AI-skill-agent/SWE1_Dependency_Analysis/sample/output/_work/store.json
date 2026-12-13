@@ -1,0 +1,384 @@
+{
+ "files": [
+  {
+   "path": "sample\\input\\LD_SWE1_LiveGuardian_SRS.md",
+   "name": "LD_SWE1_LiveGuardian_SRS.md",
+   "scenarios": [
+    {
+     "id": "LD_GuardianAlert_UC_001_SC_MAIN_001",
+     "uc": "LD_GuardianAlert_UC_001",
+     "type": "MAIN",
+     "file": "LD_SWE1_LiveGuardian_SRS.md",
+     "line": 150,
+     "dep_line": 167,
+     "feature": "GuardianAlert",
+     "section": "3.2",
+     "given": "The session is in LIVE state <br>AND the dictionary contains the severity 3 term \"trị dứt điểm\"",
+     "when": "The system receives an ASR partial result containing \"trị dứt điểm\"",
+     "then": "The SW shall flash the screen border red<br>The SW shall vibrate the device<br>The SW shall display the banner \"Đã nói: trị dứt điểm → Hãy nói: hỗ trợ cải thiện\"",
+     "in_state": "Session state = LIVE<br>Guardian state = Listening",
+     "out_state": "Guardian state = Alerting (severity 3)",
+     "out_data": "Microphone remains active <br> Red border `#DC2626` flashing for 3 seconds at no more than 3 times per second; banner shown for 5 seconds <br> One violation event recorded (term id, severity 3, elapsed time, matched text only)",
+     "ac": "1. The red border, vibration of 200 ms and banner shall appear within 300 ms (p95) after the partial result is received.<br>2. The banner shall remain visible for 5 seconds.<br>3. The border shall flash no more than 3 times per second.<br>4. Only the matched phrase shall be stored in the violation event; no audio and no full transcript.",
+     "dep": "LD_NFR_PERFORMANCE_001",
+     "src": "FR-LIVE-005: tra từng partial/final qua chỉ mục trie trong bộ nhớ<br>FR-LIVE-006: cảnh báo severity 3<br>AC-LIVE-006: ≤300 ms (p95)<br>BR-004: không lưu âm thanh"
+    },
+    {
+     "id": "LD_GuardianAlert_UC_001_SC_MAIN_002",
+     "uc": "LD_GuardianAlert_UC_001",
+     "type": "MAIN",
+     "file": "LD_SWE1_LiveGuardian_SRS.md",
+     "line": 178,
+     "dep_line": 195,
+     "feature": "GuardianAlert",
+     "section": "3.2",
+     "given": "The session is in LIVE state <br>AND the effective rules contain the severity 2 term \"tốt nhất\"",
+     "when": "The system receives an ASR partial result containing \"tốt nhất\"",
+     "then": "The SW shall display a yellow banner for 3 seconds<br>The SW shall not vibrate the device",
+     "in_state": "Session state = LIVE<br>Guardian state = Listening",
+     "out_state": "Guardian state = Alerting (severity 2)",
+     "out_data": "Microphone remains active <br> Yellow banner `#FBBF24` shown for 3 seconds; no vibration <br> One violation event recorded (severity 2)",
+     "ac": "1. The banner shall appear within 300 ms (p95) after the partial result is received.<br>2. The banner shall disappear 3 seconds after it appears.<br>3. The device shall not vibrate.",
+     "dep": "LD_NFR_PERFORMANCE_001",
+     "src": "FR-LIVE-006: cảnh báo severity 2 (banner vàng 3 giây, không rung)<br>FR-LIVE-005"
+    },
+    {
+     "id": "LD_GuardianAlert_UC_001_SC_ALTERNATE_001",
+     "uc": "LD_GuardianAlert_UC_001",
+     "type": "ALTERNATE",
+     "file": "LD_SWE1_LiveGuardian_SRS.md",
+     "line": 207,
+     "dep_line": 224,
+     "feature": "GuardianAlert",
+     "section": "3.2",
+     "given": "The session is in LIVE state <br>AND an alert for the same term was shown less than 10 seconds ago",
+     "when": "The system receives another ASR partial result containing the same term",
+     "then": "The SW shall not show a new alert for that term",
+     "in_state": "Last alert time of the term < 10 seconds ago",
+     "out_state": "Guardian state = Listening",
+     "out_data": "Microphone remains active <br> No new border, banner or vibration <br> No additional violation event for the repeated match",
+     "ac": "1. No alert shall be shown for the same term within 10 seconds after the previous alert.<br>2. A match of the same term 10 seconds or more after the previous alert shall raise a new alert.",
+     "dep": "LD_GuardianAlert_UC_001_SC_MAIN_001",
+     "src": "FR-LIVE-005: cùng một mục không báo lặp trong 10 giây"
+    },
+    {
+     "id": "LD_GuardianAlert_UC_001_SC_EDGE_001",
+     "uc": "LD_GuardianAlert_UC_001",
+     "type": "EDGE",
+     "file": "LD_SWE1_LiveGuardian_SRS.md",
+     "line": 236,
+     "dep_line": 253,
+     "feature": "GuardianAlert",
+     "section": "3.2",
+     "given": "The session is in LIVE state <br>AND the effective rules contain the one-syllable term \"fake\"",
+     "when": "The system receives an ASR partial result containing a one-syllable word that differs from \"fake\" by one character",
+     "then": "The SW shall not raise an alert",
+     "in_state": "Session state = LIVE",
+     "out_state": "Guardian state = Listening",
+     "out_data": "Microphone remains active <br> No alert <br> No violation event",
+     "ac": "1. A one-syllable term shall match only when the syllable is identical to the term (accent-sensitive).<br>2. A near-miss of a one-syllable term shall raise no alert.",
+     "dep": "None",
+     "src": "BR-007: cụm 1 âm tiết chỉ khớp chính xác"
+    },
+    {
+     "id": "LD_GuardianAlert_UC_001_SC_EXCEPTION_001",
+     "uc": "LD_GuardianAlert_UC_001",
+     "type": "EXCEPTION",
+     "file": "LD_SWE1_LiveGuardian_SRS.md",
+     "line": 265,
+     "dep_line": 282,
+     "feature": "GuardianAlert",
+     "section": "3.2",
+     "given": "The session is in LIVE state",
+     "when": "The system detects 3 or more ASR errors within 60 seconds",
+     "then": "The SW shall pause the Guardian<br>The SW shall suggest the fallback scroll mode",
+     "in_state": "Session state = LIVE<br>ASR error count in last 60 seconds >= 3",
+     "out_state": "Session state = FALLBACK<br>Guardian state = Paused",
+     "out_data": "Microphone state per ASR recovery policy <br> Fallback suggestion banner displayed <br> Error count recorded in technical log",
+     "ac": "1. The session state shall change to FALLBACK within 1 second after the third ASR error is detected within 60 seconds.<br>2. The Guardian shall raise no alert while paused.",
+     "dep": "None",
+     "src": "FR-LIVE-004: tự đề xuất fallback khi ASR lỗi ≥3 lần trong 60 giây<br>§5.2: LIVE → FALLBACK"
+    },
+    {
+     "id": "LD_MandatoryPhrase_UC_001_SC_MAIN_001",
+     "uc": "LD_MandatoryPhrase_UC_001",
+     "type": "MAIN",
+     "file": "LD_SWE1_LiveGuardian_SRS.md",
+     "line": 303,
+     "dep_line": 320,
+     "feature": "MandatoryPhrase",
+     "section": "3.3",
+     "given": "The session is in LIVE state <br>AND the session category requires the TPBVSK mandatory phrase<br>AND the phrase was not recognized in the last 15 minutes",
+     "when": "The repeat milestone for the mandatory phrase is reached",
+     "then": "The SW shall display the blue card \"Nhắc: hãy nói …\" with the mandatory phrase",
+     "in_state": "Session state = LIVE; mandatory phrase status = missed in last 15 minutes",
+     "out_state": "Mandatory phrase status = reminded",
+     "out_data": "Microphone remains active <br> Blue card `#60A5FA` shown with the phrase <br> One mandatory event recorded (phrase id, status = reminded, elapsed time)",
+     "ac": "1. The reminder card shall appear within 1 second after the milestone is reached.<br>2. The card shall show the full mandatory phrase.<br>3. When the user later says the phrase (match >= 80% of syllables), the card shall be marked ✓ and the status shall become said.",
+     "dep": "None",
+     "src": "FR-LIVE-007: nhắc câu bắt buộc<br>BR-008: câu bắt buộc TPBVSK<br>FR-TML-003: mốc lặp mỗi 15 phút"
+    }
+   ],
+   "ucs": {
+    "LD_GuardianAlert_UC_001": {
+     "id": "LD_GuardianAlert_UC_001",
+     "title": "GuardianAlert – Alert on Prohibited Phrase",
+     "feature": "GuardianAlert",
+     "section": "3.2",
+     "line": 142,
+     "description": "The SW shall detect a prohibited phrase in the ASR partial/final text of a LIVE session and shall alert the user according to the phrase severity.",
+     "file": "LD_SWE1_LiveGuardian_SRS.md"
+    },
+    "LD_MandatoryPhrase_UC_001": {
+     "id": "LD_MandatoryPhrase_UC_001",
+     "title": "MandatoryPhrase – Remind Missing Mandatory Phrase",
+     "feature": "MandatoryPhrase",
+     "section": "3.3",
+     "line": 295,
+     "description": "The SW shall remind the user to say a mandatory phrase when the phrase has not been recognized in the last 15 minutes at a reminder trigger.",
+     "file": "LD_SWE1_LiveGuardian_SRS.md"
+    }
+   },
+   "nfrs": {
+    "LD_NFR_PERFORMANCE_001": {
+     "id": "LD_NFR_PERFORMANCE_001",
+     "cat": "PERFORMANCE",
+     "file": "LD_SWE1_LiveGuardian_SRS.md",
+     "line": 343,
+     "description": "The SW shall raise a Guardian alert within 300 ms (p95) after an ASR partial result containing a prohibited phrase is received, measured on the 5 reference devices.",
+     "ac": "The time from partial-result receipt to alert display shall be 300 ms or less at the 95th percentile.",
+     "src": "NFR-PERF-001: partial → cảnh báo ≤300 ms (p95)"
+    }
+   },
+   "conditions": {
+    "the session is in live state": {
+     "name": "The session is in LIVE state",
+     "no": "1",
+     "atoms": [
+      "Session state = LIVE",
+      "ASR is running and delivering partial/final text",
+      "The effective dictionary rules (BR-001) are loaded in memory"
+     ]
+    },
+    "the dictionary contains the severity 3 term \"trị dứt điểm\"": {
+     "name": "the dictionary contains the severity 3 term \"trị dứt điểm\"",
+     "no": "2",
+     "atoms": [
+      "The term exists in the effective rules of the session with the replacement \"hỗ trợ cải thiện\""
+     ]
+    }
+   },
+   "entities": {
+    "EXT-USER": {
+     "name": "Người bán / KOC (người dùng)",
+     "type": "Actor"
+    },
+    "EXT-MIC": {
+     "name": "Micro thiết bị",
+     "type": "Hardware"
+    },
+    "EXT-ASR": {
+     "name": "Engine ASR (`AsrEngine`)",
+     "type": "Internal service"
+    },
+    "EXT-DICT": {
+     "name": "Từ điển cục bộ (SQLite)",
+     "type": "Data store"
+    },
+    "EXT-HAPTIC": {
+     "name": "Bộ rung",
+     "type": "Hardware"
+    }
+   },
+   "n_id_rows": 6,
+   "n_dep_rows": 6
+  },
+  {
+   "path": "sample\\input\\LD_SWE1_LiveSessionLifecycle_SRS.md",
+   "name": "LD_SWE1_LiveSessionLifecycle_SRS.md",
+   "scenarios": [
+    {
+     "id": "LD_LivePrecheck_UC_001_SC_MAIN_001",
+     "uc": "LD_LivePrecheck_UC_001",
+     "type": "MAIN",
+     "file": "LD_SWE1_LiveSessionLifecycle_SRS.md",
+     "line": 136,
+     "dep_line": 153,
+     "feature": "LivePrecheck",
+     "section": "3.2",
+     "given": "The session is in PRECHECK state <br>AND the microphone permission is granted <br>AND the pre-check checklist has no blocking item",
+     "when": "The user taps the button \"Bắt đầu Live\"",
+     "then": "The SW shall start the microphone foreground service<br>The SW shall start the ASR engine<br>The SW shall load the effective dictionary rules into memory<br>The SW shall display the Live Mode screen",
+     "in_state": "Session state = PRECHECK",
+     "out_state": "Session state = LIVE<br>ASR state = Running<br>Guardian state = Listening",
+     "out_data": "Microphone active; ASR delivering partial/final text <br> Live Mode screen displayed; screen kept on <br> Effective dictionary rules loaded in memory",
+     "ac": "1. The ASR engine shall be running within 5 seconds after the user taps the button.<br>2. The microphone foreground service shall be started only while the app is in the foreground.",
+     "dep": "T.B.D",
+     "src": "FR-LIVE-001: checklist trước khi lên sóng<br>FR-LIVE-016: FGS microphone khởi chạy lúc bấm Bắt đầu<br>C-3: chỉ start khi app ở tiền cảnh<br>NFR-PERF-003: tải model ASR ≤5 giây"
+    },
+    {
+     "id": "LD_LivePrecheck_UC_001_SC_ALTERNATE_001",
+     "uc": "LD_LivePrecheck_UC_001",
+     "type": "ALTERNATE",
+     "file": "LD_SWE1_LiveSessionLifecycle_SRS.md",
+     "line": 165,
+     "dep_line": 182,
+     "feature": "LivePrecheck",
+     "section": "3.2",
+     "given": "The session is in PRECHECK state <br>AND the pre-check checklist has a severity 3 finding",
+     "when": "The user taps the button \"Bắt đầu Live\"",
+     "then": "The SW shall display the override confirmation dialog<br>The SW shall keep the session in PRECHECK state",
+     "in_state": "Session state = PRECHECK",
+     "out_state": "Session state = PRECHECK<br>Override dialog = Displayed",
+     "out_data": "Microphone remains idle <br> Override confirmation dialog displayed <br> No override recorded yet",
+     "ac": "1. The dialog shall list the 1 or more severity 3 findings that remain.<br>2. The session shall remain in PRECHECK state until the user confirms.",
+     "dep": "T.B.D",
+     "src": "FR-PRE-004: bấm Bắt đầu Live khi còn severity 3 thì hiện hộp xác nhận"
+    },
+    {
+     "id": "LD_LivePrecheck_UC_001_SC_ALTERNATE_002",
+     "uc": "LD_LivePrecheck_UC_001",
+     "type": "ALTERNATE",
+     "file": "LD_SWE1_LiveSessionLifecycle_SRS.md",
+     "line": 193,
+     "dep_line": 210,
+     "feature": "LivePrecheck",
+     "section": "3.2",
+     "given": "The session is in PRECHECK state <br>AND the microphone permission is granted <br>AND the override confirmation dialog is displayed",
+     "when": "The user confirms the override in the dialog",
+     "then": "The SW shall record the override in the log<br>The SW shall start the microphone foreground service<br>The SW shall start the ASR engine<br>The SW shall load the effective dictionary rules into memory<br>The SW shall display the Live Mode screen",
+     "in_state": "Session state = PRECHECK<br>Override dialog = Displayed",
+     "out_state": "Session state = LIVE<br>ASR state = Running<br>Guardian state = Listening",
+     "out_data": "Microphone active; ASR delivering partial/final text <br> Live Mode screen displayed; screen kept on <br> One override event recorded; effective dictionary rules loaded in memory",
+     "ac": "1. The ASR engine shall be running within 5 seconds after the user confirms.<br>2. Exactly 1 override event shall be recorded per confirmation.",
+     "dep": "LD_LivePrecheck_UC_001_SC_MAIN_001",
+     "src": "FR-PRE-004: cho phép override và ghi log<br>FR-LIVE-016: FGS microphone khởi chạy lúc bấm Bắt đầu"
+    },
+    {
+     "id": "LD_LivePrecheck_UC_001_SC_EXCEPTION_001",
+     "uc": "LD_LivePrecheck_UC_001",
+     "type": "EXCEPTION",
+     "file": "LD_SWE1_LiveSessionLifecycle_SRS.md",
+     "line": 225,
+     "dep_line": 242,
+     "feature": "LivePrecheck",
+     "section": "3.2",
+     "given": "The session is in PRECHECK state <br>AND the microphone permission is not granted",
+     "when": "The user taps the button \"Bắt đầu Live\"",
+     "then": "The SW shall not start the microphone foreground service<br>The SW shall show the microphone permission request",
+     "in_state": "Session state = PRECHECK",
+     "out_state": "Session state = PRECHECK",
+     "out_data": "Microphone remains idle <br> Microphone permission request displayed <br> No ASR engine started",
+     "ac": "1. The microphone foreground service shall not be started while the permission is not granted (0 starts).",
+     "dep": "None",
+     "src": "FR-LIVE-001: quyền micro là mục đầu của checklist<br>C-3"
+    },
+    {
+     "id": "LD_LiveInterruption_UC_001_SC_MAIN_001",
+     "uc": "LD_LiveInterruption_UC_001",
+     "type": "MAIN",
+     "file": "LD_SWE1_LiveSessionLifecycle_SRS.md",
+     "line": 261,
+     "dep_line": 278,
+     "feature": "LiveInterruption",
+     "section": "3.3",
+     "given": "The session is in FALLBACK state",
+     "when": "The system detects that the cause of the ASR errors has ended",
+     "then": "The SW shall restart the ASR engine<br>The SW shall resume the Guardian<br>The SW shall hide the fallback suggestion banner",
+     "in_state": "Session state = FALLBACK<br>Guardian state = Paused",
+     "out_state": "Session state = LIVE<br>ASR state = Running<br>Guardian state = Listening",
+     "out_data": "Microphone active; ASR delivering partial/final text <br> Fallback suggestion banner hidden <br> Recovery recorded in technical log",
+     "ac": "1. The ASR engine shall restart within 2 seconds after the cause ends.<br>2. The Guardian shall raise alerts again once the session state is LIVE.",
+     "dep": "T.B.D",
+     "src": "FR-LIVE-004: fallback khi ASR lỗi<br>§5.2: FALLBACK → LIVE<br>NFR-REL-002: ASR tự phục hồi ≤2 giây"
+    }
+   ],
+   "ucs": {
+    "LD_LivePrecheck_UC_001": {
+     "id": "LD_LivePrecheck_UC_001",
+     "title": "LivePrecheck – Start Live After Checklist",
+     "feature": "LivePrecheck",
+     "section": "3.2",
+     "line": 128,
+     "description": "The SW shall start a LIVE session from the PRECHECK state when the checklist allows it or the user overrides the remaining severity 3 findings.",
+     "file": "LD_SWE1_LiveSessionLifecycle_SRS.md"
+    },
+    "LD_LiveInterruption_UC_001": {
+     "id": "LD_LiveInterruption_UC_001",
+     "title": "LiveInterruption – Resume Live After ASR Recovery",
+     "feature": "LiveInterruption",
+     "section": "3.3",
+     "line": 253,
+     "description": "The SW shall resume the LIVE session from the FALLBACK state when the cause of the ASR errors has ended.",
+     "file": "LD_SWE1_LiveSessionLifecycle_SRS.md"
+    }
+   },
+   "nfrs": {
+    "LD_NFR_PERFORMANCE_002": {
+     "id": "LD_NFR_PERFORMANCE_002",
+     "cat": "PERFORMANCE",
+     "file": "LD_SWE1_LiveSessionLifecycle_SRS.md",
+     "line": 299,
+     "description": "The SW shall start the application cold within 3 seconds after the user launches it from a terminated process.",
+     "ac": "The time from launch to the first interactive frame shall be 3 seconds or less.",
+     "src": "NFR-PERF-003: khởi động nguội ≤3 giây"
+    },
+    "LD_NFR_PERFORMANCE_003": {
+     "id": "LD_NFR_PERFORMANCE_003",
+     "cat": "PERFORMANCE",
+     "file": "LD_SWE1_LiveSessionLifecycle_SRS.md",
+     "line": 312,
+     "description": "The SW shall load the ASR model within 5 seconds after the ASR engine is started for a LIVE session.",
+     "ac": "The time from ASR engine start to the model being ready shall be 5 seconds or less.",
+     "src": "NFR-PERF-003: tải model ASR ≤5 giây"
+    },
+    "LD_NFR_RELIABILITY_001": {
+     "id": "LD_NFR_RELIABILITY_001",
+     "cat": "RELIABILITY",
+     "file": "LD_SWE1_LiveSessionLifecycle_SRS.md",
+     "line": 327,
+     "description": "The SW shall restart the ASR engine within 2 seconds after the error or interruption that stopped it has ended, measured by fault injection on the 5 reference devices.",
+     "ac": "The time from the end of the error or interruption to the ASR engine running again shall be 2 seconds or less.",
+     "src": "NFR-REL-002: ASR tự phục hồi ≤2 giây sau lỗi/ngắt"
+    }
+   },
+   "conditions": {
+    "the session is in precheck state": {
+     "name": "The session is in PRECHECK state",
+     "no": "1",
+     "atoms": [
+      "Session state = PRECHECK"
+     ]
+    },
+    "the session is in fallback state": {
+     "name": "The session is in FALLBACK state",
+     "no": "2",
+     "atoms": [
+      "Session state = FALLBACK",
+      "Guardian state = Paused"
+     ]
+    }
+   },
+   "entities": {
+    "EXT-USER": {
+     "name": "Người bán / KOC",
+     "type": "Actor"
+    },
+    "EXT-MIC": {
+     "name": "Micro thiết bị",
+     "type": "Hardware"
+    },
+    "EXT-ASR": {
+     "name": "Engine ASR (`AsrEngine`)",
+     "type": "Internal service"
+    },
+    "EXT-DICT": {
+     "name": "Từ điển cục bộ (SQLite)",
+     "type": "Data store"
+    }
+   },
+   "n_id_rows": 5,
+   "n_dep_rows": 5
+  }
+ ]
+}

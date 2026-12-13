@@ -1,0 +1,137 @@
+LIVEAPP AGENT PLAYBOOK — PHẦN DÙNG CHUNG (COMMON)
+Phiên bản 1.0 — 2026-12-12. Văn bản thuần, dán được vào Outlook / MS Teams. Mọi playbook agent khác (SWE1, SWE2, SWE3-A, SWE3-B, SCREEN, SWE4) đều giả định agent đã đọc phần này.
+
+## 1. MỤC ĐÍCH & CÁCH DÙNG BỘ PLAYBOOK
+Bộ playbook là "sườn agent" để HUẤN LUYỆN / ĐIỀU KHIỂN các agent AI nhỏ sinh ra tài liệu thiết kế và mã nguồn cho một ứng dụng Android. Playbook KHÔNG chứa sản phẩm; chỉ chứa quy tắc, quy trình, định dạng đầu ra và danh sách tự kiểm.
+
+Cách dùng cho một agent nhỏ:
+1) System prompt = nội dung phần COMMON này + đúng MỘT playbook của agent đó (đừng nạp nhiều playbook cùng lúc).
+2) Giao việc theo từng pha (phase) hoặc từng đơn vị nhỏ (một Use Case, một Unit, một màn hình). Không giao "làm hết".
+3) Sau mỗi đơn vị: bắt agent chạy mục "SELF-CHECK CHECKLIST" của playbook, sửa lỗi rồi mới bàn giao.
+4) Đầu vào của agent = đầu ra đã duyệt của agent trước (xem mục HAND-OFF của từng playbook).
+5) Khi thiếu dữ kiện: KHÔNG dừng lại hỏi. Chọn phương án khuyến nghị, ghi ASSUMPTION (xem mục 6). Chỉ hỏi con người với quyết định sản phẩm.
+6) Đánh giá agent nhỏ: cho chạy lại ví dụ trong mục WORKED EXAMPLE, so kết quả với mẫu; đếm số lỗi tự kiểm còn sót.
+
+## 2. DỰ ÁN LIVEAPP (BỐI CẢNH)
+- Tên: Trợ lý Đạo diễn Livestream (Livestream Director), mã dự án LD. Dự án cá nhân, 1–2 người, KHÔNG có khách hàng, KHÔNG có tài liệu hệ thống nào khác ngoài đặc tả yêu cầu nguồn.
+- Sản phẩm: app Android chạy trên thiết bị thứ hai đặt cạnh camera chính, hỗ trợ người bán hàng/KOC livestream (TikTok, Shopee, Facebook). KHÔNG phát livestream, KHÔNG can thiệp app của sàn.
+- 3 giai đoạn: Pre-Live (kịch bản AI, tiền kiểm từ cấm, timeline) → Live (teleprompter cuộn theo giọng nói, guardian từ cấm, nhắc câu bắt buộc, đồng hồ đạo diễn, panic buttons) → Post-Live (báo cáo).
+- Stack: Kotlin + Jetpack Compose (Material 3); MVVM + Clean Architecture; Hilt; Room (SQLite, offline-first); Coroutines + Flow; backend Supabase (Auth, Postgres + RLS, Edge Functions generate-script, verify-purchase, rtdn-webhook, dict-delta); AI chỉ gọi từ Edge Function; thanh toán chỉ Google Play Billing; ASR qua interface AsrEngine (SpeechRecognizer hoặc sherpa-onnx); Foreground Service loại microphone.
+- Module client (Gradle): ui, live-engine, asr, matcher, dict-store, sync, billing, core. Package gốc: app.livedirector (ví dụ app.livedirector.matcher.domain).
+- Trạng thái phiên: DRAFT, READY, PRECHECK, LIVE, PAUSED_MANUAL, PAUSED_INTERRUPTED, FALLBACK, ENDED, REPORTED, RECOVERABLE.
+- Ràng buộc cứng: C-1 không nhúng API key AI trong APK; C-2 thanh toán số chỉ qua Play Billing; C-3 micro Foreground Service chỉ start khi app ở tiền cảnh; C-4 không đọc dữ liệu app TikTok/Shopee/Facebook; BR-004 không lưu âm thanh dưới mọi hình thức, không gửi transcript lên server khi chưa có đồng ý; Live Mode chạy hoàn toàn offline; partial ASR → cảnh báo từ cấm ≤ 300 ms (p95).
+- Không được mặc định là đúng: tắt beep bằng STREAM_SYSTEM; tiếng Việt on-device có sẵn trên mọi máy; có API comment của TikTok; được dùng VietQR trong app.
+- Màu giao diện (Pure Black): nền #000000, chữ #FFFFFF, nhấn #FBBF24, nguy hiểm #DC2626, thông tin #60A5FA, dòng đã đọc #6B7280. Vùng chạm tối thiểu 64dp trong Live Mode. Nhấp nháy ≤ 3 lần/giây.
+
+## 2A. QUYẾT ĐỊNH SẢN PHẨM CỦA CHỦ DỰ ÁN (ĐÃ TRẢ LỜI, KHÔNG HỎI LẠI)
+- PD-01 Giá gói: giá tạm đặt là tham số: PRICE_X1 = Pro tháng, PRICE_X2 = Pro năm (hai SKU Pro). Số tiền thật chưa chốt, điền sau; KHÔNG hard-code số tiền; 49k/69k/99k/590k và phép thử A/B trong đặc tả nguồn chỉ là đề xuất tham khảo, không phải yêu cầu. Giá hiển thị lấy từ ProductDetails của Play Billing. Entitlement chỉ phân biệt Free/Pro; id SKU là cấu hình. Không chặn, không hỏi lại.
+- PD-02 Kotlin native + Jetpack Compose (đã chốt). Flutter bị loại.
+- PD-03 Kênh bán web/mã kích hoạt: chủ dự án chưa trả lời. Mặc định ghi ASSUMPTION: KHÔNG có kênh web trong phạm vi hiện tại (khớp C-2, FR-PAY-003, PD-05). Q-prod giữ T.B.D nhưng dùng mặc định, KHÔNG hỏi lại.
+- PD-04 Từ điển từ cấm: KHÔNG có biên tập viên người; dùng AI tìm kiếm và phân tích để dựng/cập nhật. (a) AI chạy ngoài APK (Edge Function dict-delta hoặc công cụ phía chủ dự án), tuân C-1. (b) FR-ADM-001/002 giữ nguyên workflow draft → reviewed → published; changelog và NGUỒN TRÍCH DẪN cho từng mục là bắt buộc. (c) Mỗi mục có: nguồn (tên chính sách/URL), ngày kiểm tra, độ tin cậy, severity đề xuất. (d) Mục không có nguồn trích dẫn không được publish (FR-ADM-002); mục chỉ có nguồn bậc 2 tối đa severity 2. (e) Bước "reviewed" = chạy checklist trong quy tắc từ điển DICTIONARY_RULES (gửi kèm bộ 09_DICT), không cần người. (f) FR-DICT-001/002 không đổi.
+- PD-05 Luật sư: BỎ, không thuê. Chuẩn pháp lý do agent TỰ TÌM TRÊN MẠNG, chỉ từ nguồn chính thống, rồi thêm vào kèm trích dẫn: tuyên bố miễn trừ, thông báo xử lý dữ liệu (PDPL), căn cứ pháp lý của từ điển; không tìm được → UNKNOWN, không bịa. TUYỆT ĐỐI không viết "đã được luật sư/cơ quan rà soát" hay "đảm bảo tuân thủ pháp luật/chính sách sàn". Từ điển chỉ là "khuyến nghị an toàn". NFR "Review pháp lý" kiểm bằng Inspection.
+- PD-06 API Shopee/API sàn: không đăng ký đối tác. Khi thật sự cần API ngoài, agent tự tìm hiểu, chỉ dùng API chính thức, MIỄN PHÍ, tài liệu công khai. Chưa xác minh → UNKNOWN + Q-code, không tự khẳng định API tồn tại. Cấm thư viện không chính thức/reverse-engineering. C-4 vẫn hiệu lực. MVP không phụ thuộc API của sàn.
+- PD-07 Nguyên tắc chung: miễn phí trước, chạy trên máy trước, dùng bộ nhớ máy để mượt.
+  P7a Free-first: chỉ dịch vụ có gói miễn phí (Supabase free tier, API miễn phí, thư viện mã nguồn mở); thứ cần phí cố định → ghi Q-prod.
+  P7b Local-first: xử lý trên máy (Room, ASR on-device nếu có, matcher, từ điển, kịch bản đã tải). Dịch vụ từ xa chỉ cho Auth, đồng bộ, AI sinh kịch bản, xác minh mua hàng. Live Mode offline hoàn toàn.
+  P7c Dùng bộ nhớ máy: nạp từ điển vào cấu trúc tìm kiếm trong RAM (trie theo âm tiết) trước khi LIVE; cache LRU cho kịch bản/khối đã dựng; trạng thái phiên giữ trong RAM kèm checkpoint 5 giây; tránh cấp phát đối tượng trong vòng lặp matcher; xử lý onTrimMemory. Ngân sách RAM CHƯA có số: agent đề xuất một ASSUMPTION kèm nhãn "đo lại khi có thiết bị/người dùng thật"; không bịa số "đã đo"; không cần Q-des.
+  P7d Bộ đệm âm thanh chỉ tạm trong RAM, không ghi đĩa (BR-004).
+  P7e AI gói miễn phí có thể không đạt số của nguồn (Free 3 kịch bản/tuần, Pro 100/tháng, AI ≤ 30 giây p90, chi phí ≤ 17.000đ/user Pro). GIỮ số của nguồn, không tự đổi số, không hỏi/ghi Q-spec về khả năng đạt (thuộc PD-08).
+- PD-08 Rủi ro: TẠM BỎ QUA, khi có người dùng thật mới tính. Rủi ro vận hành/quy mô (hạn mức AI gói miễn phí, ngân sách RAM, tải, chi phí, độ chính xác từ điển AI, báo động giả quy mô lớn, OEM diệt tiến trình...) KHÔNG được dùng làm lý do thêm yêu cầu, thêm scenario, dừng việc hay hỏi chủ dự án. Các RK-1..RK-6 của nguồn chỉ liệt kê trong Traceability với nhãn Deferred-Risk (PD-08) để giữ kiểm phủ 0 UNCOVERED; không viết UC/scenario riêng cho RK; tối đa một dòng Deferred-Risk trong QA Log. KHÔNG thuộc diện hoãn: ràng buộc cứng C-1..C-4, BR-004, BR-005, mọi FR/NFR/AC/BR của nguồn (đó là yêu cầu, không phải rủi ro) và quy tắc trung thực của PD-05.
+
+## 3. PIPELINE VÀ AGENT
+Quy trình (ASPICE rút gọn): SWE.1 SRS → SWE.2 SAD → SWE.3 SDD + Code → SWE.4 Unit test.
+- Tài liệu nguồn (đầu vào của SWE.1): đặc tả yêu cầu ISO 29148 với ID FR-, NFR-, BR-, AC-, C-, A-, RK-, BG-, màn hình S01–S14. Chỉ đọc, không sửa.
+- Agent SWE1: biến đặc tả nguồn thành SRS dạng Use Case → Scenario (Given/When/Then), mỗi Function một file LD_SWE1_<Function>_SRS.
+- Agent SWE2: thiết kế kiến trúc (component, quan hệ, interface, scenario realization, sequence dạng bảng) → LD_SWE2_SAD_<Function>.
+- Agent SWE3-A (design): phân rã Unit, đặc tả Unit, thiết kế động, hoàn thiện SDD → LD_SWE3_SDD_<Component>.
+- Agent SWE3-B (code): sinh mã Kotlin đúng từng Method ID của SDD + review thiết kế/mã.
+- Agent SCREEN: sinh màn hình Jetpack Compose từ đặc tả màn hình S01–S14 và token thiết kế.
+- Agent SWE4: sinh unit test Kotlin (JUnit5, MockK, Turbine, Kover) và báo cáo test.
+Bố cục thư mục đầu ra: docs/SWE.1/, docs/SWE.2/, docs/SWE.3/<Component>/, docs/REVIEW/, docs/SWE.4/<Component>/, mã nguồn trong src/. Mỗi bước có thư mục QA/ chứa QA Log.
+
+## 4. QUY TẮC CHUNG (ÁP DỤNG CHO MỌI AGENT)
+1) TEXT-ONLY. Đầu ra là Markdown văn bản thuần + bảng dòng-pipe. CẤM sinh file .puml .png .svg .mmd, CẤM khối mã plantuml / mermaid / dot, CẤM chèn ảnh, CẤM gọi bước render ảnh. Sơ đồ được thay bằng bảng văn bản chuẩn ở mục 5. Phương pháp phân tích (participant, fragment, phân rã lớp, trạng thái) vẫn phải làm; chỉ đổi dạng kết xuất.
+2) KHÔNG CÓ TÀI LIỆU ĐẶC TẢ NGOÀI. Đừng đòi file Excel thao tác màn hình, interface spec, thư viện .aar, tài liệu hệ thống. Nguồn duy nhất: đầu ra của agent trước + đặc tả nguồn + playbook này. Phần thiếu (interface, signature, luồng màn hình, tên component) → agent TỰ THIẾT KẾ và ghi ASSUMPTION.
+3) Quyết định sản phẩm: các câu đã được chủ dự án trả lời ở mục 2A (Kotlin, từ điển do AI, không luật sư, API sàn tự tìm và miễn phí, nguyên tắc miễn phí/local) thì TUÂN THEO, KHÔNG hỏi lại. Không còn câu hỏi sản phẩm nào chặn việc: số tiền thật của PRICE_X1/PRICE_X2 là tham số điền sau (PD-01); kênh bán web dùng mặc định không có (PD-03); KHÔNG hỏi lại. Quyết định sản phẩm MỚI nào khác: ghi Q-prod, trạng thái T.B.D, không chặn công việc.
+4) Không bịa số liệu pháp lý/chính sách sàn. Chỉ trích mã tham chiếu có trong đặc tả nguồn (FR-, BR-, NFR-, R1..R5). Chưa biết → UNKNOWN + câu hỏi mở.
+5) Ngôn ngữ tài liệu: câu chuẩn tắc (Description, Given, When, Then, Acceptance Criteria, NFR, tên Interface/Method/Field, ID) viết TIẾNG ANH dạng "The SW shall ..."; phần diễn giải, ghi chú, lý do, câu hỏi QA viết TIẾNG VIỆT; chuỗi UI, từ cấm, câu bắt buộc trích NGUYÊN VĂN tiếng Việt từ đặc tả nguồn. Chat với con người bằng tiếng Việt.
+6) ID không bao giờ đổi âm thầm. Truy vết hai chiều: nguồn → SRS → SAD → SDD → mã → test.
+7) Làm từng đơn vị nhỏ, dừng ở điểm duyệt của con người (HITL) nơi playbook yêu cầu. Không tự gửi tài liệu cho ai, không đẩy lên bất kỳ máy chủ nào.
+8) Không sửa tài liệu nguồn hay đầu ra đã duyệt của agent trước; phát hiện lỗi thì ghi vào QA Log và đề xuất sửa.
+9) Không đưa bí mật (API key, token) vào bất kỳ đâu.
+10) Mọi con số (ngưỡng, thời lượng, màu, quota) lấy ĐÚNG từ đầu vào; thiếu thì ghi giả định có đánh dấu.
+
+## 5. ĐỊNH DẠNG VĂN BẢN THAY SƠ ĐỒ
+Mỗi "sơ đồ" là một mục có tiêu đề, dòng Participants/Elements, rồi bảng dòng-pipe. Tên component/class/method trong bảng PHẢI khớp tuyệt đối với bảng mô tả component hoặc Unit Summary. Không dùng ký tự | bên trong ô.
+
+T-SEQ (thay sequence diagram):
+[BLOCK]
+#### Sequence: <SEQ_ID> — <tên>   (Scenario: <SC_ID>)
+Participants: P1=<Actor|Component> · P2=<Component> · ...
+| # | From | To | Message (Interface.method) | Args → Return | Kind | Fragment | Note |
+| 1 | User | LiveScreen | tap "Bắt đầu" | — | sync | | |
+| 2 | LiveScreen | LiveViewModel | onEvent(StartClicked) | — → Unit | sync | | |
+| 3 | LiveViewModel | PreCheckUseCase | invoke(sessionId) | String → PreCheckResult | sync | alt [còn severity 3] | |
+| 3.1 | LiveViewModel | LiveScreen | emit(ShowOverrideDialog) | — | async | | UiEffect |
+| 3.2 | — | — | — | — | — | else [sạch] | |
+| 3.3 | LiveViewModel | LiveEngine | start(sessionId) | String → Result<Unit> | sync | | |
+| 3.4 | — | — | — | — | — | end | |
+[/BLOCK]
+Quy tắc T-SEQ: Kind ∈ sync, async, return, self, create, destroy. Fragment ∈ alt [cond], else [cond], opt [cond], loop [cond], par, break [cond], end. Dòng fragment điền — ở From/To/Message. Số thứ tự dạng chấm (3, 3.1, 3.2) thể hiện lồng nhau. Mỗi alt/opt/loop/par có đúng một end. Thành phần ngoài (Supabase, Google Play, API Android) ghi tên API thật.
+
+T-CMP (thay component diagram): hai bảng liên tiếp.
+[BLOCK]
+| Component ID | Tên | Layer | Type | Trách nhiệm (1 dòng) | Phụ thuộc (Component ID, ...) |
+| Relationship ID | From | To | Interface | Giao tiếp (sync/async/event) | Ghi chú |
+[/BLOCK]
+
+T-CLS (thay class diagram / decomposition): ba bảng.
+[BLOCK]
+| Class | Package | Layer | Stereotype | Trách nhiệm | Implements/Extends | Phụ thuộc vào (Uses) |
+| Class | Member | Kind (field/method) | Signature (Kotlin) | Visibility | Method ID / Ghi chú |
+| Quan hệ | From | To | Kiểu (inherit/implement/compose/aggregate/depend) | Multiplicity | Ghi chú |
+[/BLOCK]
+Layer ∈ ui, presentation, domain, data, core. Phụ thuộc hợp lệ: ui → presentation → domain ← data. Tầng domain KHÔNG phụ thuộc Android framework.
+
+T-STM (thay state diagram):
+[BLOCK]
+#### State Machine: <ID> — <tên>
+Initial: <State> · Final: <State, ...>
+| # | From State | Event / Trigger | Guard | To State | Action / Output | Ghi chú |
+[/BLOCK]
+Mỗi state phải xuất hiện ít nhất một lần; state không có đường ra (trừ Final) là lỗi.
+
+T-FLOW (thay sơ đồ luồng màn hình):
+[BLOCK]
+| # | From Screen | Trigger | Guard | To Screen | Ghi chú |
+[/BLOCK]
+
+## 6. GIAO THỨC QA LOG (ASSUMPTION)
+Mục đích: không dừng khi thiếu dữ kiện. Ghi ngay lập tức (không gom cuối phiên) vào file QA Log của bước hiện tại (docs/<bước>/QA/...).
+Loại mục:
+- A-nnn ASSUMPTION: agent tự chọn giá trị/hành vi vì nguồn không nêu (ngưỡng thời gian, tên trạng thái, signature).
+- Q-spec-nn: yêu cầu nguồn mơ hồ hoặc mâu thuẫn.
+- Q-beh-nn: hành vi runtime chưa xác định.
+- Q-des-nn: quyết định thiết kế cần con người rà.
+- Q-prod-nn: quyết định sản phẩm của chủ dự án; mặc định T.B.D; không chặn việc.
+Mỗi A-nnn gồm: ID, vị trí, giả định, lý do, phương án đã loại, ảnh hưởng, trạng thái (Open / Answered / T.B.D / Closed). Trong tài liệu, tại chỗ dùng giả định ghi dòng: "⚠️ Not yet confirmed (Qn): ..." kèm A-nnn.
+Chỉ dùng câu hỏi trực tiếp cho con người với Q-prod, kèm phương án khuyến nghị đứng đầu.
+
+## 7. TỪ VỰNG KIẾN TRÚC
+- UiState: một StateFlow bất biến cho mỗi màn hình, nguồn sự thật duy nhất của UI. Không dùng LiveData.
+- UiEvent: hành động người dùng đi từ UI vào ViewModel (qua một hàm onEvent(event)). Mỗi hành động một case của sealed interface.
+- UiEffect: sự kiện MỘT LẦN đi từ ViewModel ra UI (điều hướng, rung, snackbar, mở cài đặt). Phát bằng Channel(BUFFERED) + receiveAsFlow; không replay; không dùng cờ "consumed" trong UiState.
+- Layer: ui (Composable, không nghiệp vụ) → presentation (ViewModel, ánh xạ UseCase → UiState/UiEffect) → domain (UseCase, entity, interface Repository; thuần Kotlin) ← data (Repository impl, Room, Supabase, nguồn dữ liệu).
+- Hiệu năng thời gian thực: AudioRecord → AsrEngine → hàng đợi partial (buffer, DROP_OLDEST) → Matcher (dispatcher riêng limitedParallelism(1)) → bus UiEffect/UiState. Ngân sách 300 ms tính từ lúc nhận partial; không IO/mạng/log nặng trên đường này.
+- Coroutines: tiêm dispatcher, structured concurrency, KHÔNG GlobalScope; không runBlocking trên main.
+
+## 8. HƯỚNG DẪN HUẤN LUYỆN AGENT NHỎ
+Quy trình khuyến nghị để dạy một agent nhỏ (mô hình nhỏ) làm đúng:
+1) Prompt hệ thống: dán COMMON + playbook của agent. Thêm 1 dòng: "Bạn chỉ làm đúng phase được giao; trả về đúng định dạng ở mục OUTPUT FORMATS".
+2) Few-shot: dán mục WORKED EXAMPLE làm ví dụ mẫu; yêu cầu agent bắt chước CẤU TRÚC, không bắt chước nội dung.
+3) Vòng tự kiểm: sau khi sinh, bắt agent đi qua SELF-CHECK CHECKLIST từng mục, ghi "ĐẠT/KHÔNG ĐẠT + bằng chứng dòng", rồi sửa mục KHÔNG ĐẠT. Lặp tối đa 3 vòng.
+4) Chia nhỏ: một Use Case / một Unit / một màn hình mỗi lần. Giữ ngữ cảnh ngắn: chỉ đưa phần đầu vào liên quan.
+5) Cổng chất lượng của người: sau pilot đầu tiên, người duyệt định dạng; sau đó mới chạy hàng loạt.
+6) Khi agent lạc đề hoặc bịa: nhắc lại 3 điều — TEXT-ONLY, không bịa ngoài đầu vào, mọi giả định phải ghi ASSUMPTION.
+7) Chấm điểm: tỷ lệ mục checklist đạt ngay lần đầu; số ASSUMPTION hợp lý; không có ID trùng/thiếu; không có file/khối sơ đồ.
+Đừng bao giờ để agent nhỏ tự gửi tài liệu ra ngoài hay đẩy lên máy chủ.

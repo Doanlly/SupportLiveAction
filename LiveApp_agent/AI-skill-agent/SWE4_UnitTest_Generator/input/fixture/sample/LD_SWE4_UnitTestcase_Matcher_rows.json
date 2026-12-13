@@ -1,0 +1,447 @@
+{
+ "component": "Matcher",
+ "module": "matcher",
+ "sdd_id": "LD_SWE3_SDD_Matcher",
+ "sdd_version": "0.1-fixture",
+ "run_mode": "planned",
+ "rows": [
+  {
+   "name": "SWUT_findMatches_001",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.findMatches: findMatches(transcript: String): List<PhraseMatch>\n   - Method ID: LD_MATCH_UT_001_MT_001\n     (SDD 3.1 ForbiddenPhraseMatcher > 3.1.6.1 findMatches)\n● Objective:\n   - Verify findMatches returns an empty list when the transcript is blank or punctuation only.\n● Input (method parameter):\n   - transcript = \"\" / \"  ,. \"\n● Pre-condition (held state read by the method, not a parameter):\n   - matcher built with one entry\n● Output:\n   - Return value = empty list\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Boundary Value Analysis",
+   "test_type": "Boundary Values Test",
+   "verifies": "LD_MATCH_UT_001_MT_001",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "FR-LIVE-005",
+    "BR-006",
+    "BR-007"
+   ],
+   "pre_action": "1. matcher = ForbiddenPhraseMatcher(listOf(E-001))",
+   "action": "1. Set input data:\n   - transcript = \"\" (then \"  ,. \")\n2. Call matcher.findMatches(transcript).",
+   "expected_result": "1. Return value of findMatches(\"\") = empty list\n2. Return value of findMatches(\"  ,. \") = empty list (punctuation only)",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: planned test case - test code pending (gen-test-code runs after this skill); TDM=BVA via input value \"\" (mapping 4 step 1)",
+   "test_ref": "",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher.findMatches",
+    "src:ForbiddenPhraseMatcher.findMatches"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_findMatches_002",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.findMatches: findMatches(transcript: String): List<PhraseMatch>\n   - Method ID: LD_MATCH_UT_001_MT_001\n     (SDD 3.1 ForbiddenPhraseMatcher > 3.1.6.1 findMatches)\n   - Source: SDD 3.1.6.1 Return value row 'kind = EXACT'\n● Objective:\n   - Verify findMatches returns PhraseMatch(kind = EXACT) when the transcript contains the accented phrase.\n● Input (method parameter):\n   - transcript = \"sản phẩm này chữa khỏi hoàn toàn bệnh\"\n● Pre-condition (held state read by the method, not a parameter):\n   - matcher built with one entry\n● Output:\n   - Return value = [PhraseMatch(E-001, 3, EXACT, 3)]\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Requirements Analysis",
+   "test_type": "Functional Test",
+   "verifies": "LD_MATCH_UT_001_MT_001",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "FR-LIVE-005",
+    "BR-006",
+    "BR-007"
+   ],
+   "pre_action": "1. matcher = ForbiddenPhraseMatcher(listOf(E-001))",
+   "action": "1. Set input data:\n   - transcript = \"sản phẩm này chữa khỏi hoàn toàn bệnh\"\n2. Call matcher.findMatches(transcript).",
+   "expected_result": "1. Return value of findMatches(transcript) has exactly 1 element\n2. element = PhraseMatch(entryId = E-001, severity = 3, kind = EXACT, startSyllable = 3)",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: planned test case - test code pending (gen-test-code runs after this skill); TDM=RA (Return value table row EXACT)",
+   "test_ref": "",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher.findMatches",
+    "src:ForbiddenPhraseMatcher.findMatches"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_findMatches_003",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.findMatches: findMatches(transcript: String): List<PhraseMatch>\n   - Method ID: LD_MATCH_UT_001_MT_001\n     (SDD 3.1 ForbiddenPhraseMatcher > 3.1.6.1 findMatches)\n   - Source: SDD 3.1.6.1 Return value row 'kind = PLAIN'\n● Objective:\n   - Verify findMatches returns kind = PLAIN when a phrase of exactly 3 syllables matches without diacritics (BR-007 lower bound).\n● Input (method parameter):\n   - transcript = \"tri dut diem\" / \"Trị dứt diem\"\n● Pre-condition (held state read by the method, not a parameter):\n   - matcher built with one 3-syllable entry\n● Output:\n   - Return value = [PhraseMatch(E-002, 3, PLAIN, 0)]\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Boundary Value Analysis",
+   "test_type": "Boundary Values Test",
+   "verifies": "LD_MATCH_UT_001_MT_001",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "BR-007",
+    "FR-LIVE-005"
+   ],
+   "pre_action": "1. matcher = ForbiddenPhraseMatcher(listOf(E-002 'trị dứt điểm' (3 syllables)))",
+   "action": "1. Set input data (2 invocations):\n   - transcript = \"tri dut diem\"\n   - transcript = \"Trị dứt diem\"\n2. Call matcher.findMatches(transcript).",
+   "expected_result": "1. findMatches(\"tri dut diem\") = [PhraseMatch(E-002, 3, PLAIN, 0)]\n2. findMatches(\"Trị dứt diem\") = [PhraseMatch(E-002, 3, PLAIN, 0)]",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: planned test case - test code pending (gen-test-code runs after this skill); TDM=BVA via PLAIN_MIN_SYLLABLES = 3 (source comparison)",
+   "test_ref": "",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher.findMatches",
+    "src:ForbiddenPhraseMatcher.findMatches"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_findMatches_004",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.findMatches: findMatches(transcript: String): List<PhraseMatch>\n   - Method ID: LD_MATCH_UT_001_MT_001\n     (SDD 3.1 ForbiddenPhraseMatcher > 3.1.6.1 findMatches)\n   - Source: SDD 3.1.6.1 Post-condition 2\n● Objective:\n   - Verify findMatches matches a 2-syllable phrase only exactly (BR-007: PLAIN needs >= 3 syllables).\n● Input (method parameter):\n   - transcript = \"het benh\" / \"hết bệnh\"\n● Pre-condition (held state read by the method, not a parameter):\n   - matcher built with one 2-syllable entry\n● Output:\n   - Return value = empty list / [EXACT]\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Boundary Value Analysis",
+   "test_type": "Boundary Values Test",
+   "verifies": "LD_MATCH_UT_001_MT_001",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "BR-007"
+   ],
+   "pre_action": "1. matcher = ForbiddenPhraseMatcher(listOf(E-003 'hết bệnh' (2 syllables)))",
+   "action": "1. Set input data:\n   - transcript = \"het benh\" (then \"hết bệnh\")\n2. Call matcher.findMatches(transcript).",
+   "expected_result": "1. findMatches(\"het benh\") = empty list (2 syllables: accent-insensitive match NOT allowed)\n2. findMatches(\"hết bệnh\") = [PhraseMatch(E-003, 2, EXACT, 0)]",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: planned test case - test code pending (gen-test-code runs after this skill); TDM=BVA via PLAIN_MIN_SYLLABLES - 1",
+   "test_ref": "",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher.findMatches",
+    "src:ForbiddenPhraseMatcher.findMatches"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_findMatches_005",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.findMatches: findMatches(transcript: String): List<PhraseMatch>\n   - Method ID: LD_MATCH_UT_001_MT_001\n     (SDD 3.1 ForbiddenPhraseMatcher > 3.1.6.1 findMatches)\n   - Source: SDD 3.1.6.1 Return value row 'kind = FUZZY'\n● Objective:\n   - Verify findMatches returns kind = FUZZY when a 4-syllable phrase has exactly 1 wrong syllable (BR-007 lower bound).\n● Input (method parameter):\n   - transcript = \"chữa khỏe hoàn toàn\"\n● Pre-condition (held state read by the method, not a parameter):\n   - matcher built with one 4-syllable entry\n● Output:\n   - Return value = [PhraseMatch(E-001, 3, FUZZY, 0)]\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Boundary Value Analysis",
+   "test_type": "Boundary Values Test",
+   "verifies": "LD_MATCH_UT_001_MT_001",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "BR-007"
+   ],
+   "pre_action": "1. matcher = ForbiddenPhraseMatcher(listOf(E-001 'chữa khỏi hoàn toàn' (4 syllables)))",
+   "action": "1. Set input data:\n   - transcript = \"chữa khỏe hoàn toàn\" (1 wrong syllable)\n2. Call matcher.findMatches(transcript).",
+   "expected_result": "1. Return value of findMatches(transcript) = [PhraseMatch(E-001, 3, FUZZY, 0)]",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: planned test case - test code pending (gen-test-code runs after this skill); TDM=BVA via FUZZY_MIN_SYLLABLES = 4 (source comparison)",
+   "test_ref": "",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher.findMatches",
+    "src:ForbiddenPhraseMatcher.findMatches"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_findMatches_006",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.findMatches: findMatches(transcript: String): List<PhraseMatch>\n   - Method ID: LD_MATCH_UT_001_MT_001\n     (SDD 3.1 ForbiddenPhraseMatcher > 3.1.6.1 findMatches)\n   - Source: SDD 3.1.6.1 Post-condition 2\n● Objective:\n   - Verify findMatches returns no match when a 3-syllable phrase has 1 wrong syllable (BR-007: FUZZY needs >= 4 syllables).\n● Input (method parameter):\n   - transcript = \"trị dứt điểu\"\n● Pre-condition (held state read by the method, not a parameter):\n   - matcher built with one 3-syllable entry\n● Output:\n   - Return value = empty list\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Boundary Value Analysis",
+   "test_type": "Boundary Values Test",
+   "verifies": "LD_MATCH_UT_001_MT_001",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "BR-007"
+   ],
+   "pre_action": "1. matcher = ForbiddenPhraseMatcher(listOf(E-002 'trị dứt điểm' (3 syllables)))",
+   "action": "1. Set input data:\n   - transcript = \"trị dứt điểu\" (1 wrong syllable)\n2. Call matcher.findMatches(transcript).",
+   "expected_result": "1. Return value of findMatches(transcript) = empty list (3 syllables: fuzzy NOT allowed)",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: planned test case - test code pending (gen-test-code runs after this skill); TDM=BVA via FUZZY_MIN_SYLLABLES - 1",
+   "test_ref": "",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher.findMatches",
+    "src:ForbiddenPhraseMatcher.findMatches"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_findMatches_007",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.findMatches: findMatches(transcript: String): List<PhraseMatch>\n   - Method ID: LD_MATCH_UT_001_MT_001\n     (SDD 3.1 ForbiddenPhraseMatcher > 3.1.6.1 findMatches)\n   - Source: SDD 3.1.6.1 Return value row 'kind = VARIANT'\n● Objective:\n   - Verify findMatches returns kind = VARIANT when the transcript equals a curated variant of the entry.\n● Input (method parameter):\n   - transcript = \"chữa khỏi hoàn toàng\"\n● Pre-condition (held state read by the method, not a parameter):\n   - matcher built with one entry that has a variant\n● Output:\n   - Return value contains PhraseMatch(E-001, 3, VARIANT, 0)\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Requirements Analysis",
+   "test_type": "Functional Test",
+   "verifies": "LD_MATCH_UT_001_MT_001",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "BR-006"
+   ],
+   "pre_action": "1. matcher = ForbiddenPhraseMatcher(listOf(E-001 with variants ['chữa khỏi hoàn toàng']))",
+   "action": "1. Set input data:\n   - transcript = \"chữa khỏi hoàn toàng\" (curated STT variant)\n2. Call matcher.findMatches(transcript).",
+   "expected_result": "1. Return value of findMatches(transcript) contains a PhraseMatch with entryId = E-001 and kind = VARIANT",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: planned test case - test code pending (gen-test-code runs after this skill); TDM=RA (Return value table row VARIANT)",
+   "test_ref": "",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher.findMatches",
+    "src:ForbiddenPhraseMatcher.findMatches"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_findMatches_008",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.findMatches: findMatches(transcript: String): List<PhraseMatch>\n   - Method ID: LD_MATCH_UT_001_MT_001\n     (SDD 3.1 ForbiddenPhraseMatcher > 3.1.6.1 findMatches)\n   - Source: SDD 3.1.6.1 Return value row 'Empty list' (allowlist)\n● Objective:\n   - Verify findMatches returns an empty list when the matched region lies inside an allowlist phrase (BR-007).\n● Input (method parameter):\n   - transcript = \"tôi không cam kết 100% hiệu quả\"\n● Pre-condition (held state read by the method, not a parameter):\n   - allowlist = [\"không cam kết 100\"]\n● Output:\n   - Return value = empty list (with allowlist); [EXACT] (control, without allowlist)\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Requirements Analysis",
+   "test_type": "Functional Test",
+   "verifies": "LD_MATCH_UT_001_MT_001",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "BR-007",
+    "FR-LIVE-005"
+   ],
+   "pre_action": "1. entry = E-004 'cam kết 100' (3 syllables)\n2. matcherWithAllowlist = ForbiddenPhraseMatcher(listOf(E-004), allowlist = listOf(\"không cam kết 100\"))\n3. matcherWithout = ForbiddenPhraseMatcher(listOf(E-004))",
+   "action": "1. Set input data:\n   - transcript = \"tôi không cam kết 100% hiệu quả\"\n2. Call matcherWithAllowlist.findMatches(transcript).\n3. Call matcherWithout.findMatches(transcript).",
+   "expected_result": "1. matcherWithAllowlist.findMatches(transcript) = empty list\n2. matcherWithout.findMatches(transcript) = [PhraseMatch(E-004, 2, EXACT, 2)]",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: planned test case - test code pending (gen-test-code runs after this skill); TDM=RA (Return value table row Empty list / allowlist)",
+   "test_ref": "",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher.findMatches",
+    "src:ForbiddenPhraseMatcher.findMatches"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_findMatches_009",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.findMatches: findMatches(transcript: String): List<PhraseMatch>\n   - Method ID: LD_MATCH_UT_001_MT_001\n     (SDD 3.1 ForbiddenPhraseMatcher > 3.1.6.1 findMatches)\n   - Source: SDD 3.1.6.1 Post-condition 1\n● Objective:\n   - Verify findMatches returns matches sorted ascending by startSyllable regardless of entry order.\n● Input (method parameter):\n   - transcript = \"trị dứt điểm và chữa khỏi hoàn toàn\"\n● Pre-condition (held state read by the method, not a parameter):\n   - entries registered in order E-001, E-002\n● Output:\n   - Return value = [E-002 @0, E-001 @4]\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Requirements Analysis",
+   "test_type": "Functional Test",
+   "verifies": "LD_MATCH_UT_001_MT_001",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "FR-LIVE-005"
+   ],
+   "pre_action": "1. matcher = ForbiddenPhraseMatcher(listOf(E-001, E-002))",
+   "action": "1. Set input data:\n   - transcript = \"trị dứt điểm và chữa khỏi hoàn toàn\"\n2. Call matcher.findMatches(transcript).",
+   "expected_result": "1. Return value has 2 elements\n2. startSyllable of the elements = [0, 4] (ascending), entryId = [E-002, E-001]",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: planned test case - test code pending (gen-test-code runs after this skill); TDM=RA (Post-conditions row 1)",
+   "test_ref": "",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher.findMatches",
+    "src:ForbiddenPhraseMatcher.findMatches"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_findMatches_010",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.findMatches: findMatches(transcript: String): List<PhraseMatch>\n   - Method ID: LD_MATCH_UT_001_MT_001\n     (SDD 3.1 ForbiddenPhraseMatcher > 3.1.6.1 findMatches)\n   - Source: NFR-PERF-001\n● Objective:\n   - Verify findMatches p95 latency stays within the matcher share of the partial-to-alert budget on a 300-entry dictionary.\n● Input (method parameter):\n   - 1000 partial transcripts\n● Pre-condition (held state read by the method, not a parameter):\n   - dictionary of 300 entries\n● Output:\n   - p95 per-call duration\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Equivalence Class Analysis",
+   "test_type": "Resource Usage Test",
+   "verifies": "LD_MATCH_UT_001_MT_001",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "NFR-PERF-001"
+   ],
+   "pre_action": "1. dictionary = 300 generated entries (3-5 syllables, severity 1..3) - seed size of the roadmap\n2. matcher = ForbiddenPhraseMatcher(dictionary)\n3. inputs = 1000 partial transcripts of 6-12 syllables (fixed random seed)\n4. 5 warm-up calls are discarded",
+   "action": "1. Call matcher.findMatches(partial) for each of the 1000 inputs and record System.nanoTime() per call.\n2. Compute p95 of the per-call duration.",
+   "expected_result": "1. p95 duration of findMatches <= 50 ms (matcher share of the NFR-PERF-001 300 ms budget, ASSUMPTION A-007)",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: planned test case - test code pending (gen-test-code runs after this skill); TDM=ECA (representative dictionary size, SDD gives no per-size case); JVM timing is indicative - device proof is SWUT_findMatches_011",
+   "test_ref": "",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher.findMatches",
+    "src:ForbiddenPhraseMatcher.findMatches"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_findMatches_011",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.findMatches: findMatches(transcript: String): List<PhraseMatch>\n   - Method ID: LD_MATCH_UT_001_MT_001\n     (SDD 3.1 ForbiddenPhraseMatcher > 3.1.6.1 findMatches)\n   - Source: NFR-PERF-001\n● Objective:\n   - Verify the partial-to-alert latency budget on device (NFR-PERF-001). MANUAL/DEVICE: run as androidTest, record the result in manual_results.json.\n● Input (method parameter):\n   - partial-result script\n● Pre-condition (held state read by the method, not a parameter):\n   - reference devices\n● Output:\n   - p95 latency per device\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Requirements Analysis",
+   "test_type": "Resource Usage Test",
+   "verifies": "LD_MATCH_UT_001_MT_001",
+   "test_method": "Device",
+   "requirement_refs": [
+    "NFR-PERF-001"
+   ],
+   "pre_action": "1. Release-like build installed on each reference device (5 devices, SRS NFR-PERF-001)\n2. LatencyProbe enabled (marks t_partial_received and t_alert_emitted)\n3. Dictionary of 300 entries loaded",
+   "action": "1. Play the standard partial-result script (200 sentences) into the Guardian pipeline.\n2. Collect (t_alert_emitted - t_partial_received) for every alert; compute p95 per device.",
+   "expected_result": "1. p95 of partial-to-alert latency <= 300 ms on every reference device",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Manual",
+   "confidence_flag": "MED: device/instrumentation test - cannot run on the JVM; owner records the result",
+   "test_ref": "ForbiddenPhraseMatcherLatencyDeviceTest.partialToAlertP95",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher.findMatches",
+    "src:ForbiddenPhraseMatcher.findMatches"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_<init>_001",
+   "description": "● Test target:\n   - Method: ForbiddenPhraseMatcher.<init>: ForbiddenPhraseMatcher(entries: List<ForbiddenEntry>, allowlist: List<String>)\n   - Method ID: [SDD-ID chưa cập nhật cho method này]\n     (SDD 3.1 ForbiddenPhraseMatcher (constructor, not a 3.1.6.N method))\n● Objective:\n   - Verify the constructor rejects a severity outside 1..3 (SDD §5 SIG_001 range 1 .. 3).\n● Input (method parameter):\n   - severity = 0 / 4 / 1 / 3\n● Pre-condition (held state read by the method, not a parameter):\n   - (none)\n● Output:\n   - constructor throws IllegalArgumentException (0, 4); no throw (1, 3)\n● Post-condition:\n   - (none)",
+   "feature": "ForbiddenPhraseMatcher",
+   "unit_id": "LD_MATCH_UT_001",
+   "test_design_method": "Boundary Value Analysis",
+   "test_type": "Boundary Values Test",
+   "verifies": "[SDD-ID chưa cập nhật cho method này]",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "BR-007"
+   ],
+   "pre_action": "No pre-condition required.",
+   "action": "1. Set input data:\n   - severity = 0, 4 (invalid) and 1, 3 (valid boundaries)\n2. Call ForbiddenPhraseMatcher(listOf(ForbiddenEntry(\"X\", \"fake\", severity))).",
+   "expected_result": "1. Constructor with severity = 0 throws IllegalArgumentException\n2. Constructor with severity = 4 throws IllegalArgumentException\n3. Constructor with severity = 1 and 3 does not throw",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "Mandatory-review: constructor of a software unit has no Method ID in SDD 3.1.6; range taken from SDD §5 SIG_001",
+   "test_ref": "",
+   "trace": [
+    "sdd:ForbiddenPhraseMatcher#Internal State",
+    "src:ForbiddenPhraseMatcher.<init>"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_normalize_001",
+   "description": "● Test target:\n   - Method: SyllableNormalizer.normalize: normalize(text: String): List<Syllable>\n   - Method ID: -\n   - Source: Source: SyllableNormalizer.kt:15\n● Objective:\n   - Verify normalize lower-cases, drops punctuation and keeps accented and plain forms per syllable.\n● Input (method parameter):\n   - text = \"Chữa Khỏi, 100%!\"\n● Pre-condition (held state read by the method, not a parameter):\n   - (none)\n● Output:\n   - Return value = 3 Syllable(accented, plain)\n● Post-condition:\n   - (none)",
+   "feature": "SyllableNormalizer",
+   "unit_id": "",
+   "test_design_method": "Equivalence Class Analysis",
+   "test_type": "Equivalence Test",
+   "verifies": "",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "BR-006"
+   ],
+   "pre_action": "No pre-condition required.",
+   "action": "1. Set input data:\n   - text = \"Chữa Khỏi, 100%!\"\n2. Call SyllableNormalizer.normalize(text).",
+   "expected_result": "1. Return value has 3 syllables\n2. accented = [\"chữa\", \"khỏi\", \"100\"]\n3. plain = [\"chua\", \"khoi\", \"100\"]",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: non-software-unit - derived from source code only; planned test case - test code pending",
+   "test_ref": "",
+   "trace": [
+    "src:SyllableNormalizer.normalize"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_normalize_002",
+   "description": "● Test target:\n   - Method: SyllableNormalizer.normalize: normalize(text: String): List<Syllable>\n   - Method ID: -\n   - Source: Source: SyllableNormalizer.kt:15\n● Objective:\n   - Verify normalize returns an empty list when the text is empty.\n● Input (method parameter):\n   - text = \"\"\n● Pre-condition (held state read by the method, not a parameter):\n   - (none)\n● Output:\n   - Return value = empty list\n● Post-condition:\n   - (none)",
+   "feature": "SyllableNormalizer",
+   "unit_id": "",
+   "test_design_method": "Boundary Value Analysis",
+   "test_type": "Boundary Values Test",
+   "verifies": "",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "BR-006"
+   ],
+   "pre_action": "No pre-condition required.",
+   "action": "1. Set input data:\n   - text = \"\"\n2. Call SyllableNormalizer.normalize(text).",
+   "expected_result": "1. Return value of normalize(\"\") = empty list",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: non-software-unit - derived from source code only; planned test case - test code pending; TDM=BVA via input value \"\"",
+   "test_ref": "",
+   "trace": [
+    "src:SyllableNormalizer.normalize"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  },
+  {
+   "name": "SWUT_stripDiacritics_001",
+   "description": "● Test target:\n   - Method: SyllableNormalizer.stripDiacritics: stripDiacritics(syllable: String): String\n   - Method ID: -\n   - Source: Source: SyllableNormalizer.kt:24\n● Objective:\n   - Verify stripDiacritics removes combining marks and maps \"đ\" to \"d\" (BR-006 (2)).\n● Input (method parameter):\n   - syllable = \"đường\"\n● Pre-condition (held state read by the method, not a parameter):\n   - (none)\n● Output:\n   - Return value = \"duong\"\n● Post-condition:\n   - (none)",
+   "feature": "SyllableNormalizer",
+   "unit_id": "",
+   "test_design_method": "Equivalence Class Analysis",
+   "test_type": "Equivalence Test",
+   "verifies": "",
+   "test_method": "Auto",
+   "requirement_refs": [
+    "BR-006"
+   ],
+   "pre_action": "No pre-condition required.",
+   "action": "1. Set input data:\n   - syllable = \"đường\"\n2. Call SyllableNormalizer.stripDiacritics(syllable).",
+   "expected_result": "1. Return value of stripDiacritics(\"đường\") = \"duong\" (\"đ\" mapped to \"d\")",
+   "tester": "",
+   "reviewer": "",
+   "tested_on": "",
+   "actual_result": "",
+   "evaluation": "Planned",
+   "confidence_flag": "MED: non-software-unit - derived from source code only; planned test case - test code pending",
+   "test_ref": "",
+   "trace": [
+    "src:SyllableNormalizer.stripDiacritics"
+   ],
+   "change_status": "new",
+   "change_reason": ""
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "LD_GuardianAlert_UC_001_SC_MAIN_001": "LD_LivePrecheck_UC_001_SC_MAIN_001 (State) — Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory; LD_NFR_PERFORMANCE_001 (NFR-Timing) — partial result to alert display ≤ 300 ms (p95)",
+  "LD_GuardianAlert_UC_001_SC_MAIN_002": "LD_LivePrecheck_UC_001_SC_MAIN_001 (State) — Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory; LD_NFR_PERFORMANCE_001 (NFR-Timing) — partial result to alert display ≤ 300 ms (p95)",
+  "LD_GuardianAlert_UC_001_SC_ALTERNATE_001": "LD_GuardianAlert_UC_001_SC_MAIN_001 (State) — an alert for the same term was shown less than 10 seconds ago; LD_LivePrecheck_UC_001_SC_MAIN_001 (State) — Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory",
+  "LD_GuardianAlert_UC_001_SC_EDGE_001": "LD_LivePrecheck_UC_001_SC_MAIN_001 (State) — Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory",
+  "LD_GuardianAlert_UC_001_SC_EXCEPTION_001": "LD_LivePrecheck_UC_001_SC_MAIN_001 (State) — Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory",
+  "LD_MandatoryPhrase_UC_001_SC_MAIN_001": "LD_LivePrecheck_UC_001_SC_MAIN_001 (State) — Session state = LIVE AND ASR is running and delivering partial/final text AND The effective dictionary rules (BR-001) are loaded in memory; \"the session category requires the TPBVSK mandatory phrase\" (Data): GAP Q-spec-01",
+  "LD_LivePrecheck_UC_001_SC_MAIN_001": "LD_NFR_PERFORMANCE_003 (NFR-Timing) — ASR running ≤ 5 s after the user taps the start button",
+  "LD_LivePrecheck_UC_001_SC_ALTERNATE_001": "None",
+  "LD_LivePrecheck_UC_001_SC_ALTERNATE_002": "LD_LivePrecheck_UC_001_SC_ALTERNATE_001 (State) — the override confirmation dialog is displayed; LD_NFR_PERFORMANCE_003 (NFR-Timing) — ASR running ≤ 5 s after the user confirms the override",
+  "LD_LivePrecheck_UC_001_SC_EXCEPTION_001": "None",
+  "LD_LiveInterruption_UC_001_SC_MAIN_001": "LD_GuardianAlert_UC_001_SC_EXCEPTION_001 (State) — Session state = FALLBACK AND Guardian state = Paused; LD_NFR_RELIABILITY_001 (NFR-Reliability) — ASR restarts ≤ 2 s after the error or interruption ends"
+}

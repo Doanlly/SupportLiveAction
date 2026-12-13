@@ -1,0 +1,7 @@
+# I/O lives in the workspace (../../docs, ../../src); these root-level folders are local scratch only
+/docs
+/src
+/output
+_backup/
+__pycache__/
+*.pyc

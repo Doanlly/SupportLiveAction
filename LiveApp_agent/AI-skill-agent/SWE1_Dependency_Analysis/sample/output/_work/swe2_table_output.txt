@@ -1,0 +1,60 @@
+$ get_dependency_graph.py --file sample/output/LD_SWE1_LiveGuardian_SRS.md --format table
+[get_dependency_graph] Using ID prefix: 'LD_'
+Processing Plan (dependency-ordered):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   #  Scenario ID                                                 Type        Dependency
+───  ──────────────────────────────────────────────────────────  ──────────  ───────────────────────────────────
+   1  LD_GuardianAlert_UC_001_SC_MAIN_001                         MAIN        — (no dependency)
+   2  LD_GuardianAlert_UC_001_SC_MAIN_002                         MAIN        — (no dependency)
+   3  LD_GuardianAlert_UC_001_SC_ALTERNATE_001                    ALTERNATE   ← MAIN (same UC)
+   4  LD_GuardianAlert_UC_001_SC_EDGE_001                         EDGE        ← MAIN (same UC)
+   5  LD_GuardianAlert_UC_001_SC_EXCEPTION_001                    EXCEPTION   ← MAIN (same UC)
+   6  LD_MandatoryPhrase_UC_001_SC_MAIN_001                       MAIN        — (no dependency)
+
+Total: 6 scenarios across 2 usecases
+exit=0
+
+$ get_dependency_graph.py --file sample/output/LD_SWE1_LiveSessionLifecycle_SRS.md --format table
+[get_dependency_graph] Using ID prefix: 'LD_'
+Processing Plan (dependency-ordered):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   #  Scenario ID                                                 Type        Dependency
+───  ──────────────────────────────────────────────────────────  ──────────  ───────────────────────────────────
+   1  LD_LivePrecheck_UC_001_SC_MAIN_001                          MAIN        — (no dependency)
+   2  LD_LivePrecheck_UC_001_SC_ALTERNATE_001                     ALTERNATE   ← MAIN (same UC)
+   3  LD_LivePrecheck_UC_001_SC_ALTERNATE_002                     ALTERNATE   ← MAIN (same UC)
+   4  LD_LivePrecheck_UC_001_SC_EXCEPTION_001                     EXCEPTION   ← MAIN (same UC)
+   5  LD_LiveInterruption_UC_001_SC_MAIN_001                      MAIN        — (no dependency)
+
+Total: 5 scenarios across 2 usecases
+exit=0
+
+$ get_dependency_graph.py --file sample/output/_work/merged_all_in_one.md --format table
+[get_dependency_graph] Using ID prefix: 'LD_'
+Processing Plan (dependency-ordered):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   #  Scenario ID                                                 Type        Dependency
+───  ──────────────────────────────────────────────────────────  ──────────  ───────────────────────────────────
+   1  LD_LivePrecheck_UC_001_SC_MAIN_001                          MAIN        — (no dependency)
+   2  LD_LivePrecheck_UC_001_SC_ALTERNATE_001                     ALTERNATE   ← MAIN (same UC)
+   3  LD_LivePrecheck_UC_001_SC_ALTERNATE_002                     ALTERNATE   ← MAIN (same UC)
+   4  LD_LivePrecheck_UC_001_SC_EXCEPTION_001                     EXCEPTION   ← MAIN (same UC)
+   5  LD_MandatoryPhrase_UC_001_SC_MAIN_001                       MAIN        requires: LD_LivePrecheck_UC_001
+   6  LD_GuardianAlert_UC_001_SC_MAIN_001                         MAIN        requires: LD_LiveInterruption_UC_001, LD_LivePrecheck_UC_001
+   7  LD_GuardianAlert_UC_001_SC_MAIN_002                         MAIN        requires: LD_LiveInterruption_UC_001, LD_LivePrecheck_UC_001
+   8  LD_GuardianAlert_UC_001_SC_ALTERNATE_001                    ALTERNATE   ← MAIN (same UC)
+   9  LD_GuardianAlert_UC_001_SC_EDGE_001                         EDGE        ← MAIN (same UC)
+  10  LD_GuardianAlert_UC_001_SC_EXCEPTION_001                    EXCEPTION   ← MAIN (same UC)
+  11  LD_LiveInterruption_UC_001_SC_MAIN_001                      MAIN        requires: LD_GuardianAlert_UC_001
+
+Dependency notes:
+  • LD_MandatoryPhrase_UC_001: depends on → LD_LivePrecheck_UC_001
+  • LD_GuardianAlert_UC_001: depends on → LD_LiveInterruption_UC_001, LD_LivePrecheck_UC_001
+  • LD_LiveInterruption_UC_001: depends on → LD_GuardianAlert_UC_001
+
+⚠ 1 cycle(s) detected — broken at most-general UC:
+  cycle: LD_LiveInterruption_UC_001 → LD_GuardianAlert_UC_001 → LD_LiveInterruption_UC_001
+
+Total: 11 scenarios across 4 usecases
+exit=0
+

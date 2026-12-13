@@ -1,0 +1,20 @@
+# Ignore input folder contents, but keep the folders themselves tracked
+input/SDD/*
+!input/SDD/.gitkeep
+input/SourceCode/*
+!input/SourceCode/.gitkeep
+
+# Ignore output folder contents, but keep the folders themselves tracked
+output/*
+!output/.gitkeep
+
+# Ignore Claude and agent folders
+.claude/
+.agents/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+
+# VSCode
+.vscode/

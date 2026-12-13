@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: teleprompter-advance-on-match
+expected_outcome: |
+  A text-only T-SEQ for the Main scenario of teleprompter auto-advance (FR-LIVE-002, AC-LIVE-002). The seller speaks the current sentence (`speak "<verbatim>"`, actor -> ASR external only); the ASR partial result arrives through a callbackFlow data source with an explicit backpressure policy; the alignment use case (BR-006, window N=12 syllables over the next 2 sentences, pointer only moves forward) returns an advance result; the ViewModel emits a LiveUiState with the new current sentence and the Screen scrolls the next sentence into the top-third reading zone. Notes cite the SRS source for every domain value, any design choice is an ASSUMPTION in the QA Log, and no diagram file is produced.

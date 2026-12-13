@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- String UI của module ui (tiếng Việt mặc định; mọi chuỗi hiển thị PHẢI nằm ở đây — NFR-MAINT-001).
+     Khối BEGIN/END generated do tools/gen_layout.py quản lý theo từng màn (block id = ScreenID):
+     KHÔNG sửa tay trong khối (sinh lại sẽ ghi đè) — sửa chữ ở bảng Strings của Screen Spec rồi chạy lại;
+     string viết tay (common_*) đặt NGOÀI các khối. -->
+<resources>
+    <!-- BEGIN generated: S10 -->
+    <string name="live_clock_elapsed_fmt">Đã trôi %1$s</string>
+    <string name="live_clock_remaining_fmt">Còn lại %1$s</string>
+    <string name="live_clock_next_fmt">Mốc kế: %1$s</string>
+    <string name="live_state_paused">Đang tạm dừng</string>
+    <string name="live_state_fallback">Cuộn theo tốc độ</string>
+    <string name="live_pause_cd">Tạm dừng hoặc tiếp tục cuộn</string>
+    <string name="live_end">Kết thúc</string>
+    <string name="live_alert_sev2_fmt">Lưu ý: %1$s</string>
+    <string name="live_alert_sev3_fmt">Đã nói: %1$s → Hãy nói: %2$s</string>
+    <string name="live_reminder_fmt">Nhắc: hãy nói %1$s</string>
+    <string name="live_mic_lost">Mất micro</string>
+    <string name="live_milestone_fmt">Đến mốc: %1$s</string>
+    <string name="live_milestone_done">Xong</string>
+    <string name="live_milestone_skip">Bỏ qua</string>
+    <string name="live_panic_close">Đóng</string>
+    <string name="live_end_confirm_title">Kết thúc phiên live?</string>
+    <string name="live_end_confirm_yes">Kết thúc</string>
+    <string name="live_end_confirm_no">Tiếp tục live</string>
+    <string name="live_panic_quiet">Phòng vắng</string>
+    <string name="live_panic_too_expensive">Khách chê đắt</string>
+    <string name="live_panic_keep_newcomers">Giữ chân người mới</string>
+    <!-- END generated: S10 -->
+</resources>
