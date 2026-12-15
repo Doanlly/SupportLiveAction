@@ -1,0 +1,1217 @@
+[
+ {
+  "id": "BG-1",
+  "kind": "BG",
+  "moscow": "",
+  "release": "",
+  "section": "2.1 Mục tiêu kinh doanh & KPI",
+  "line": 55,
+  "text": "Giảm vi phạm ngôn từ khi live · Mỗi người dùng giảm ≥40% số lần vi phạm/giờ giữa phiên thứ 1 và phiên thứ 5"
+ },
+ {
+  "id": "BG-2",
+  "kind": "BG",
+  "moscow": "",
+  "release": "",
+  "section": "2.1 Mục tiêu kinh doanh & KPI",
+  "line": 56,
+  "text": "Giảm \"bí từ\", giữ nhịp · ≥60% phiên có tỷ lệ hoàn thành mốc Timeline ≥70%"
+ },
+ {
+  "id": "BG-3",
+  "kind": "BG",
+  "moscow": "",
+  "release": "",
+  "section": "2.1 Mục tiêu kinh doanh & KPI",
+  "line": 57,
+  "text": "Chuẩn bị kịch bản nhanh · Thời gian từ tạo phiên đến kịch bản sẵn sàng ≤10 phút (trung vị)"
+ },
+ {
+  "id": "BG-4",
+  "kind": "BG",
+  "moscow": "",
+  "release": "",
+  "section": "2.1 Mục tiêu kinh doanh & KPI",
+  "line": 58,
+  "text": "Kích hoạt & giữ chân · ≥30% người dùng beta đi hết luồng tạo kịch bản → live → báo cáo; còn hoạt động sau 4 tuần ≥25%"
+ },
+ {
+  "id": "BG-5",
+  "kind": "BG",
+  "moscow": "",
+  "release": "",
+  "section": "2.1 Mục tiêu kinh doanh & KPI",
+  "line": 59,
+  "text": "Doanh thu bền vững · Chuyển đổi Free→Pro ≥3%; chi phí AI ≤10% doanh thu Pro"
+ },
+ {
+  "id": "C-1",
+  "kind": "C",
+  "moscow": "",
+  "release": "",
+  "section": "2.3 Ràng buộc thiết kế",
+  "line": 77,
+  "text": "Không nhúng API key AI trong APK; mọi lời gọi AI đi qua Supabase Edge Function."
+ },
+ {
+  "id": "C-2",
+  "kind": "C",
+  "moscow": "",
+  "release": "",
+  "section": "2.3 Ràng buộc thiết kế",
+  "line": 78,
+  "text": "Thanh toán nội dung số trong app chỉ dùng Google Play Billing (§9.3)."
+ },
+ {
+  "id": "C-3",
+  "kind": "C",
+  "moscow": "",
+  "release": "",
+  "section": "2.3 Ràng buộc thiết kế",
+  "line": 79,
+  "text": "Dịch vụ micro chỉ được khởi chạy khi app đang ở tiền cảnh. Android ghi rõ: \"you cannot create a microphone foreground service while your app is in the background\".\\[12\\]\\[13\\]"
+ },
+ {
+  "id": "C-4",
+  "kind": "C",
+  "moscow": "",
+  "release": "",
+  "section": "2.3 Ràng buộc thiết kế",
+  "line": 80,
+  "text": "Không đọc dữ liệu từ app TikTok/Shopee/Facebook trên cùng thiết bị."
+ },
+ {
+  "id": "A-1",
+  "kind": "A",
+  "moscow": "",
+  "release": "",
+  "section": "2.4 Giả định & phụ thuộc",
+  "line": 83,
+  "text": "Cấu trúc SRS theo ISO/IEC/IEEE 29148:2018."
+ },
+ {
+  "id": "A-2",
+  "kind": "A",
+  "moscow": "",
+  "release": "",
+  "section": "2.4 Giả định & phụ thuộc",
+  "line": 84,
+  "text": "MVP chỉ làm Android; iOS để ở P2."
+ },
+ {
+  "id": "A-3",
+  "kind": "A",
+  "moscow": "",
+  "release": "",
+  "section": "2.4 Giả định & phụ thuộc",
+  "line": 85,
+  "text": "\"Các dạng live chia sẻ\" gồm: chia sẻ kiến thức, review, talkshow/tư vấn, thương hiệu cá nhân, đấu giá/xả kho, co-host."
+ },
+ {
+  "id": "A-4",
+  "kind": "A",
+  "moscow": "",
+  "release": "",
+  "section": "2.4 Giả định & phụ thuộc",
+  "line": 86,
+  "text": "Người dùng mục tiêu: người bán solo, KOC nhỏ, chủ shop truyền thống tại Việt Nam."
+ },
+ {
+  "id": "A-5",
+  "kind": "A",
+  "moscow": "",
+  "release": "",
+  "section": "2.4 Giả định & phụ thuộc",
+  "line": 87,
+  "text": "Từ điển từ cấm là \"khuyến nghị an toàn\" do đội ngũ biên soạn từ chính sách công khai, KHÔNG phải danh sách chính thức của sàn. Không sàn nào công bố danh sách từ khóa kiểm duyệt giọng nói."
+ },
+ {
+  "id": "A-6",
+  "kind": "A",
+  "moscow": "",
+  "release": "",
+  "section": "2.4 Giả định & phụ thuộc",
+  "line": 88,
+  "text": "Tỷ giá dùng trong tính toán: 1 USD ≈ 26.000đ (giả định)."
+ },
+ {
+  "id": "RK-1",
+  "kind": "RK",
+  "moscow": "",
+  "release": "",
+  "section": "2.5 Rủi ro chính",
+  "line": 93,
+  "text": "ASR tiếng Việt kém trong phòng ồn hoặc với giọng địa phương · Cao · Lớp trừu tượng ASR, POC 2 engine, fallback WPM"
+ },
+ {
+  "id": "RK-2",
+  "kind": "RK",
+  "moscow": "",
+  "release": "",
+  "section": "2.5 Rủi ro chính",
+  "line": 94,
+  "text": "Sàn thay đổi chính sách · Cao · Từ điển có phiên bản, cập nhật từ server"
+ },
+ {
+  "id": "RK-3",
+  "kind": "RK",
+  "moscow": "",
+  "release": "",
+  "section": "2.5 Rủi ro chính",
+  "line": 95,
+  "text": "Báo động giả gây phân tâm · Trung bình · 3 mức độ, ngưỡng riêng cho cụm ngắn (BR-007)"
+ },
+ {
+  "id": "RK-4",
+  "kind": "RK",
+  "moscow": "",
+  "release": "",
+  "section": "2.5 Rủi ro chính",
+  "line": 96,
+  "text": "OEM diệt tiến trình (Xiaomi/Oppo/Vivo) · Trung bình · FGS microphone, màn hình luôn sáng, hướng dẫn tắt tối ưu pin"
+ },
+ {
+  "id": "RK-5",
+  "kind": "RK",
+  "moscow": "",
+  "release": "",
+  "section": "2.5 Rủi ro chính",
+  "line": 97,
+  "text": "Vi phạm chính sách Play về thanh toán/FGS · Cao · §9.3, khai báo FGS kèm video"
+ },
+ {
+  "id": "RK-6",
+  "kind": "RK",
+  "moscow": "",
+  "release": "",
+  "section": "2.5 Rủi ro chính",
+  "line": 98,
+  "text": "Người dùng tin app \"đảm bảo không vi phạm\" · Trung bình · Tuyên bố miễn trừ; dùng ngôn ngữ \"hỗ trợ\", không \"cam kết\""
+ },
+ {
+  "id": "G1",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 117,
+  "text": "VietQR (PayOS/SePay) song song với Play Billing · Vi phạm. Google Play Help (answer/11174377) chỉ cho phép thanh toán thay thế ở EEA, Úc, Brazil, Ấn Độ, Indonesia, Nhật, Nam Phi, Hàn Quốc, Mỹ, Anh; không có Việt Nam · FR"
+ },
+ {
+  "id": "G2",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 118,
+  "text": "\"Tắt STREAM_SYSTEM để triệt tiêu beep\" · Lỗi thời. Một câu trả lời trên StackOverflow (\"Continues Speech Recognition beep sound after Google Search update\") ghi: \"In the update they switched the output of the 'beep' to t"
+ },
+ {
+  "id": "G3",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 119,
+  "text": "`SpeechRecognizer` nghe liên tục · Rủi ro cao. README speech_to_text 7.5.0 (pub.dev) ghi: \"Android speech recognition has a very short timeout when the speaker pauses… none have had a pause longer than 5 seconds. Unfortu"
+ },
+ {
+  "id": "G4",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 120,
+  "text": "\"Gói offline tiếng Việt của Android\" · Chưa xác minh được tiếng Việt on-device trên mọi máy\\[11\\] · FR-LIVE-002 kiểm tra `isOnDeviceRecognitionAvailable` lúc chạy; không có thì chuyển engine"
+ },
+ {
+  "id": "G5",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 121,
+  "text": "Levenshtein ký tự ngưỡng 75% · Không phù hợp cho cụm ngắn: 75% ở 4 ký tự = cho phép sai 1 ký tự → báo nhầm. Bỏ dấu gây trùng (\"trị\"/\"trí\") · BR-006/BR-007: so khớp theo âm tiết, cửa sổ trượt, căn chỉnh token; ngưỡng theo"
+ },
+ {
+  "id": "G6",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 122,
+  "text": "\"Gemini 2.5 Flash, dưới 50đ/phiên\" · Theo bảng giá tổng hợp (nguồn thứ cấp), 2.5 Flash đã deprecated và chuyển hướng sang model khác từ 01/12/2026; chi phí thực tế cao hơn 50đ\\[15\\]\\[16\\] · Model cấu hình ở server; ngân "
+ },
+ {
+  "id": "G7",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 123,
+  "text": "Roadmap 10 tuần mâu thuẫn với ước lượng 8–12 tuần; dòng \"Supabase\" lặp 2 lần · Không nhất quán, lạc quan; lỗi biên tập · §11: beta tuần 10–12, launch tuần 14–16; đã gộp dòng lặp"
+ },
+ {
+  "id": "G9",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 124,
+  "text": "Thiếu bảo mật/quyền riêng tư · Thiếu nghiêm trọng (micro, transcript) · NFR-SEC, NFR-PRIV, FR-ACC-003, chế độ riêng tư"
+ },
+ {
+  "id": "G10",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 125,
+  "text": "Chỉ có mô hình \"bán hàng\" · Không phục vụ live chia sẻ · Bảng `session_types` (BR-002)"
+ },
+ {
+  "id": "G11",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 126,
+  "text": "Gói Free chỉ có 50 từ cấm · Đặt tính năng an toàn sau tường phí gây rủi ro uy tín · Free có đủ mục severity 3; Pro có bộ chuyên sâu theo ngành (BR-003)"
+ },
+ {
+  "id": "G12",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 127,
+  "text": "`banned_words` không có phiên bản, thiếu câu bắt buộc · Không cập nhật delta được · `dict_versions`, `mandatory_phrases` (§7)"
+ },
+ {
+  "id": "G13",
+  "kind": "G",
+  "moscow": "",
+  "release": "",
+  "section": "3. Phân tích PRD & cải tiến",
+  "line": 128,
+  "text": "\"Bắt >85% từ cấm\" chưa định nghĩa cách đo · Không kiểm thử được · NFR-ACC-001: bộ ghi âm chuẩn 200 câu, đo recall và precision"
+ },
+ {
+  "id": "FR-ACC-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.1 Tài khoản & gói (ACC)",
+  "line": 135,
+  "text": "Đăng nhập bằng email OTP hoặc Google qua Supabase Auth. Live Mode PHẢI dùng được khi offline với các phiên đã tải về."
+ },
+ {
+  "id": "AC-ACC-001",
+  "kind": "AC",
+  "moscow": "",
+  "release": "",
+  "section": "4.1 Tài khoản & gói (ACC)",
+  "line": 136,
+  "text": "Given đã đăng nhập và đã tải phiên; When tắt mạng và mở Live Mode; Then phiên chạy đầy đủ teleprompter và guardian."
+ },
+ {
+  "id": "FR-ACC-002",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.1 Tài khoản & gói (ACC)",
+  "line": 137,
+  "text": "Xóa tài khoản và toàn bộ dữ liệu ngay trong app; dữ liệu server bị xóa trong ≤30 ngày."
+ },
+ {
+  "id": "AC-ACC-002",
+  "kind": "AC",
+  "moscow": "",
+  "release": "",
+  "section": "4.1 Tài khoản & gói (ACC)",
+  "line": 138,
+  "text": "Given tài khoản có 3 phiên; When chọn \"Xóa tài khoản\" và xác nhận; Then dữ liệu cục bộ bị xóa ngay và API trả về 0 bản ghi của user sau tác vụ xóa."
+ },
+ {
+  "id": "FR-ACC-003",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.1 Tài khoản & gói (ACC)",
+  "line": 139,
+  "text": "Màn hình đồng ý riêng, không gộp với điều khoản chung. Người dùng PHẢI rút lại được từng mục. Các mục:"
+ },
+ {
+  "id": "FR-SES-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.2 Phiên live & loại phiên (SES)",
+  "line": 145,
+  "text": "Tạo phiên. Hệ thống PHẢI nạp từ điển theo nền tảng × ngành × loại phiên (BR-001). Đầu vào:"
+ },
+ {
+  "id": "AC-SES-001",
+  "kind": "AC",
+  "moscow": "",
+  "release": "",
+  "section": "4.2 Phiên live & loại phiên (SES)",
+  "line": 151,
+  "text": "Given chọn TikTok + TPBVSK + Bán hàng; When lưu phiên; Then luật hiệu lực gồm các mục platform ∈ {tiktok, all} và category ∈ {tpbvsk, all}, và có ≥1 câu bắt buộc TPBVSK."
+ },
+ {
+  "id": "FR-SES-002",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.2 Phiên live & loại phiên (SES)",
+  "line": 152,
+  "text": "Mỗi loại phiên PHẢI quy định cấu trúc block mặc định, khung timeline, bộ panic buttons và bộ luật bổ sung."
+ },
+ {
+  "id": "FR-SES-003",
+  "kind": "FR",
+  "moscow": "NÊN",
+  "release": "MVP",
+  "section": "4.2 Phiên live & loại phiên (SES)",
+  "line": 155,
+  "text": "Nhân bản phiên cũ thành phiên mới."
+ },
+ {
+  "id": "FR-PRD-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.3 Sản phẩm (PRD)",
+  "line": 158,
+  "text": "Trường dữ liệu: mã ghim (SP1..), tên, ngành, giá niêm yết, giá live, quà tặng, 2–3 USP, số lượng deal (tùy chọn), có giấy xác nhận quảng cáo (bool, bắt buộc với TPBVSK). Dưới 2 USP thì chặn lưu."
+ },
+ {
+  "id": "FR-PRD-002",
+  "kind": "FR",
+  "moscow": "NÊN",
+  "release": "P2",
+  "section": "4.3 Sản phẩm (PRD)",
+  "line": 159,
+  "text": "Dán link sản phẩm từ sàn để điền sẵn tên/giá. Chỉ đọc metadata công khai (OpenGraph); thất bại thì nhập tay; không scrape trái điều khoản của sàn."
+ },
+ {
+  "id": "FR-PRD-003",
+  "kind": "FR",
+  "moscow": "CÓ THỂ",
+  "release": "P3",
+  "section": "4.3 Sản phẩm (PRD)",
+  "line": 160,
+  "text": "Chụp ảnh bao bì → OCR on-device → gợi ý tên/công dụng đã công bố."
+ },
+ {
+  "id": "FR-AI-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.4 AI tạo kịch bản (AI)",
+  "line": 163,
+  "text": "Client gửi {session, products, tone, session_type} tới Edge Function `generate-script`. Edge Function kiểm tra JWT và quota, gọi model, trả JSON theo schema (Phụ lục C)."
+ },
+ {
+  "id": "AC-AI-001",
+  "kind": "AC",
+  "moscow": "",
+  "release": "",
+  "section": "4.4 AI tạo kịch bản (AI)",
+  "line": 164,
+  "text": "Given còn quota; When bấm \"Tạo kịch bản AI\"; Then trong ≤30 giây (p90) hiển thị kịch bản đủ các block bắt buộc của loại phiên."
+ },
+ {
+  "id": "FR-AI-002",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.4 AI tạo kịch bản (AI)",
+  "line": 165,
+  "text": "Dùng chế độ structured output/JSON schema của model và validate lại phía server. Sai schema thì thử lại tối đa 1 lần; vẫn lỗi thì trả `AI_SCHEMA_ERROR` và không trừ quota."
+ },
+ {
+  "id": "FR-AI-003",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.4 AI tạo kịch bản (AI)",
+  "line": 166,
+  "text": "Server chạy bộ lọc từ điển (cùng engine BR-006) lên đầu ra, tự thay mục severity 3 bằng gợi ý thay thế và gắn cờ `auto_replaced`. Prompt PHẢI yêu cầu chèn câu bắt buộc theo ngành."
+ },
+ {
+  "id": "FR-AI-004",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.4 AI tạo kịch bản (AI)",
+  "line": 167,
+  "text": "Edge Function ghi `usage_quotas` nguyên tử. Free: 3 kịch bản/tuần (reset 00:00 thứ Hai, giờ VN). Pro: tối đa 100/tháng (BR-003)."
+ },
+ {
+  "id": "FR-AI-005",
+  "kind": "FR",
+  "moscow": "NÊN",
+  "release": "MVP",
+  "section": "4.4 AI tạo kịch bản (AI)",
+  "line": 168,
+  "text": "Tạo lại một block; mỗi lần tính 0,25 lượt quota."
+ },
+ {
+  "id": "FR-PRE-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.5 Bộ lọc tiền kiểm (PRE)",
+  "line": 171,
+  "text": "Quét trên thiết bị mỗi khi AI trả kết quả và khi người dùng sửa văn bản (debounce 300ms). Engine dùng chung với Guardian (BR-006)."
+ },
+ {
+  "id": "FR-PRE-002",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.5 Bộ lọc tiền kiểm (PRE)",
+  "line": 172,
+  "text": "Đánh dấu theo mức độ. Chạm vào chỗ đánh dấu thì hiện popover gồm lý do, nguồn chính sách, gợi ý thay thế và nút thay 1 chạm."
+ },
+ {
+  "id": "AC-PRE-002",
+  "kind": "AC",
+  "moscow": "",
+  "release": "",
+  "section": "4.5 Bộ lọc tiền kiểm (PRE)",
+  "line": 176,
+  "text": "Given kịch bản chứa \"cam kết khỏi 100%\"; When quét; Then cụm bị đánh dấu severity 3, và khi bấm thay 1 chạm thì đổi thành \"hỗ trợ cải thiện, hiệu quả tùy cơ địa\"."
+ },
+ {
+  "id": "FR-PRE-003",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.5 Bộ lọc tiền kiểm (PRE)",
+  "line": 177,
+  "text": "Nếu ngành của phiên yêu cầu câu bắt buộc (vd TPBVSK) mà kịch bản không có thì cảnh báo và hiện nút \"Chèn vào Block\"."
+ },
+ {
+  "id": "FR-PRE-004",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.5 Bộ lọc tiền kiểm (PRE)",
+  "line": 178,
+  "text": "Bấm \"Bắt đầu Live\" khi còn mục severity 3 hoặc thiếu câu bắt buộc thì hiện hộp xác nhận; cho phép override và ghi log."
+ },
+ {
+  "id": "FR-TPL-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.6 Template (TPL)",
+  "line": 181,
+  "text": "Lưu/sửa/xóa kịch bản; sửa nội dung từng block."
+ },
+ {
+  "id": "FR-TPL-002",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.6 Template (TPL)",
+  "line": 182,
+  "text": "Kéo thả để đổi thứ tự block sản phẩm."
+ },
+ {
+  "id": "FR-TPL-003",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.6 Template (TPL)",
+  "line": 183,
+  "text": "Thư viện mẫu có sẵn: ≥2 mẫu cho mỗi loại phiên MVP (chế độ người mới)."
+ },
+ {
+  "id": "FR-TML-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.7 Timeline đạo diễn (TML)",
+  "line": 186,
+  "text": "Mốc gồm: {thời điểm mm:ss, loại hành động, nội dung, sản phẩm liên quan, âm báo bật/tắt}."
+ },
+ {
+  "id": "FR-TML-002",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.7 Timeline đạo diễn (TML)",
+  "line": 187,
+  "text": "Khung mẫu 30/60/90/120 phút cho từng loại phiên, áp dụng 1 chạm, tự co giãn theo thời lượng."
+ },
+ {
+  "id": "FR-TML-003",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.7 Timeline đạo diễn (TML)",
+  "line": 188,
+  "text": "Mốc lặp mỗi N phút, dùng cho nhắc câu bắt buộc. Mặc định với TPBVSK: mỗi 15 phút và mỗi lần đổi sản phẩm TPBVSK."
+ },
+ {
+  "id": "FR-LIVE-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 191,
+  "text": "Checklist trước khi lên sóng:"
+ },
+ {
+  "id": "FR-LIVE-002",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 197,
+  "text": "Teleprompter cuộn theo giọng nói. Partial result từ ASR được đưa vào bộ căn chỉnh (BR-006). Khi con trỏ khớp vượt hết câu hiện tại thì câu kế tiếp cuộn lên vùng đọc (1/3 trên màn hình)."
+ },
+ {
+  "id": "AC-LIVE-002",
+  "kind": "AC",
+  "moscow": "",
+  "release": "",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 198,
+  "text": "Given kịch bản 20 câu, phòng yên tĩnh (<45 dBA); When đọc tuần tự; Then ≥90% câu được cuộn đúng và không cuộn vượt quá 1 câu."
+ },
+ {
+  "id": "FR-LIVE-003",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 199,
+  "text": "Smart Pause: dừng cuộn khi ≥3 giây không có token khớp kịch bản, kể cả khi vẫn có tiếng nói (người bán đang trả lời bình luận). Khớp lại ≥3 âm tiết liên tiếp trong cửa sổ 2 câu kế tiếp thì tự tiếp tục."
+ },
+ {
+  "id": "FR-LIVE-004",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 200,
+  "text": "Fallback:"
+ },
+ {
+  "id": "FR-LIVE-005",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 205,
+  "text": "Guardian: tra từng partial/final qua chỉ mục trie theo âm tiết trong bộ nhớ. Cảnh báo trong ≤300ms từ lúc nhận partial (NFR-PERF-001). Cùng một mục không báo lặp trong 10 giây."
+ },
+ {
+  "id": "FR-LIVE-006",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 206,
+  "text": "Cảnh báo theo mức:"
+ },
+ {
+  "id": "AC-LIVE-006",
+  "kind": "AC",
+  "moscow": "",
+  "release": "",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 210,
+  "text": "Given đang live; When người nói \"trị dứt điểm\"; Then trong ≤300ms (p95) viền đỏ nhấp nháy, máy rung và banner hiện gợi ý thay thế."
+ },
+ {
+  "id": "FR-LIVE-007",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 211,
+  "text": "Nhắc câu bắt buộc. Điều kiện kích hoạt: đến mốc lặp, hoặc khi đổi sang sản phẩm thuộc ngành có câu bắt buộc, mà ASR chưa ghi nhận câu đó (khớp ≥80% âm tiết) trong 15 phút gần nhất. Khi đó hiện thẻ xanh dương \"Nhắc: hãy n"
+ },
+ {
+  "id": "FR-LIVE-008",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 212,
+  "text": "Đồng hồ đạo diễn: thời gian đã trôi qua, thời gian còn lại, mốc kế tiếp."
+ },
+ {
+  "id": "FR-LIVE-009",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 213,
+  "text": "Đến mốc timeline: banner lớn, âm \"Ting\" tùy chọn (luồng alarm/notification, qua tai nghe BT nếu có) và rung. Người dùng bấm \"Xong\"/\"Bỏ qua\"; kết quả được ghi lại cho Execution Rate."
+ },
+ {
+  "id": "FR-LIVE-010",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 214,
+  "text": "Panic buttons: 3 nút cạnh màn hình, nội dung theo loại phiên. Pro được tự soạn; nội dung panic PHẢI đã qua tiền kiểm."
+ },
+ {
+  "id": "FR-LIVE-011",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 217,
+  "text": "Đóng popup panic thì quay lại đúng câu đang đọc; bộ căn chỉnh tiếp tục từ vị trí đó."
+ },
+ {
+  "id": "FR-LIVE-012",
+  "kind": "FR",
+  "moscow": "NÊN",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 218,
+  "text": "Điều khiển rảnh tay qua phím media của tai nghe/remote BT (play/pause → tạm dừng/tiếp tục; next/prev → tiến/lùi câu) và phím âm lượng khi bật tùy chọn."
+ },
+ {
+  "id": "AC-LIVE-012",
+  "kind": "AC",
+  "moscow": "",
+  "release": "",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 219,
+  "text": "Given remote BT đã ghép; When bấm Next; Then cuộn tiến 1 câu trong ≤200ms."
+ },
+ {
+  "id": "FR-LIVE-013",
+  "kind": "FR",
+  "moscow": "CÓ THỂ",
+  "release": "P2",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 220,
+  "text": "Lệnh giọng nói có từ đánh thức riêng (\"Trợ lý ơi, tiếp\"), chỉ với engine offline."
+ },
+ {
+  "id": "FR-LIVE-014",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 221,
+  "text": "Xử lý gián đoạn: cuộc gọi đến, mất audio focus, rút/cắm tai nghe, hoặc micro bị app khác chiếm."
+ },
+ {
+  "id": "FR-LIVE-015",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 225,
+  "text": "Checkpoint mỗi 5 giây (vị trí câu, thời gian, bộ đếm vi phạm) vào SQLite. Mở lại sau crash thì đề nghị \"Tiếp tục phiên\"."
+ },
+ {
+  "id": "FR-LIVE-016",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 226,
+  "text": "Giữ màn hình sáng (`FLAG_KEEP_SCREEN_ON`). FGS loại microphone khởi chạy lúc người dùng bấm Bắt đầu."
+ },
+ {
+  "id": "FR-LIVE-017",
+  "kind": "FR",
+  "moscow": "NÊN",
+  "release": "MVP/P2",
+  "section": "4.8 Live Mode (LIVE)",
+  "line": 227,
+  "text": "Rehearsal mode, chấm điểm theo: bám kịch bản (%), số vi phạm, tốc độ nói (âm tiết/phút), độ phủ câu bắt buộc."
+ },
+ {
+  "id": "FR-RPT-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.9 Báo cáo sau live (RPT)",
+  "line": 230,
+  "text": "Báo cáo gồm:"
+ },
+ {
+  "id": "FR-RPT-002",
+  "kind": "FR",
+  "moscow": "NÊN",
+  "release": "P2",
+  "section": "4.9 Báo cáo sau live (RPT)",
+  "line": 237,
+  "text": "Gợi ý cải thiện bằng AI. Chỉ gửi thống kê ẩn danh; không gửi transcript trừ khi người dùng bật."
+ },
+ {
+  "id": "FR-RPT-003",
+  "kind": "FR",
+  "moscow": "NÊN",
+  "release": "MVP",
+  "section": "4.9 Báo cáo sau live (RPT)",
+  "line": 238,
+  "text": "Lịch sử phiên và xu hướng vi phạm qua các phiên."
+ },
+ {
+  "id": "FR-DICT-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.10 Từ điển (DICT)",
+  "line": 241,
+  "text": "Đồng bộ delta theo `dict_version` khi khởi động và mỗi 24 giờ, kiểm tra checksum SHA-256. APK đóng gói sẵn bản từ điển nền."
+ },
+ {
+  "id": "FR-DICT-002",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.10 Từ điển (DICT)",
+  "line": 242,
+  "text": "Không đồng bộ khi đang `LIVE`; bản mới áp dụng từ phiên kế tiếp."
+ },
+ {
+  "id": "FR-DICT-003",
+  "kind": "FR",
+  "moscow": "NÊN",
+  "release": "P2",
+  "section": "4.10 Từ điển (DICT)",
+  "line": 243,
+  "text": "Người dùng báo cáo từ cấm mới (cụm từ, nền tảng, bằng chứng tùy chọn) → hàng đợi kiểm duyệt."
+ },
+ {
+  "id": "FR-PAY-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.11 Thanh toán (PAY)",
+  "line": 246,
+  "text": "Google Play Billing cho gói Pro tháng/năm; xác minh phía server qua Edge Function và Real-time Developer Notifications (RTDN)."
+ },
+ {
+  "id": "FR-PAY-002",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.11 Thanh toán (PAY)",
+  "line": 247,
+  "text": "Entitlement được cache offline tối đa 7 ngày; quá hạn thì về Free nhưng không gián đoạn phiên đang live."
+ },
+ {
+  "id": "FR-PAY-003",
+  "kind": "FR",
+  "moscow": "Won't",
+  "release": "OUT",
+  "section": "4.11 Thanh toán (PAY)",
+  "line": 248,
+  "text": "Không có nút, link hay QR dẫn tới VietQR/PayOS/SePay trong app."
+ },
+ {
+  "id": "FR-SET-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.12 Cài đặt (SET)",
+  "line": 251,
+  "text": "Cỡ chữ 24–64sp (bước 4); hướng ngang/dọc/tự động; lật gương (mirror) cho kính teleprompter; độ sáng riêng trong Live."
+ },
+ {
+  "id": "FR-SET-002",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.12 Cài đặt (SET)",
+  "line": 252,
+  "text": "Chế độ riêng tư, mặc định BẬT: không lưu âm thanh, không lưu transcript, chỉ lưu sự kiện vi phạm (từ khóa, thời điểm, mức độ)."
+ },
+ {
+  "id": "FR-SET-003",
+  "kind": "FR",
+  "moscow": "NÊN",
+  "release": "P2",
+  "section": "4.12 Cài đặt (SET)",
+  "line": 253,
+  "text": "Giao diện tiếng Anh. MVP chỉ có tiếng Việt nhưng mọi chuỗi PHẢI đặt trong file tài nguyên."
+ },
+ {
+  "id": "FR-ADM-001",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.13 Quản trị (ADM)",
+  "line": 256,
+  "text": "Admin (vai trò `admin`, Supabase Studio + RLS) CRUD mục từ điển và câu bắt buộc theo luồng draft → reviewed → published."
+ },
+ {
+  "id": "FR-ADM-002",
+  "kind": "FR",
+  "moscow": "PHẢI",
+  "release": "MVP",
+  "section": "4.13 Quản trị (ADM)",
+  "line": 257,
+  "text": "Phát hành bản từ điển mới thì tạo `dict_versions` kèm changelog và nguồn trích dẫn cho từng mục."
+ },
+ {
+  "id": "S01",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 266,
+  "text": "Onboarding (3 bước + chọn ngành)"
+ },
+ {
+  "id": "S02",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 267,
+  "text": "Đăng nhập"
+ },
+ {
+  "id": "S03",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 268,
+  "text": "Danh sách phiên"
+ },
+ {
+  "id": "S04",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 269,
+  "text": "Tạo/sửa phiên"
+ },
+ {
+  "id": "S05",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 270,
+  "text": "Sản phẩm"
+ },
+ {
+  "id": "S06",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 271,
+  "text": "Tạo kịch bản AI"
+ },
+ {
+  "id": "S07",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 272,
+  "text": "Biên tập kịch bản + tiền kiểm"
+ },
+ {
+  "id": "S08",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 273,
+  "text": "Timeline"
+ },
+ {
+  "id": "S09",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 274,
+  "text": "Checklist trước khi live"
+ },
+ {
+  "id": "S10",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 275,
+  "text": "Live Mode"
+ },
+ {
+  "id": "S11",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 276,
+  "text": "Báo cáo"
+ },
+ {
+  "id": "S12",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 277,
+  "text": "Cài đặt/Quyền riêng tư"
+ },
+ {
+  "id": "S13",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 278,
+  "text": "Nâng cấp Pro"
+ },
+ {
+  "id": "S14",
+  "kind": "S",
+  "moscow": "",
+  "release": "",
+  "section": "5.1 Danh sách màn hình",
+  "line": 279,
+  "text": "Rehearsal"
+ },
+ {
+  "id": "BR-001",
+  "kind": "BR",
+  "moscow": "",
+  "release": "",
+  "section": "7.3 Quy tắc nghiệp vụ",
+  "line": 371,
+  "text": "Luật hiệu lực = (platform ∈ {phiên, all}) ∧ (category ∈ {phiên, all}) ∧ (session_types null hoặc chứa loại phiên) ∧ chưa bị gỡ ở `dict_version` hiện tại. Trùng cụm thì lấy severity cao nhất."
+ },
+ {
+  "id": "BR-002",
+  "kind": "BR",
+  "moscow": "",
+  "release": "",
+  "section": "7.3 Quy tắc nghiệp vụ",
+  "line": 372,
+  "text": "Loại phiên:"
+ },
+ {
+  "id": "BR-003",
+  "kind": "BR",
+  "moscow": "",
+  "release": "",
+  "section": "7.3 Quy tắc nghiệp vụ",
+  "line": 381,
+  "text": "Quota:"
+ },
+ {
+  "id": "BR-004",
+  "kind": "BR",
+  "moscow": "",
+  "release": "",
+  "section": "7.3 Quy tắc nghiệp vụ",
+  "line": 392,
+  "text": "Không lưu âm thanh dưới mọi hình thức. Không gửi transcript lên server khi chưa có đồng ý FR-ACC-003(b)."
+ },
+ {
+  "id": "BR-005",
+  "kind": "BR",
+  "moscow": "",
+  "release": "",
+  "section": "7.3 Quy tắc nghiệp vụ",
+  "line": 393,
+  "text": "Tuyên bố miễn trừ trong onboarding và báo cáo: \"Ứng dụng hỗ trợ nhắc, không đảm bảo phiên live tuân thủ tuyệt đối chính sách sàn và pháp luật.\""
+ },
+ {
+  "id": "BR-006",
+  "kind": "BR",
+  "moscow": "",
+  "release": "",
+  "section": "7.3 Quy tắc nghiệp vụ",
+  "line": 394,
+  "text": "Chuẩn hóa & so khớp (thay Levenshtein 75% của PRD):"
+ },
+ {
+  "id": "BR-007",
+  "kind": "BR",
+  "moscow": "",
+  "release": "",
+  "section": "7.3 Quy tắc nghiệp vụ",
+  "line": 399,
+  "text": "Kiểm soát báo động giả:"
+ },
+ {
+  "id": "BR-008",
+  "kind": "BR",
+  "moscow": "",
+  "release": "",
+  "section": "7.3 Quy tắc nghiệp vụ",
+  "line": 404,
+  "text": "Câu bắt buộc TPBVSK: \"Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh\" (NĐ 15/2018 Điều 27 khoản 3).\\[17\\]"
+ },
+ {
+  "id": "NFR-PERF-001",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 411,
+  "text": "Từ partial result đến cảnh báo từ cấm ≤300ms (p95) · Log thời điểm trên 5 thiết bị tham chiếu"
+ },
+ {
+  "id": "NFR-PERF-002",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 412,
+  "text": "Từ khớp hết câu đến cuộn xong ≤500ms (p95) · Như trên"
+ },
+ {
+  "id": "NFR-PERF-003",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 413,
+  "text": "Khởi động nguội ≤3 giây; tải model ASR ≤5 giây · Benchmark"
+ },
+ {
+  "id": "NFR-REL-001",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 414,
+  "text": "Phiên 120 phút: 0 crash, ASR không hoạt động ≤1% thời gian · 3 lần × 5 thiết bị"
+ },
+ {
+  "id": "NFR-REL-002",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 415,
+  "text": "ASR tự phục hồi ≤2 giây sau lỗi/ngắt · Kiểm thử chèn lỗi"
+ },
+ {
+  "id": "NFR-BAT-001",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 416,
+  "text": "Tiêu hao ≤20% pin/60 phút ở độ sáng 50% (mục tiêu, kiểm chứng ở POC) · Battery Historian"
+ },
+ {
+  "id": "NFR-THERM-001",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 417,
+  "text": "Khi `THERMAL_STATUS_SEVERE` trở lên: giảm hiệu ứng, gợi ý cắm sạc/tháo ốp · `PowerManager` thermal API"
+ },
+ {
+  "id": "NFR-OEM-001",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 418,
+  "text": "Hướng dẫn tắt tối ưu pin/tự khởi chạy cho Xiaomi, Samsung, Oppo, Vivo; kiểm tra `isIgnoringBatteryOptimizations` · Checklist S09"
+ },
+ {
+  "id": "NFR-ACC-001",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 419,
+  "text": "Guardian: recall ≥85%, precision ≥90% trên bộ 200 câu ghi âm (Bắc–Trung–Nam, 2 mức ồn) · Bộ test chuẩn"
+ },
+ {
+  "id": "NFR-SEC-001",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 420,
+  "text": "Không có secret trong APK; quét secret trong CI · CI"
+ },
+ {
+  "id": "NFR-SEC-002",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 421,
+  "text": "RLS cho mọi bảng người dùng (`user_id = auth.uid()`); từ điển chỉ admin ghi · Test policy"
+ },
+ {
+  "id": "NFR-SEC-003",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 422,
+  "text": "Edge Function giới hạn 10 req/phút/user; xác minh JWT · Kiểm thử tải"
+ },
+ {
+  "id": "NFR-PRIV-001",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 423,
+  "text": "Tuân thủ PDPL 91/2025 và NĐ 356/2025: đồng ý riêng, rút lại, xóa dữ liệu; thông báo xử lý dữ liệu · Review pháp lý"
+ },
+ {
+  "id": "NFR-PRIV-002",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 424,
+  "text": "Không tạo voiceprint hay định danh người nói · Review code"
+ },
+ {
+  "id": "NFR-USE-001",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 425,
+  "text": "Người mới từ cài đặt đến Live Mode diễn tập ≤5 phút với mẫu có sẵn · Test 5 người dùng"
+ },
+ {
+  "id": "NFR-A11Y-001",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 426,
+  "text": "Tương phản ≥7:1 trong Live; TalkBack ở Pre-Live; nhấp nháy ≤3 lần/giây · Kiểm tra"
+ },
+ {
+  "id": "NFR-MAINT-001",
+  "kind": "NFR",
+  "moscow": "",
+  "release": "",
+  "section": "8. Yêu cầu phi chức năng",
+  "line": 427,
+  "text": "Từ điển, prompt tách khỏi code, có phiên bản; ASR qua interface; logic so khớp là module dùng lại được cho iOS; 100% chuỗi trong tài nguyên · Review kiến trúc"
+ }
+]
