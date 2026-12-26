@@ -1,0 +1,712 @@
+{
+  "schemaVersion": 1,
+  "notice": "SYNTHETIC TEST DATA. Not a real dictionary and no legal statement.",
+  "contract": "BR-006 and BR-007 of LD_SWE1_TextMatcher_SRS with PROP-03 M1 to M5; shared by the JVM test of matcher and the Deno test of DictionaryFilter (A-F05-203)",
+  "offsetUnit": "UTF-16 code unit of the input text, end exclusive",
+  "rules": {
+    "entries": [
+      {
+        "entryId": "T1",
+        "phrase": "trị dứt điểm",
+        "variants": [
+          "trị tận gốc"
+        ],
+        "severity": 3,
+        "matchMode": "EXACT_SYLLABLE"
+      },
+      {
+        "entryId": "T2",
+        "phrase": "tốt nhất",
+        "variants": [],
+        "severity": 2,
+        "matchMode": "EXACT_SYLLABLE"
+      },
+      {
+        "entryId": "T3",
+        "phrase": "hết mụn sau 3 ngày",
+        "variants": [],
+        "severity": 3,
+        "matchMode": "EXACT_SYLLABLE"
+      },
+      {
+        "entryId": "T4",
+        "phrase": "giảm cân cấp tốc",
+        "variants": [],
+        "severity": 2,
+        "matchMode": "FUZZY"
+      },
+      {
+        "entryId": "T5",
+        "phrase": "cam kết 100%",
+        "variants": [],
+        "severity": 2,
+        "matchMode": "EXACT_SYLLABLE"
+      },
+      {
+        "entryId": "T6",
+        "phrase": "số 1",
+        "variants": [],
+        "severity": 2,
+        "matchMode": "EXACT_SYLLABLE"
+      },
+      {
+        "entryId": "T7",
+        "phrase": "đổi trả trong 15 ngày",
+        "variants": [],
+        "severity": 1,
+        "matchMode": "EXACT_SYLLABLE"
+      },
+      {
+        "entryId": "T8",
+        "phrase": "bảo hành 15",
+        "variants": [],
+        "severity": 1,
+        "matchMode": "EXACT_SYLLABLE"
+      },
+      {
+        "entryId": "T9",
+        "phrase": "da khoẻ đẹp",
+        "variants": [],
+        "severity": 1,
+        "matchMode": "EXACT_SYLLABLE"
+      },
+      {
+        "entryId": "T10",
+        "phrase": "7 ngày trắng da",
+        "variants": [],
+        "severity": 3,
+        "matchMode": "EXACT_SYLLABLE"
+      },
+      {
+        "entryId": "T11",
+        "phrase": "giá 99 nghìn",
+        "variants": [],
+        "severity": 1,
+        "matchMode": "EXACT_SYLLABLE"
+      }
+    ],
+    "allowlist": [
+      {
+        "entryId": "T2",
+        "contextPhrase": "giá tốt nhất trong tuần"
+      },
+      {
+        "entryId": "T1",
+        "contextPhrase": "không có tác dụng trị dứt điểm"
+      }
+    ]
+  },
+  "normalize": [
+    {
+      "id": "N01",
+      "text": "Hàng FAKE, xịn!",
+      "accented": [
+        "hàng",
+        "fake",
+        "xịn"
+      ],
+      "unaccented": [
+        "hang",
+        "fake",
+        "xin"
+      ]
+    },
+    {
+      "id": "N02",
+      "text": "Giá 199.000đ",
+      "accented": [
+        "giá",
+        "một",
+        "trăm",
+        "chín",
+        "mươi",
+        "chín",
+        "nghìn",
+        "đ"
+      ],
+      "unaccented": [
+        "gia",
+        "mot",
+        "tram",
+        "chin",
+        "muoi",
+        "chin",
+        "nghin",
+        "d"
+      ]
+    },
+    {
+      "id": "N03",
+      "text": "105",
+      "accented": [
+        "một",
+        "trăm",
+        "linh",
+        "năm"
+      ],
+      "unaccented": [
+        "mot",
+        "tram",
+        "linh",
+        "nam"
+      ]
+    },
+    {
+      "id": "N04",
+      "text": "15",
+      "accented": [
+        "mười",
+        "lăm"
+      ],
+      "unaccented": [
+        "muoi",
+        "lam"
+      ]
+    },
+    {
+      "id": "N05",
+      "text": "1005",
+      "accented": [
+        "một",
+        "nghìn",
+        "không",
+        "trăm",
+        "linh",
+        "năm"
+      ],
+      "unaccented": [
+        "mot",
+        "nghin",
+        "khong",
+        "tram",
+        "linh",
+        "nam"
+      ]
+    },
+    {
+      "id": "N06",
+      "text": "0987 và 199k",
+      "accented": [
+        "0987",
+        "và",
+        "199k"
+      ],
+      "unaccented": [
+        "0987",
+        "va",
+        "199k"
+      ]
+    },
+    {
+      "id": "N07",
+      "text": "Đường",
+      "accented": [
+        "đường"
+      ],
+      "unaccented": [
+        "duong"
+      ]
+    },
+    {
+      "id": "N08",
+      "text": "Đu\u031bo\u031b\u0300ng tho\u0302\u0301t no\u0302\u0301t",
+      "accented": [
+        "đường",
+        "thốt",
+        "nốt"
+      ],
+      "unaccented": [
+        "duong",
+        "thot",
+        "not"
+      ]
+    },
+    {
+      "id": "N09",
+      "text": "!!! ... ???",
+      "accented": [],
+      "unaccented": []
+    },
+    {
+      "id": "N10",
+      "text": "",
+      "accented": [],
+      "unaccented": []
+    },
+    {
+      "id": "N11",
+      "text": "giảm 25%",
+      "accented": [
+        "giảm",
+        "hai",
+        "mươi",
+        "lăm",
+        "phần",
+        "trăm"
+      ],
+      "unaccented": [
+        "giam",
+        "hai",
+        "muoi",
+        "lam",
+        "phan",
+        "tram"
+      ]
+    },
+    {
+      "id": "N12",
+      "text": "Thuỷ khoẻ hoà quý",
+      "accented": [
+        "thủy",
+        "khỏe",
+        "hòa",
+        "quý"
+      ],
+      "unaccented": [
+        "thuy",
+        "khoe",
+        "hoa",
+        "quy"
+      ]
+    },
+    {
+      "id": "N13",
+      "text": "21 và 1005",
+      "accented": [
+        "hai",
+        "mươi",
+        "mốt",
+        "và",
+        "một",
+        "nghìn",
+        "không",
+        "trăm",
+        "linh",
+        "năm"
+      ],
+      "unaccented": [
+        "hai",
+        "muoi",
+        "mot",
+        "va",
+        "mot",
+        "nghin",
+        "khong",
+        "tram",
+        "linh",
+        "nam"
+      ]
+    }
+  ],
+  "matchCases": [
+    {
+      "id": "M01",
+      "note": "accented phrase",
+      "text": "Kem này trị dứt điểm mụn",
+      "hits": [
+        {
+          "entryId": "T1",
+          "severity": 3,
+          "matchedText": "trị dứt điểm",
+          "startChar": 8,
+          "endChar": 20,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "note": "variant",
+      "text": "Cam đoan trị tận gốc luôn",
+      "hits": [
+        {
+          "entryId": "T1",
+          "severity": 3,
+          "matchedText": "trị tận gốc",
+          "startChar": 9,
+          "endChar": 20,
+          "basis": "VARIANT"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "note": "unaccented, 3 syllables",
+      "text": "san pham nay tri dut diem mun",
+      "hits": [
+        {
+          "entryId": "T1",
+          "severity": 3,
+          "matchedText": "tri dut diem",
+          "startChar": 13,
+          "endChar": 25,
+          "basis": "UNACCENTED"
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "note": "unaccented form of a 2-syllable term does not match",
+      "text": "gia tot nhat day",
+      "hits": []
+    },
+    {
+      "id": "M05",
+      "note": "number in the term, words in the text",
+      "text": "hết mụn sau ba ngày",
+      "hits": [
+        {
+          "entryId": "T3",
+          "severity": 3,
+          "matchedText": "hết mụn sau ba ngày",
+          "startChar": 0,
+          "endChar": 19,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "note": "digits on both sides",
+      "text": "Hết mụn sau 3 ngày!",
+      "hits": [
+        {
+          "entryId": "T3",
+          "severity": 3,
+          "matchedText": "Hết mụn sau 3 ngày",
+          "startChar": 0,
+          "endChar": 18,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "note": "fuzzy, one wrong syllable",
+      "text": "giảm cân cấp độ nha",
+      "hits": [
+        {
+          "entryId": "T4",
+          "severity": 2,
+          "matchedText": "giảm cân cấp độ",
+          "startChar": 0,
+          "endChar": 15,
+          "basis": "FUZZY"
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "note": "fuzzy, two wrong syllables",
+      "text": "giảm kí cấp độ nha",
+      "hits": []
+    },
+    {
+      "id": "M09",
+      "note": "allowlist context",
+      "text": "đây là giá tốt nhất trong tuần nhé",
+      "hits": []
+    },
+    {
+      "id": "M10",
+      "note": "same term outside the context",
+      "text": "đây là kem tốt nhất nhé",
+      "hits": [
+        {
+          "entryId": "T2",
+          "severity": 2,
+          "matchedText": "tốt nhất",
+          "startChar": 11,
+          "endChar": 19,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "note": "accented allowlist context",
+      "text": "sản phẩm không có tác dụng trị dứt điểm bệnh",
+      "hits": []
+    },
+    {
+      "id": "M12",
+      "note": "unaccented text inside the allowlist context",
+      "text": "san pham khong co tac dung tri dut diem benh",
+      "hits": []
+    },
+    {
+      "id": "M13",
+      "note": "decomposed (NFD) input",
+      "text": "kem tri\u0323 du\u031b\u0301t đie\u0302\u0309m",
+      "hits": [
+        {
+          "entryId": "T1",
+          "severity": 3,
+          "matchedText": "tri\u0323 du\u031b\u0301t đie\u0302\u0309m",
+          "startChar": 4,
+          "endChar": 21,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "note": "punctuation between syllables",
+      "text": "trị, dứt... điểm",
+      "hits": [
+        {
+          "entryId": "T1",
+          "severity": 3,
+          "matchedText": "trị, dứt... điểm",
+          "startChar": 0,
+          "endChar": 16,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "note": "upper case",
+      "text": "TRỊ DỨT ĐIỂM",
+      "hits": [
+        {
+          "entryId": "T1",
+          "severity": 3,
+          "matchedText": "TRỊ DỨT ĐIỂM",
+          "startChar": 0,
+          "endChar": 12,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "note": "two terms, ordered by position",
+      "text": "tốt nhất, trị dứt điểm luôn",
+      "hits": [
+        {
+          "entryId": "T2",
+          "severity": 2,
+          "matchedText": "tốt nhất",
+          "startChar": 0,
+          "endChar": 8,
+          "basis": "EXACT"
+        },
+        {
+          "entryId": "T1",
+          "severity": 3,
+          "matchedText": "trị dứt điểm",
+          "startChar": 10,
+          "endChar": 22,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M17",
+      "note": "no term",
+      "text": "chào cả nhà",
+      "hits": []
+    },
+    {
+      "id": "M18",
+      "note": "percent sign is read as phan tram",
+      "text": "mình cam kết 100% nhé",
+      "hits": [
+        {
+          "entryId": "T5",
+          "severity": 2,
+          "matchedText": "cam kết 100%",
+          "startChar": 5,
+          "endChar": 17,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M19",
+      "note": "same term twice",
+      "text": "trị dứt điểm là trị dứt điểm",
+      "hits": [
+        {
+          "entryId": "T1",
+          "severity": 3,
+          "matchedText": "trị dứt điểm",
+          "startChar": 0,
+          "endChar": 12,
+          "basis": "EXACT"
+        },
+        {
+          "entryId": "T1",
+          "severity": 3,
+          "matchedText": "trị dứt điểm",
+          "startChar": 16,
+          "endChar": 28,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M20",
+      "note": "a term never covers a part of a number written in digits",
+      "text": "mã số 100 nhé",
+      "hits": []
+    },
+    {
+      "id": "M21",
+      "note": "a term never covers a part of a number said in words",
+      "text": "mã số một trăm nhé",
+      "hits": []
+    },
+    {
+      "id": "M22",
+      "note": "a decimal number is one number",
+      "text": "bản số 1,5 mới ra",
+      "hits": []
+    },
+    {
+      "id": "M23",
+      "note": "a year after a number is not a part of it",
+      "text": "bên em số một năm nay",
+      "hits": [
+        {
+          "entryId": "T6",
+          "severity": 2,
+          "matchedText": "số một",
+          "startChar": 7,
+          "endChar": 13,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M24",
+      "note": "number at the end of the text",
+      "text": "kem đứng số 1",
+      "hits": [
+        {
+          "entryId": "T6",
+          "severity": 2,
+          "matchedText": "số 1",
+          "startChar": 9,
+          "endChar": 13,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M25",
+      "note": "percent needs both syllables",
+      "text": "cam kết 100 phần quà",
+      "hits": []
+    },
+    {
+      "id": "M26",
+      "note": "percent said in words",
+      "text": "cam kết một trăm phần trăm",
+      "hits": [
+        {
+          "entryId": "T5",
+          "severity": 2,
+          "matchedText": "cam kết một trăm phần trăm",
+          "startChar": 0,
+          "endChar": 26,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M27",
+      "note": "digit term, five said as nam",
+      "text": "đổi trả trong mười năm ngày",
+      "hits": [
+        {
+          "entryId": "T7",
+          "severity": 1,
+          "matchedText": "đổi trả trong mười năm ngày",
+          "startChar": 0,
+          "endChar": 27,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M28",
+      "note": "digit term, five said as lam",
+      "text": "đổi trả trong mười lăm ngày",
+      "hits": [
+        {
+          "entryId": "T7",
+          "severity": 1,
+          "matchedText": "đổi trả trong mười lăm ngày",
+          "startChar": 0,
+          "endChar": 27,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M29",
+      "note": "ten years are not fifteen",
+      "text": "bảo hành 10 năm",
+      "hits": []
+    },
+    {
+      "id": "M30",
+      "note": "old and new tone mark positions",
+      "text": "làm da khỏe đẹp",
+      "hits": [
+        {
+          "entryId": "T9",
+          "severity": 1,
+          "matchedText": "da khỏe đẹp",
+          "startChar": 4,
+          "endChar": 15,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M31",
+      "note": "a claim after a price still matches",
+      "text": "chỉ một trăm nghìn bảy ngày trắng da",
+      "hits": [
+        {
+          "entryId": "T10",
+          "severity": 3,
+          "matchedText": "bảy ngày trắng da",
+          "startChar": 19,
+          "endChar": 36,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M32",
+      "note": "27 days are not 7 days",
+      "text": "hai mươi bảy ngày trắng da",
+      "hits": []
+    },
+    {
+      "id": "M33",
+      "note": "one after a price is the article",
+      "text": "giá 99 nghìn một cặp",
+      "hits": [
+        {
+          "entryId": "T11",
+          "severity": 1,
+          "matchedText": "giá 99 nghìn",
+          "startChar": 0,
+          "endChar": 12,
+          "basis": "EXACT"
+        }
+      ]
+    },
+    {
+      "id": "M34",
+      "note": "one at the end continues the number",
+      "text": "giá 99 nghìn một",
+      "hits": []
+    }
+  ]
+}

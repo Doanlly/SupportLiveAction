@@ -691,7 +691,8 @@ def build(a):
     ifc_by_no = {}
     if st["ifc"] is not None:
         for c in st["ifc"]:
-            m = re.match(r"#?(\d+)", c[1])
+            # Cell may read "13", "#13", "2.4 #13" or "2.4 #13 (L123)": take the number after "#", else a bare leading number
+            m = re.search(r"#\s*(\d+)", c[1]) or re.match(r"\s*(\d+)\b(?!\.)", c[1])
             if m:
                 ifc_by_no[m.group(1)] = c[0]
     else:

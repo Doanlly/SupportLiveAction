@@ -65,6 +65,7 @@ Số liệu ID đã kiểm bằng công cụ: 135 ID = FR 55, NFR 17, BR 8, AC 8
   PD-06 API sàn (Shopee...): không đăng ký đối tác; tự tìm khi cần, chỉ API chính thức, miễn phí; chưa xác minh → UNKNOWN; MVP không phụ thuộc.
   PD-07 Miễn phí trước, chạy trên máy trước, dùng RAM để mượt (từ điển trong RAM, cache LRU, checkpoint 5 s); ngân sách RAM chưa có số: đề xuất ASSUMPTION "đo lại khi có thiết bị/người dùng thật"; AI gói miễn phí có thể không đạt hạn mức nguồn: giữ số nguồn, không hỏi.
   PD-08 Rủi ro tạm bỏ qua, khi có người dùng thật mới tính: không thêm yêu cầu/scenario hay dừng việc vì rủi ro vận hành/quy mô; RK-1..RK-6 chỉ liệt kê trong Traceability nhãn Deferred-Risk (PD-08); ràng buộc cứng C-1..C-4, BR-004, BR-005 và mọi FR/NFR/AC/BR của nguồn KHÔNG thuộc diện hoãn.
+  PD-09 Vai trò: chủ dự án chỉ lên ý tưởng, agent quyết định phương án tốt nhất (tự nghiên cứu, không hỏi từng chi tiết); trình bày thành MỘT gói đề xuất docs/SWE.1/PROPOSALS.md (PROP-nn, Proposed), chủ dự án duyệt cả gói (tất cả hoặc không); chưa duyệt thì KHÔNG sửa SRS/QA Log; mọi khẳng định có nguồn hoặc ghi 'chưa kiểm chứng'; không tự quyết giá, ràng buộc cứng, chi phí cố định/đưa dữ liệu ra ngoài, hành động không đảo ngược.
 - Thư mục đầu ra khi chạy thật: docs/SWE.1, docs/SWE.2, docs/SWE.3/<Component>, docs/SWE.4/<Component>, docs/REVIEW, docs/**/QA; mã nguồn trong src/<module>.
 
 ## 6. BỘ AGENT VÀ VAI TRÒ

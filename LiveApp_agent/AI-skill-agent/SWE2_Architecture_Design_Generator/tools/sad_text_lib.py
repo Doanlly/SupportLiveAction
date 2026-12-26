@@ -65,7 +65,16 @@ def write_text(path, text, eol='\n', bom=False):
         if bom:
             f.write(b'\xef\xbb\xbf')
         f.write(data.encode('utf-8'))
-    os.replace(tmp, path)
+    # Windows can briefly lock the target or the temp file (indexer / antivirus): retry the replace a few times.
+    import time
+    for attempt in range(10):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt == 9:
+                raise
+            time.sleep(0.3 * (attempt + 1))
 
 
 def to_lf(text):

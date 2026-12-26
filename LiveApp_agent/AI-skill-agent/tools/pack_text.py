@@ -32,8 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent          # AI-skill-agent
 LIVEAPP = ROOT.parent                                    # C:\AZ_Project\LiveApp
 TOOLS = ROOT / "tools"
 SRS_NAME = "Đặc tả yêu cầu phần mềm Trợ lý Đạo diễn Livestream v1.0_ Tuân thủ, ASR và lộ trình MVP Android.md"
-SKIP_DIRS = {"_TEXT_EXPORT", "_PACK_EXPORT", "__pycache__", ".git"}
-SKIP_FILES = {"git_sw12.txt"}
+SKIP_DIRS = {"_TEXT_EXPORT", "_PACK_EXPORT", "_PACK_SWE1_EXPORT", "_PACK_SWE2_EXPORT", "__pycache__", ".git", "_parts", "_tmp", "build", ".gradle", ".kotlin", ".idea"}
+SKIP_FILES = {"git_sw12.txt", "local.properties"}
 LINE = 76
 
 # (ma goi, mo ta, [duong dan tuong doi so voi AI-skill-agent], kem SESSION_HANDOFF.md, kem tai lieu nguon)
@@ -51,13 +51,99 @@ PACKS = [
     ("PK10_SOURCE", "Tài liệu nguồn: Đặc tả yêu cầu phần mềm v1.0", [], False, True),
 ]
 
+# Đầu ra SWE.1 do agent sinh (nằm ngoài AI-skill-agent: tiền tố "../" = tính từ C:\AZ_Project\LiveApp).
+# Khôi phục vào --dest sẽ ra docs/... Tách NHỎ: mỗi Function một gói + một gói siêu dữ liệu (META).
+FUNCS = [
+    ("F01", "AccountPrivacy"), ("F02", "SessionSetup"), ("F03", "ScriptAI"), ("F04", "PreCheck"),
+    ("F05", "TextMatcher"), ("F06", "TimelinePlanner"), ("F07", "LiveTeleprompter"), ("F08", "LiveGuardian"),
+    ("F09", "LiveDirectorClock"), ("F10", "LiveSessionLifecycle"), ("F11", "PostLiveReport"),
+    ("F12", "DictionarySync"), ("F13", "BillingEntitlement"), ("F14", "AppSettings"),
+]
+
+
+def swe1_packs():
+    """Sinh danh sach goi cho dau ra SWE.1: PK20_SWE1_META + PK21..PK34_Fnn_<Function> (chi nhung goi co tep SRS)."""
+    docs = LIVEAPP / "docs" / "SWE.1"
+    packs = []
+    if not docs.is_dir():
+        return packs
+    # META: _work, QA (khong gom _parts: tung phan QA nam trong goi cua Function tuong ung), cac tep .md/.txt/.json o goc SWE.1
+    # (khong phai SRS cua Function), va moi tep o docs/REVIEW khong thuoc Function nao.
+    meta = ["../docs/SWE.1/_work", "../docs/SWE.1/QA"]
+    for f in sorted(docs.iterdir()):
+        if f.is_file() and not f.name.endswith("_SRS.md"):
+            meta.append("../docs/SWE.1/" + f.name)
+    packs.append(("PK20_SWE1_META", "SWE.1 siêu dữ liệu: registry, QA Log, truy vết, trạng thái, báo cáo Dependency", meta, False, False))
+    for i, (fid, name) in enumerate(FUNCS, 1):
+        srs = docs / f"LD_SWE1_{name}_SRS.md"
+        if not srs.exists():
+            continue
+        files = [f"../docs/SWE.1/{srs.name}"]
+        qa = docs / "QA" / "_parts" / f"{name}_QA.md"
+        if qa.exists():
+            files.append(f"../docs/SWE.1/QA/_parts/{qa.name}")
+        files.append(f"../docs/REVIEW/LD_SWE1_{name}_SRS_Review_*.md")   # glob: co the khong co tep nao
+        packs.append((f"PK{20 + i}_{fid}_{name}", f"SWE.1 {fid} {name}: SRS + QA + review", files, False, False))
+    return packs
+
+
+def swe2_packs():
+    """Sinh danh sach goi cho dau ra SWE.2: PK40_SWE2_META + PK41..PK54_Fnn_<Function> (chi nhung goi co tep SAD)."""
+    docs = LIVEAPP / "docs" / "SWE.2"
+    packs = []
+    if not docs.is_dir():
+        return packs
+    # META: _work (registry, shared_ports, brief, ...), QA dung chung (SharedPorts + nhat ky gop neu co), cac tep .md o goc SWE.2
+    # (khong phai SAD cua Function). QA cua tung Function nam trong goi cua Function do.
+    meta = ["../docs/SWE.2/_work", "../docs/SWE.2/QA/SharedPorts_QA_Log.md", "../docs/SWE.2/QA/LD_SWE2_QA_Log.md"]
+    for f in sorted(docs.iterdir()):
+        if f.is_file() and not f.name.startswith("LD_SWE2_SAD_"):
+            meta.append("../docs/SWE.2/" + f.name)
+    packs.append(("PK40_SWE2_META", "SWE.2 siêu dữ liệu: registry, cổng chung, brief, QA Log gộp, trạng thái", meta, False, False))
+    for i, (fid, name) in enumerate(FUNCS, 1):
+        sad = docs / f"LD_SWE2_SAD_{name}.md"
+        if not sad.exists():
+            continue
+        files = [f"../docs/SWE.2/{sad.name}", f"../docs/SWE.2/QA/{name}_QA_Log.md",
+                 f"../docs/SWE.2/QA/fix_logs/{name}_FIX_LOG.md"]   # FIX_LOG: co the chua co
+        packs.append((f"PK{40 + i}_{fid}_{name}", f"SWE.2 {fid} {name}: SAD + QA Log + FIX_LOG", files, False, False))
+    # Bao cao review (tuy chon gui): chi bao cao cuoi, khong kem thu muc nhap cua review (rat lon).
+    packs.append(("PK60_SWE2_REVIEW", "SWE.2 báo cáo review SAD (static + dynamic), tùy chọn",
+                  ["../docs/REVIEW/LD_SWE2_SAD_*_review_*.md"], False, False))
+    return packs
+
+
+def swe3_packs():
+    """Dau ra SWE.3: PK70 ma nguon (src/), PK71 thiet ke + review module + ban xem thu (chi khi da co src/)."""
+    src = LIVEAPP / "src"
+    if not src.is_dir():
+        return []
+    mods = sorted(p.name for p in src.iterdir() if p.is_dir() and p.name not in SKIP_DIRS)
+    return [("PK70_SWE3_SRC", "SWE.3 mã nguồn Kotlin và test", ["../src"], False, False),
+            ("PK71_SWE3_DOCS", "SWE.3 thiết kế chi tiết, review, bản xem thử",
+             ["../docs/SWE.3", "../docs/ROADMAP.md", "../docs/REVIEW/code", "../docs/guides"] + [f"../docs/REVIEW/{m}_*.md" for m in mods], False, False)]
+
+
+PACKS = PACKS + swe1_packs() + swe2_packs() + swe3_packs()
+
 
 def sha256_hex(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
+def base_of(rel):
+    """Tra ve (thu muc goc, duong dan con). Tien to '../' = tinh tu C:\\AZ_Project\\LiveApp thay vi AI-skill-agent."""
+    return (LIVEAPP, rel[3:]) if rel.startswith("../") else (ROOT, rel)
+
+
 def iter_files(rel):
-    p = ROOT / rel
+    base, sub = base_of(rel)
+    if "*" in sub:                      # glob (vd. ../docs/REVIEW/LD_SWE1_X_SRS_Review_*.md); khong khop = khong co tep
+        for g in sorted(base.glob(sub)):
+            if g.is_file() and g.name not in SKIP_FILES:
+                yield g
+        return
+    p = base / sub
     if p.is_file():
         if p.name not in SKIP_FILES:
             yield p
@@ -74,8 +160,10 @@ def collect_entries(code, dirs, with_handoff, with_source, no_source):
     """Tra ve list (arcname, Path)."""
     out = []
     for rel in dirs:
+        base, _ = base_of(rel)
         for f in iter_files(rel):
-            out.append(("AI-skill-agent/" + f.relative_to(ROOT).as_posix(), f))
+            arc = ("AI-skill-agent/" + f.relative_to(ROOT).as_posix()) if base is ROOT else f.relative_to(LIVEAPP).as_posix()
+            out.append((arc, f))
     if with_handoff:
         h = LIVEAPP / "SESSION_HANDOFF.md"
         if h.exists():
@@ -228,6 +316,19 @@ g. Nếu PowerShell chặn script: dùng đúng lệnh có -ExecutionPolicy Bypa
 """
 
 
+GUIDE_SWE1 = """
+7. RIÊNG GÓI ĐẦU RA SWE.1 (thư mục _PACK_SWE1_EXPORT) - dành cho máy nhận là MacBook
+- Mỗi gói PK21..PK34 = MỘT Function (SRS + phần QA + bản review nếu có). Gói PK20_SWE1_META = siêu dữ liệu (registry, QA Log đã gộp, truy vết, trạng thái, Dependency). Các gói độc lập: gửi/nhận/khôi phục gói nào tùy ý, không cần theo thứ tự.
+- Gửi tin hoặc thư BOOTSTRAP chỉ khi máy nhận CHƯA có restore_text.py (máy đã dán BOOTSTRAP trước đó thì bỏ qua).
+- Tên file .txt tùy ý; script chỉ đọc nội dung giữa [LIVEAPP-PACK ...] và [END ...], gom theo mã gói. Có thể để mọi file .txt vào MỘT thư mục rồi khôi phục một lần.
+- Trên macOS (Terminal), thay đường dẫn Windows và "py -3" như sau:
+    python3 ~/LiveApp_tools/restore_text.py <THU_MUC_CHUA_FILE_TXT> --dest ~/LiveApp --list    (xem trước, chưa ghi)
+    python3 ~/LiveApp_tools/restore_text.py <THU_MUC_CHUA_FILE_TXT> --dest ~/LiveApp           (ghi thật)
+  Kết quả nằm ở ~/LiveApp/docs/SWE.1/ (SRS từng Function, QA, _work) và ~/LiveApp/docs/REVIEW/ (nếu có).
+- Script KHÔNG ghi đè tệp đã có nếu khác nội dung (trừ khi thêm --force); tệp giống hệt thì bỏ qua.
+"""
+
+
 def write(p: Path, text: str):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text, encoding="utf-8", newline="\n")
@@ -289,11 +390,23 @@ def main() -> int:
     ap.add_argument("--max-chars", type=int, default=9000,
                     help="so ky tu toi da moi tin Teams chat (mac dinh 9000; kenh Teams ~80 KB/bai: dung 50000)")
     ap.add_argument("--outlook-chars", type=int, default=60000, help="so ky tu toi da moi thu Outlook (mac dinh 60000)")
-    ap.add_argument("--out", default=str(ROOT / "_PACK_EXPORT"))
+    ap.add_argument("--out", default=None, help="thu muc ra (mac dinh _PACK_EXPORT; voi --swe1 la _PACK_SWE1_EXPORT)")
     ap.add_argument("--no-source", action="store_true", help="khong kem tai lieu nguon SRS")
+    ap.add_argument("--swe1", action="store_true",
+                    help="chi dong goi DAU RA SWE.1 (PK20_SWE1_META + mot goi cho moi Function) vao _PACK_SWE1_EXPORT")
+    ap.add_argument("--swe2", action="store_true",
+                    help="chi dong goi DAU RA SWE.2 (PK40_SWE2_META + mot goi cho moi Function) vao _PACK_SWE2_EXPORT")
+    ap.add_argument("--swe3", action="store_true",
+                    help="chi dong goi DAU RA SWE.3 (PK70 ma nguon, PK71 thiet ke va review) vao _PACK_SWE3_EXPORT")
     ap.add_argument("--verify", action="store_true", help="khoi phuc thu va doi chieu")
     a = ap.parse_args()
-    out = Path(a.out)
+    if a.swe1 and not a.only:
+        a.only = [p[0] for p in swe1_packs()]   # PK20 + PK21..PK34 (khong dung tien to "PK2": se bo sot PK30..PK34)
+    if a.swe2 and not a.only:
+        a.only = [p[0] for p in swe2_packs()]   # PK40 + PK41..PK54
+    if a.swe3 and not a.only:
+        a.only = [p[0] for p in swe3_packs()]   # PK70 + PK71
+    out = Path(a.out) if a.out else (ROOT / ("_PACK_SWE1_EXPORT" if a.swe1 else "_PACK_SWE2_EXPORT" if a.swe2 else "_PACK_SWE3_EXPORT" if a.swe3 else "_PACK_EXPORT"))
     for sub in ("teams", "outlook"):
         (out / sub).mkdir(parents=True, exist_ok=True)
         for old in (out / sub).glob("*.txt"):
@@ -352,8 +465,10 @@ def main() -> int:
     table = "\n".join(
         f"   {c:12s} {d}: {n} tệp, {raw // 1024} KB gốc -> {pl} tin Teams (+1 tin mở đầu) hoặc {ml} thư Outlook"
         for c, d, n, raw, zl, pl, ml, _ in rows)
-    write(out / "00_HUONG_DAN_GUI_VA_NHAN.txt",
-          GUIDE.format(table=table, mail_chars=f"{a.outlook_chars:,}".replace(",", "."), chat_chars=f"{a.max_chars:,}".replace(",", ".")))
+    guide = GUIDE.format(table=table, mail_chars=f"{a.outlook_chars:,}".replace(",", "."), chat_chars=f"{a.max_chars:,}".replace(",", "."))
+    if a.swe1:
+        guide += GUIDE_SWE1
+    write(out / "00_HUONG_DAN_GUI_VA_NHAN.txt", guide)
     mf = ["MANIFEST (tự sinh; không gửi file này)", ""]
     for c, d, n, raw, zl, pl, ml, sha in rows:
         mf.append(f"{c}: {n} tệp, {raw} byte gốc, zip {zl} byte, {pl} phần, {ml} thư; sha256 {sha}")

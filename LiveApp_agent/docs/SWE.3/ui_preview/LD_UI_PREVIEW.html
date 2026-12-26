@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý Đạo diễn Livestream — bản xem thử giao diện</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;background:#2b2a28;color:#f3f1ec;font-size:14px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #60A5FA;outline-offset:2px}
+
+/* ---------- khung trang xem thử ---------- */
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid #46433e}
+header h1{font-size:16px;margin:0}
+.fake{background:#FBBF24;color:#000;font-weight:700;padding:3px 10px;border-radius:4px}
+main{display:flex;gap:16px;align-items:flex-start;padding:12px 16px}
+.panel{width:290px;flex:none;max-height:calc(100vh - 80px);overflow:auto;padding-right:4px}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#c9c3b8;margin:14px 0 6px}
+.panel h2:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{background:#3a3833;color:#f3f1ec;border:1px solid #5a564f;border-radius:6px;padding:6px 10px}
+.chipbtn:disabled{opacity:.45;cursor:default}
+.chipbtn[aria-pressed="true"]{background:#FBBF24;border-color:#FBBF24;color:#000;font-weight:700}
+.opt{margin:8px 0}
+.opt .lbl{display:block;font-size:13px;color:#e4dfd5;margin-bottom:4px}
+.viewer{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.fit{position:relative}
+.device{position:absolute;top:0;left:0;transform-origin:top left;background:#111;border:2px solid #6a665e;border-radius:34px;padding:12px}
+.screen{position:relative;overflow:hidden;border-radius:22px;background:#000}
+.device.shake{animation:shake .2s linear 1}
+@keyframes shake{25%{margin-left:-5px}75%{margin-left:5px}}
+.note{max-width:760px;width:100%;background:#35332f;border:1px solid #4b4842;border-radius:8px;padding:10px 14px;line-height:1.55}
+.note b{color:#FBBF24}
+.note p{margin:4px 0}
+.note .chipbtn{margin:4px 6px 0 0}
+
+@media (max-width:900px){
+  main{flex-direction:column}
+  .panel{width:100%;max-height:none}
+  .viewer{width:100%}
+}
+
+/* ---------- S10 Live Mode: luôn Pure Black ---------- */
+.live{position:absolute;inset:0;background:#000;color:#fff;font-weight:700;user-select:none;-webkit-user-select:none;display:grid}
+.live.port{grid-template-columns:1fr;grid-template-rows:108px 1fr auto auto auto;grid-template-areas:"status" "stage" "warn" "ctrl" "panic"}
+.live.land{grid-template-columns:116px 1fr 132px;grid-template-rows:1fr auto auto;grid-template-areas:"status stage panic" "status warn panic" "status ctrl panic"}
+
+.status{grid-area:status;background:#000;min-width:0;min-height:0;overflow:hidden;border-color:#3f3f46;border-style:solid;border-width:0}
+.port .status{border-bottom-width:1px;padding:10px 14px 0;display:flex;flex-direction:column}
+.port .status .r1{display:flex;align-items:center;gap:10px;height:64px}
+.port .status .r2{display:flex;align-items:center;gap:8px;height:30px;font-size:15px}
+.land .status{border-right-width:1px;display:flex;flex-direction:column;padding:14px 8px 12px 14px;gap:6px}
+.t-main{display:block;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.t-sub{display:block;font-size:21px;color:#FBBF24;font-variant-numeric:tabular-nums;line-height:1.15}
+.t-lbl{display:block;font-size:14px;line-height:1.2;color:#9CA3AF}
+.land .t-main{font-size:34px}
+.land .end{min-width:0;width:100%;font-size:16px;padding:2px}
+.land .mode{white-space:normal;line-height:1.25}
+.next{color:#60A5FA;min-width:0;overflow:hidden;line-height:1.3}
+.port .next{white-space:nowrap;text-overflow:ellipsis;flex:1;font-size:15px}
+.land .next{font-size:14px;max-height:56px}
+.mode{font-size:13px;border:1px solid;border-radius:4px;padding:1px 6px;white-space:nowrap;align-self:flex-start}
+.port .mode{align-self:center}
+.mode.voice{color:#60A5FA}
+.mode.fixed,.mode.pause{color:#FBBF24}
+.mode.lost{color:#FF6B6B}
+.grow{flex:1}
+.end{position:relative;overflow:hidden;background:#000;color:#FF6B6B;border:2px solid #DC2626;border-radius:10px;min-width:96px;min-height:64px;font-weight:700;font-size:17px;flex:none;touch-action:none}
+.end span{position:relative;display:block}
+.end small{display:block;font-size:13px}
+.end i{position:absolute;left:0;bottom:0;height:10px;width:0;background:#FBBF24}
+.end.holding{border-color:#FBBF24}
+.end.holding i{animation:fill 1s linear forwards;animation-delay:var(--d,0ms)}
+@keyframes fill{from{width:0}to{width:100%}}
+.alert.holdbox{background:#000;color:#fff;border:3px solid #FBBF24;font-size:24px}
+.holdbox .prog{display:block;height:18px;border:2px solid #FBBF24;border-radius:9px;margin-top:10px;overflow:hidden}
+.holdbox .prog i{display:block;height:100%;width:0;background:#FBBF24;animation:fill 1s linear forwards}
+
+.stage{grid-area:stage;position:relative;overflow:hidden;min-height:0;min-width:0;touch-action:none}
+.track{position:absolute;left:0;right:0;top:0;padding:0 12px}
+.track.anim{transition:transform .4s ease}
+.sen{margin:0 0 max(.35em,14px);padding-left:10px;border-left:6px solid transparent;color:var(--main,#fff);overflow-wrap:break-word}
+.sen.read{color:#9CA3AF}
+.sen.cur.marker{border-left-color:#FBBF24}
+
+.warnoff{grid-area:warn;background:#000;color:#FF6B6B;border-top:2px solid #DC2626;text-align:center;font-size:18px;line-height:1.3;padding:6px 8px;min-width:0}
+
+.panic{grid-area:panic;display:flex;gap:8px;background:#000;border-color:#3f3f46;border-style:solid;border-width:0}
+.port .panic{padding:10px 12px 14px;border-top-width:1px}
+.land .panic{flex-direction:column;padding:12px 14px 12px 8px;border-left-width:1px;min-height:0}
+.panic button{flex:1;min-height:64px;min-width:0;background:#141414;color:#fff;border:2px solid #FBBF24;border-radius:12px;font-weight:700;font-size:17px;line-height:1.25;padding:4px}
+.panic button[aria-expanded="true"]{background:#FBBF24;color:#000}
+
+.ctrl{grid-area:ctrl;display:flex;gap:8px;align-items:center;padding:0 8px;min-width:0}
+.ctrl:not(:empty){padding:6px 12px 10px;border-top:1px solid #3f3f46}
+.ctrl button,.slot button,.sheet button{min-height:64px;min-width:64px;border-radius:10px;border:2px solid #FBBF24;background:#000;color:#fff;font-weight:700;font-size:18px;padding:4px 12px}
+.ctrl button:disabled{border:2px dashed #9CA3AF;color:#9CA3AF;cursor:not-allowed}
+.ctrl .wpm{flex:1;text-align:center;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+.ctrl .wpm span{display:block;font-size:14px;color:#9CA3AF}
+.ctrl button.big{font-size:28px}
+
+/* vùng hiện cảnh báo: luôn nằm ngoài vùng đọc 1/3 trên */
+.slot{position:absolute;display:flex;flex-direction:column;gap:8px;padding:0 10px;pointer-events:none;z-index:3}
+.slot>*{pointer-events:auto}
+.alert{border-radius:12px;padding:12px 14px;line-height:1.25}
+.alert .nw{white-space:nowrap}
+.alert.red{background:#000;color:#fff;border:6px solid #DC2626;font-size:30px}
+.alert.yellow{background:#FBBF24;color:#000;font-size:28px}
+.alert.blue{background:#60A5FA;color:#000;font-size:24px}
+.alert.mile{background:#000;color:#fff;border:5px solid #FBBF24;font-size:25px}
+.alert.lost{background:#000;color:#fff;border:4px dashed #FF6B6B;font-size:30px}
+.alert.lost small{display:block;font-size:16px;color:#FF6B6B}
+.alert.prop{background:#000;color:#fff;border:3px solid #60A5FA;font-size:22px}
+.alert.hint{background:#000;color:#fff;border:1px solid #3f3f46;font-size:16px}
+.alert .sub{display:block;font-size:16px;margin-top:4px}
+.alert .acts{display:flex;gap:10px;margin-top:10px}
+.alert .acts button{flex:1}
+.slot button.primary{background:#FBBF24;color:#000}
+
+.redframe{position:absolute;inset:0;border:10px solid #DC2626;border-radius:22px;pointer-events:none;z-index:4}
+.redframe.flash{animation:flash .5s steps(1,end) 6}
+.redframe.once{opacity:0;animation:flash .5s steps(1,end) 6}
+@keyframes flash{0%{opacity:1}50%{opacity:0}}
+
+.sheet{position:absolute;z-index:5;background:#000;border:3px solid #FBBF24;border-radius:16px 16px 0 0;padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+.sheet .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sheet .ttl{color:#FBBF24;font-size:18px}
+.sheet .body{flex:1;overflow:auto;font-size:26px;line-height:1.35;min-height:0}
+.sheet .src{font-size:13px;color:#9CA3AF}
+
+.ended{position:absolute;inset:0;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;font-size:24px;z-index:6}
+.ended small{font-size:15px;color:#9CA3AF}
+.ended button{min-height:64px;padding:0 20px;border-radius:10px;border:2px solid #FBBF24;background:#000;color:#fff;font-weight:700}
+
+.zoneline{position:absolute;left:0;right:0;border-top:2px dashed #60A5FA;pointer-events:none;z-index:7}
+.zoneline span{position:absolute;right:4px;top:-18px;font-size:11px;color:#60A5FA;background:#000;padding:0 4px}
+
+/* ---------- S03 / S07 / S09: theo chủ đề Sáng/Tối ---------- */
+.app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font-size:16px}
+.app.light{--bg:#F6F4EF;--sf:#FFFFFF;--tx:#1D1B18;--mu:#55504A;--ln:#D9D3C7;--pri:#7A4A00;--onpri:#FFFFFF;--ok:#14622F;--bad:#A11212;--u1:#7A6A20}
+.app.dark{--bg:#100F0D;--sf:#1C1A17;--tx:#F4F1EA;--mu:#B8B2A7;--ln:#3A362F;--pri:#FBBF24;--onpri:#17130A;--ok:#6EE7A0;--bad:#FF8A8A;--u1:#C9B458}
+.bar{flex:none;padding:14px 16px 10px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px}
+.bar .h{flex:1;min-width:0}
+.bar h3{margin:0;font-size:21px}
+.bar .s{color:var(--mu);font-size:14px}
+.body{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.foot{flex:none;border-top:1px solid var(--ln);padding:12px 14px 16px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px;flex:none}
+.btn{min-height:48px;border-radius:10px;border:2px solid var(--pri);background:transparent;color:var(--pri);font-weight:700;padding:6px 14px}
+.btn.fill{background:var(--pri);color:var(--onpri)}
+.btn.wide{width:100%;min-height:56px;font-size:18px}
+.mu{color:var(--mu);font-size:14px}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 8px;font-size:13px;font-weight:700}
+
+.check{display:flex;gap:12px;align-items:center}
+.ic{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-weight:800}
+.check .h{flex:1;min-width:0}
+.meter{display:flex;gap:3px;height:22px;align-items:flex-end;margin-top:6px}
+.meter i{width:10px;background:var(--pri);height:30%;animation:lv .6s ease-in-out infinite alternate}
+.meter i:nth-child(3n){animation-delay:.2s}
+.meter i:nth-child(3n+1){animation-delay:.4s}
+@keyframes lv{to{height:100%}}
+
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:22px;z-index:5}
+.dialog{background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:16px;width:100%;display:flex;flex-direction:column;gap:10px}
+.dialog h4{margin:0;font-size:19px}
+.dialog ul{margin:0;padding-left:20px}
+
+.block h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;color:var(--mu)}
+.block p{margin:0;line-height:2}
+.m3{background:#DC2626;color:#fff;border:0;border-radius:3px;padding:1px 3px;font:inherit}
+.m2{background:#FBBF24;color:#000;border:0;border-radius:3px;padding:1px 3px;font:inherit}
+.m1{background:none;color:inherit;border:0;border-bottom:3px solid var(--u1);border-radius:0;padding:0;font:inherit}
+.pop{position:absolute;left:14px;right:14px;bottom:100px;background:#000;color:#fff;border:2px solid #9CA3AF;border-radius:14px;padding:14px;z-index:4;display:flex;flex-direction:column;gap:8px}
+.pop .k{color:#9CA3AF;font-size:13px;display:block}
+.pop button{min-height:48px;border-radius:10px;font-weight:700;border:2px solid #FBBF24;background:#FBBF24;color:#000}
+.pop button.ghost{background:#000;color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Trợ lý Đạo diễn Livestream — xem thử giao diện</h1>
+  <span class="fake">Bản xem thử, không phải tài liệu thiết kế, dữ liệu giả</span>
+</header>
+<main>
+  <aside class="panel" id="panel"></aside>
+  <section class="viewer">
+    <div class="fit" id="fit"><div class="device" id="device"><div class="screen" id="screen"></div></div></div>
+    <div class="note" id="note"></div>
+  </section>
+</main>
+<noscript><p style="padding:16px">Trang này cần bật JavaScript để chuyển màn hình và trạng thái.</p></noscript>
+
+<script>
+'use strict';
+
+/* ================= dữ liệu giả ================= */
+const SENTENCES = [
+  'Chào mọi người đã vào phòng live của mình.',
+  'Hôm nay mình giới thiệu sản phẩm mới.',
+  'Sản phẩm này có 3 điểm nổi bật.',
+  'Điểm đầu tiên là thiết kế nhỏ gọn, dễ mang theo.',
+  'Điểm thứ hai là cách dùng đơn giản mỗi ngày.',
+  'Điểm thứ ba là giá ưu đãi trong phiên live này.',
+  'Bạn nào quan tâm thì bình luận số 1 giúp mình nhé.',
+  'Mình sẽ ghim sản phẩm SP1 ngay bây giờ.',
+  'Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.',
+  'Cảm ơn mọi người đã theo dõi phiên live.'
+];
+const MANDATORY = 'Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh';
+const PANIC = {
+  sales: ['Phòng vắng','Khách chê đắt','Giữ chân người mới'],
+  share: ['Phòng vắng','Câu hỏi khó','Chuyển chủ đề']
+};
+const PANIC_TEXT = {
+  'Phòng vắng':'Mình đợi mọi người vào thêm một chút nhé. Bạn nào đang xem thì thả tim để mình biết!',
+  'Khách chê đắt':'Mình hiểu bạn đang cân nhắc giá. Để mình nói rõ trong hộp có gì để bạn so sánh nhé.',
+  'Giữ chân người mới':'Chào bạn mới vào! Ở lại vài phút, mình sắp giới thiệu sản phẩm và trả lời câu hỏi.',
+  'Câu hỏi khó':'Câu này hay quá. Mình ghi lại và trả lời kỹ ở cuối buổi để không nói sai.',
+  'Chuyển chủ đề':'Mình chuyển sang phần tiếp theo nhé, ai còn thắc mắc cứ để lại bình luận.'
+};
+
+/* ================= danh sách màn và trạng thái ================= */
+const SCREENS = [['s10','S10 Đang live'],['s09','S09 Chuẩn bị live'],['s07','S07 Soạn kịch bản'],['s03','S03 Danh sách phiên']];
+const STATES = {
+  s10:[['normal','Bình thường'],['red','Cảnh báo đỏ'],['yellow','Cảnh báo vàng'],['remind','Nhắc câu bắt buộc'],['mile','Đến mốc'],
+       ['propose','Mất nhận giọng'],['fixed','Cuộn đều'],['hold','Tạm dừng cuộn đều'],['mic','Mất micro'],['panic','Nút panic'],['ended','Đã kết thúc']],
+  s09:[['initial','Vừa mở'],['testing','Đang test micro'],['ok','Đạt hết'],['fail','Pin yếu'],['override','Xác nhận bỏ qua']],
+  s07:[['marks','Có đánh dấu'],['popover','Chạm chỗ đánh dấu'],['confirm','Bấm Bắt đầu Live'],['clean','Không còn đánh dấu']],
+  s03:[['list','Danh sách'],['resume','Sau khi app bị tắt'],['empty','Chưa có phiên']]
+};
+
+const S = {
+  screen:'s10', st:{s10:'normal',s09:'initial',s07:'marks',s03:'list'},
+  orient:'port', theme:'light', type:'sales',
+  fs:null, lh:1.3, main:'#FFFFFF', mirror:false, zone:false,
+  holdStart:null, dismissed:false, panicFrom:'normal',
+  cur:2, elapsed:754, wpm:120, panicName:'Phòng vắng', said:false, realtime:false,
+  popTarget:'a', fixedMarks:{}, inserted:false, sim:false, mileResult:''
+};
+let lastY = null, freeze = false, noAnim = false;
+let autoTimer = null, stepTimer = null, endTimer = null;
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const mmss = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+
+/* cỡ chữ: chưa chỉnh thì 40sp khi dọc (U1), 48sp khi ngang */
+const fsDefault = () => S.orient==='port' ? 40 : 48;
+const fsNow = () => S.fs===null ? fsDefault() : S.fs;
+
+/* ================= bảng điều khiển ================= */
+function chips(key, list, value){
+  return '<div class="row">' + list.map(([v,l]) =>
+    `<button class="chipbtn" data-set="${key}" data-val="${v}" aria-pressed="${String(v)===String(value)}">${l}</button>`).join('') + '</div>';
+}
+function opt(label, key, list){
+  return `<div class="opt"><span class="lbl">${label}</span>${chips(key, list, S[key])}</div>`;
+}
+function renderPanel(){
+  const scr = S.screen;
+  let h = '<h2>Màn hình</h2>' + chips('screen', SCREENS, scr);
+  h += '<h2>Trạng thái</h2>' + chips('state', STATES[scr], S.st[scr]);
+  if(scr==='s10'){
+    h += '<h2>Hướng máy</h2>' + chips('orient', [['port','Dọc'],['land','Ngang']], S.orient);
+    h += '<h2>Hiển thị (cài đặt S12)</h2>';
+    const why = S.fs===null ? `mặc định khi ${S.orient==='port'?'dọc':'ngang'}` : 'bạn đã chỉnh';
+    h += `<div class="opt"><span class="lbl">Cỡ chữ: <b>${fsNow()}sp</b> (${why})</span><div class="row">
+      <button class="chipbtn" data-act="fsdown" ${fsNow()<=24?'disabled':''}>− 4</button>
+      <button class="chipbtn" data-act="fsup" ${fsNow()>=64?'disabled':''}>+ 4</button>
+      <button class="chipbtn" data-act="fsreset" ${S.fs===null?'disabled':''}>Về mặc định</button></div></div>`;
+    h += opt('Giãn dòng','lh',[[1,'Gọn'],[1.3,'Vừa'],[1.6,'Rộng']]);
+    h += opt('Màu chữ kịch bản','main',[['#FFFFFF','Trắng'],['#FFF59D','Vàng nhạt'],['#A5D6A7','Xanh lá nhạt']]);
+    h += opt('Lật gương','mirror',[[false,'Tắt'],[true,'Bật']]);
+    h += opt('Loại phiên (bộ nút panic)','type',[['sales','Bán hàng'],['share','Chia sẻ']]);
+    h += opt('Vẽ ranh vùng đọc 1/3','zone',[[false,'Ẩn'],[true,'Hiện']]);
+  } else {
+    h += '<h2>Chủ đề</h2>' + chips('theme', [['light','Sáng'],['dark','Tối']], S.theme);
+  }
+  $('panel').innerHTML = h;
+}
+
+/* ================= S10 ================= */
+const isLand = () => S.screen==='s10' && S.orient==='land';
+const size = () => isLand() ? [915,412] : [412,915];
+
+function modeChip(st){
+  if(st==='fixed') return '<span class="mode fixed">Cuộn đều</span>';
+  if(st==='hold') return '<span class="mode pause">Tạm dừng</span>';
+  if(st==='mic') return '<span class="mode lost">Mất micro</span>';
+  if(S.paused && st!=='propose') return '<span class="mode pause">Tạm dừng</span>';
+  if(st==='propose') return '<span class="mode lost">Lỗi nhận giọng</span>';
+  return '<span class="mode voice">Theo giọng</span>';
+}
+function endButton(){
+  return '<button class="end" id="endbtn" aria-label="Kết thúc: giữ 1 giây"><i></i><span>Kết thúc<small>giữ 1 giây</small></span></button>';
+}
+function statusBar(st, base, layout){
+  const rem = Math.max(0, 3600 - S.elapsed);
+  const el = `<div><span class="t-lbl">Đã live</span><span class="t-main" id="elapsed">${mmss(S.elapsed)}</span></div>`;
+  const rm = `<div><span class="t-lbl">Còn lại</span><span class="t-sub" id="remain">${mmss(rem)}</span></div>`;
+  const next = st==='mile' ? 'Mốc kế 40:00 · Chốt đơn' : 'Mốc kế 20:00 · Giới thiệu SP2';
+  if(layout==='port') return `<div class="status"><div class="r1">${el}${rm}<span class="grow"></span>${endButton()}</div>
+      <div class="r2"><span class="next">${next}</span>${modeChip(base)}</div></div>`;
+  return `<div class="status">${el}${rm}<div class="next">${next.replace(' · ','<br>')}</div>${modeChip(base)}<span class="grow"></span>${endButton()}</div>`;
+}
+/* Guardian không nhận được chữ (U4): cuộn đều, tạm dừng cuộn đều, mất micro, và đang LIVE mà ASR
+   không nghe quá 2 giây (trạng thái đề xuất giả lập trường hợp này). Chạm giữ khi ASR còn nghe: không. */
+const warnOff = st => ['fixed','hold','mic','propose'].includes(st);
+function slotContent(st){
+  if(st==='red') return '<div class="alert red">Đã nói: <span class="nw">trị dứt điểm</span><br>→ Hãy nói: <span class="nw">hỗ trợ cải thiện</span></div>';
+  if(st==='yellow') return '<div class="alert yellow">Đã nói: tốt nhất → Hãy nói: được nhiều khách yêu thích</div>';
+  if(st==='remind') return `<div class="alert blue">${S.said?'✓ ':''}Nhắc: hãy nói ${MANDATORY}</div>`;
+  if(st==='mile') return `<div class="alert mile">20:00 — Chuyển sang SP2: Viên uống bổ sung canxi B
+      <div class="acts"><button class="primary" data-act="mileDone">Xong</button><button data-act="mileSkip">Bỏ qua</button></div></div>`;
+  if(st==='mic') return '<div class="alert lost">Mất micro<small>Đồng hồ vẫn chạy. Tự nghe lại khi micro trở về.</small></div>';
+  if(st==='propose') return `<div class="alert prop">Không nghe được giọng nói<span class="sub">Đã lỗi 3 lần trong 60 giây.</span>
+      <div class="acts"><button class="primary" data-act="toFixed">Cuộn đều</button><button data-act="dismiss">Bỏ qua</button></div></div>`;
+  if(st==='hold') return '<div class="alert hint">Chạm nửa trên: lùi 1 câu<br>Chạm nửa dưới: tiến 1 câu<br>Chạm giữ: chạy tiếp</div>';
+  return '';
+}
+function ctrlContent(st){
+  if(st!=='fixed' && st!=='hold') return '';
+  return `<button class="big" data-act="slower" aria-label="Chậm hơn" ${S.wpm<=80?'disabled':''}>−</button>
+    <div class="wpm">${S.wpm}<span>từ/phút</span></div>
+    <button class="big" data-act="faster" aria-label="Nhanh hơn" ${S.wpm>=200?'disabled':''}>+</button>
+    <button data-act="toVoice">Theo giọng</button>`;
+}
+function renderLive(){
+  const st = S.st.s10;
+  const layout = S.orient;
+  const base = st==='panic' ? S.panicFrom : st;
+  const sens = SENTENCES.map((t,i) =>
+    `<p class="sen ${i<S.cur?'read':''} ${i===S.cur?'cur':''} ${i===S.cur?'marker':''}">${esc(t)}</p>`).join('');
+  const panic = PANIC[S.type].map(n =>
+    `<button data-act="panic" data-name="${n}" aria-expanded="${st==='panic'&&S.panicName===n}">${n}</button>`).join('');
+  let h = `<div class="live ${layout}">${statusBar(st,base,layout)}
+    <div class="stage" id="stage"><div class="track" id="track" style="font-size:${fsNow()}px;line-height:${S.lh};--main:${S.main}">${sens}</div></div>
+    ${warnOff(base)?'<div class="warnoff" id="warnoff" role="status">Cảnh báo từ cấm đang tắt</div>':''}
+    <div class="ctrl" id="ctrl">${ctrlContent(st)}</div>
+    <div class="panic" id="panicbar">${panic}</div>
+    <div class="slot" id="slot">${slotContent(st)}</div>`;
+  if(st==='red') h += `<div class="redframe ${noAnim?'':(S.realtime?'once':'flash')}"></div>`;
+  if(st==='panic') h += `<div class="sheet" id="sheet"><div class="head"><span class="ttl">${esc(S.panicName)}</span><span class="src">Mẫu hệ thống (nội dung giả)</span></div>
+      <div class="body">${esc(PANIC_TEXT[S.panicName])}</div>
+      <button data-act="closePanic">Đóng — quay lại câu đang đọc</button></div>`;
+  if(st==='ended') h += `<div class="ended">Đã kết thúc phiên<small>Tiếp theo là màn S11 Báo cáo (chưa có trong bản xem thử).</small>
+      <button data-act="restart">Xem lại màn đang live</button></div>`;
+  if(S.zone) h += `<div class="zoneline" id="zoneline"><span>đáy vùng đọc</span></div>`;
+  h += '</div>';
+  $('screen').innerHTML = h;
+  placeLive();
+  if(S.holdStart!==null) showHold();
+}
+/* đặt vị trí theo kích thước thật của các vùng */
+function placeLive(){
+  const [W,H] = size();
+  const stage = $('stage'), slot = $('slot'), track = $('track');
+  const third = Math.round(H/3);
+  const left = stage.offsetLeft, right = W - stage.offsetLeft - stage.offsetWidth;
+
+  /* câu đang đọc luôn bắt đầu ở cùng một chỗ, sát đỉnh vùng chữ */
+  const cur = track.querySelector('.cur');
+  const lead = S.orient==='port' ? 8 : 12;
+  const y = lead - cur.offsetTop;   /* câu vừa đọc cuộn khuất hẳn (U3) */
+
+  /* cảnh báo nằm dưới cả ranh 1/3 lẫn đáy câu đang đọc (U6) */
+  slot.style.left = left+'px'; slot.style.right = right+'px';
+  const floor = stage.offsetTop + stage.offsetHeight - 8;
+  const under = Math.max(third, stage.offsetTop + lead + cur.offsetHeight) + 6;
+  slot.style.top = Math.max(third+6, Math.min(under, floor - slot.offsetHeight))+'px';
+  const sheet = $('sheet');
+  if(sheet){
+    sheet.style.left = left+'px'; sheet.style.right = right+'px';
+    sheet.style.top = Math.min(under, Math.round(H*.45))+'px';
+    const warn = $('warnoff');
+    sheet.style.bottom = (warn ? H - warn.offsetTop : (isLand()?0:$('panicbar').offsetHeight))+'px';
+  }
+  const z = $('zoneline'); if(z) z.style.top = third+'px';
+
+  const flip = S.mirror ? ' scaleX(-1)' : '';
+  if(lastY!==null && lastY!==y && !noAnim){
+    track.style.transform = `translateY(${lastY}px)${flip}`;
+    void track.offsetHeight;
+    track.classList.add('anim');
+  }
+  track.style.transform = `translateY(${y}px)${flip}`;
+  lastY = y;
+}
+function step(d){
+  S.cur = Math.min(SENTENCES.length-1, Math.max(0, S.cur+d));
+  renderLive(); scheduleScroll();
+}
+/* cuộn đều: mỗi câu ở lại (số từ × 60 / WPM) giây */
+function scheduleScroll(){
+  clearTimeout(autoTimer);
+  if(freeze || S.screen!=='s10') return;
+  const st = S.st.s10;
+  if(st==='fixed'){
+    const words = SENTENCES[S.cur].trim().split(/\s+/).length;
+    autoTimer = setTimeout(()=>{ if(S.cur<SENTENCES.length-1) step(1); }, words*60000/S.wpm);
+  } else if(st==='normal' && S.sim && !S.paused){
+    autoTimer = setTimeout(()=>{ if(S.cur<SENTENCES.length-1) step(1); else {S.sim=false; renderNote();} }, 2500);
+  }
+}
+
+/* ---- giữ 1 giây để kết thúc (U2) ---- */
+function showHold(){
+  const btn = $('endbtn'), slot = $('slot');
+  if(!btn || !slot) return;
+  const done = Math.round(performance.now() - S.holdStart);
+  btn.style.setProperty('--d', `-${done}ms`);
+  btn.classList.add('holding');
+  if(!$('holdbox')) slot.insertAdjacentHTML('afterbegin', `<div class="alert holdbox" id="holdbox" role="status">Đang giữ để kết thúc phiên…
+    <span class="sub">Thả tay để huỷ.</span><span class="prog"><i style="animation-delay:-${done}ms"></i></span></div>`);
+}
+function startHold(){
+  if(S.holdStart!==null) return;
+  S.holdStart = performance.now();
+  endTimer = setTimeout(()=>{ S.holdStart = null; setState('s10','ended'); }, 1000);
+  showHold();
+}
+function cancelHold(){
+  if(S.holdStart===null) return;
+  clearTimeout(endTimer); S.holdStart = null;
+  const btn = $('endbtn'), box = $('holdbox');
+  if(btn) btn.classList.remove('holding');
+  if(box) box.remove();
+}
+
+/* ================= S09 ================= */
+function checkRow(kind, title, detail, extra){
+  const map = {ok:['✓','ok','Đạt'], bad:['!','bad','Chưa đạt'], wait:['–','mu','Chưa test'], tip:['i','mu','Gợi ý']};
+  const [ic,cls,word] = map[kind];
+  return `<div class="card check"><div class="ic ${cls}">${ic}</div><div class="h"><b>${title}</b>
+    <div class="mu"><span class="${cls}">${word}</span>${detail?' · '+detail:''}</div>${extra||''}</div></div>`;
+}
+function renderS09(){
+  const st = S.st.s09;
+  const micTest = (st==='ok'||st==='fail'||(st==='override'&&S.overrideFrom==='fail')) ? 'ok' : 'wait';
+  const lowPin = st==='fail' || (st==='override'&&S.overrideFrom==='fail');
+  let h = `<div class="app ${S.theme}"><div class="bar"><div class="h"><h3>Trước khi live</h3><div class="s">Live bán TPBVSK tối 20h</div></div></div><div class="body">`;
+  h += checkRow('ok','Quyền micro','đã cấp');
+  h += checkRow(micTest,'Test micro 5 giây', micTest==='ok'?'tín hiệu nghe rõ':(st==='testing'?'đang thu, hãy đọc một câu':'đọc một câu để đo mức tín hiệu'),
+        st==='testing' ? '<div class="meter">'+'<i></i>'.repeat(16)+'</div>'
+        : '<button class="btn" data-act="testMic" style="margin-top:8px">'+(micTest==='ok'?'Test lại':'Test micro 5 giây')+'</button>');
+  h += checkRow(lowPin?'bad':'ok','Pin ≥30% hoặc đang sạc', lowPin?'18%, không sạc':'64%', lowPin?'<div class="mu">Hãy cắm sạc trước khi live.</div>':'');
+  h += checkRow('tip','Gợi ý bật Không làm phiền','tránh cuộc gọi, thông báo chen ngang','<button class="btn" style="margin-top:8px">Mở cài đặt</button>');
+  h += checkRow('ok','Từ điển đã đồng bộ','phiên bản 12');
+  h += `</div><div class="foot"><button class="btn fill wide" data-act="start">Bắt đầu</button></div>`;
+  if(st==='override'){
+    const items = (micTest!=='ok'?['Test micro 5 giây']:[]).concat(lowPin?['Pin ≥30% hoặc đang sạc']:[]);
+    h += `<div class="scrim"><div class="dialog"><h4>Còn mục chưa đạt</h4><ul>${items.map(i=>`<li>${i}</li>`).join('')||'<li>(không có)</li>'}</ul>
+      <button class="btn fill wide" data-act="goLive">Vẫn bắt đầu</button><button class="btn wide" data-act="cancelStart">Quay lại</button></div></div>`;
+  }
+  $('screen').innerHTML = h + '</div>';
+}
+
+/* ================= S07 ================= */
+function mark(cls, id, before, after){
+  if(S.st.s07==='clean' || S.fixedMarks[id]) return after;
+  return `<button class="${cls}" data-act="openPop" data-target="${id}">${before}</button>`;
+}
+function missingCount(){ return (S.inserted || S.st.s07==='clean') ? 0 : 1; }
+function sev3Count(){ return S.st.s07==='clean' ? 0 : ['a','b'].filter(k=>!S.fixedMarks[k]).length; }
+const POPS = {
+  a:{level:'Mức 3', phrase:'cam kết khỏi 100%', sug:'hỗ trợ cải thiện, hiệu quả tùy cơ địa'},
+  b:{level:'Mức 3', phrase:'trị dứt điểm', sug:'hỗ trợ cải thiện'},
+  c:{level:'Mức 2', phrase:'tốt nhất', sug:'được nhiều khách yêu thích'},
+  d:{level:'Mức 1', phrase:'siêu rẻ', sug:'giá dễ tiếp cận'}
+};
+function renderS07(){
+  const st = S.st.s07;
+  let h = `<div class="app ${S.theme}"><div class="bar"><div class="h"><h3>Kịch bản</h3><div class="s">Live bán TPBVSK tối 20h</div></div>
+    <button class="btn">Nhập kịch bản</button></div><div class="body">`;
+  if(missingCount()) h += `<div class="card" style="border-color:var(--bad);border-width:2px"><b class="bad">Thiếu câu bắt buộc</b>
+      <div style="margin:4px 0 8px">“${MANDATORY}”</div><button class="btn fill" data-act="insert">Chèn vào Block</button></div>`;
+  const block = (name, html) => `<div class="card block"><h4><span>${name}</span><span aria-hidden="true">≡</span></h4><p>${html}</p></div>`;
+  h += block('Mở đầu','Chào mọi người đã vào phòng live của mình. Hôm nay mình có ưu đãi '+mark('m1','d','siêu rẻ','giá dễ tiếp cận')+'.');
+  h += block('Giới thiệu sản phẩm','Đây là dòng '+mark('m2','c','tốt nhất','được nhiều khách yêu thích')+' của shop. Dùng đều sẽ '+
+        mark('m3','a','cam kết khỏi 100%','hỗ trợ cải thiện, hiệu quả tùy cơ địa')+'. Nhiều người hỏi có '+
+        mark('m3','b','trị dứt điểm','hỗ trợ cải thiện')+' không.'+(S.inserted||st==='clean'?' '+MANDATORY+'.':''));
+  h += block('Chốt đơn','Bạn nào quan tâm thì bình luận số 1 giúp mình nhé. Cảm ơn mọi người.');
+  const n3 = sev3Count();
+  h += `</div><div class="foot"><div class="mu">${n3||missingCount()?`<span class="bad">${n3} chỗ mức 3 · thiếu ${missingCount()} câu bắt buộc</span>`:'Lần quét vừa rồi không đánh dấu chỗ nào.'}</div>
+    <button class="btn fill wide" data-act="startLive">Bắt đầu Live</button></div>`;
+  if(st==='popover'){
+    const p = POPS[S.popTarget];
+    h += `<div class="pop"><div><b>${p.level}: “${p.phrase}”</b></div>
+      <div><span class="k">Lý do</span>(mô tả giả — khi chạy thật lấy từ từ điển)</div>
+      <div><span class="k">Nguồn chính sách</span>(nguồn giả — bản xem thử)</div>
+      <div><span class="k">Gợi ý thay thế</span>${p.sug}</div>
+      <button data-act="replace">Thay bằng gợi ý</button><button class="ghost" data-act="closePop">Đóng</button></div>`;
+  }
+  if(st==='confirm'){
+    h += `<div class="scrim"><div class="dialog"><h4>Kịch bản còn chỗ cần xem</h4>
+      <div>Chỗ mức 3: <b>${n3}</b><br>Câu bắt buộc còn thiếu: <b>${missingCount()}</b></div>
+      <button class="btn fill wide" data-act="backEdit">Quay lại sửa</button><button class="btn wide" data-act="toCheck">Vẫn tiếp tục</button></div></div>`;
+  }
+  $('screen').innerHTML = h + '</div>';
+}
+
+/* ================= S03 ================= */
+function sessionCard(title, meta, tag, cls, action){
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b style="font-size:17px">${title}</b><span class="tag ${cls}">${tag}</span></div>
+    <div class="mu" style="margin:4px 0 10px">${meta}</div><div class="row">${action}<button class="btn">Nhân bản</button></div></div>`;
+}
+function renderS03(){
+  const st = S.st.s03;
+  let h = `<div class="app ${S.theme}"><div class="bar"><div class="h"><h3>Phiên live</h3><div class="s">Lưu trên máy này</div></div><button class="btn">Cài đặt</button></div><div class="body">`;
+  if(st==='resume') h += `<div class="card" style="border:2px solid var(--pri)"><b>Phiên đang dở</b>
+    <div>Live bán TPBVSK tối 20h · đã live 10:25</div><div class="row" style="margin-top:10px">
+    <button class="btn fill" data-act="resume">Tiếp tục phiên</button><button class="btn" data-act="declineResume">Kết thúc phiên</button></div></div>`;
+  if(st==='empty'){
+    h += `<div class="card" style="text-align:center;padding:28px 16px"><b>Chưa có phiên nào</b><div class="mu">Tạo phiên đầu tiên để soạn kịch bản và lên sóng.</div></div>`;
+  } else {
+    h += sessionCard('Live bán TPBVSK tối 20h','TikTok · Bán hàng · TPBVSK · 60 phút','Sẵn sàng','ok','<button class="btn fill" data-act="toS09">Bắt đầu</button>');
+    h += sessionCard('Chia sẻ cách chăm da mùa hanh','Facebook · Chia sẻ kiến thức · mỹ phẩm · 90 phút','Nháp','mu','<button class="btn" data-act="toS07">Soạn tiếp</button>');
+    h += sessionCard('Xả kho cuối tuần','Shopee · Bán hàng · thời trang · 120 phút','Đã live','mu','<button class="btn">Xem báo cáo</button>');
+  }
+  h += `</div><div class="foot"><button class="btn fill wide">Tạo phiên</button></div></div>`;
+  $('screen').innerHTML = h;
+}
+
+/* ================= chú thích dưới máy ================= */
+const NOTES = {
+  s10:{
+    normal:['Cỡ chữ mặc định 40sp khi dọc (48sp khi ngang). Câu đang đọc nằm sát đỉnh, trong 1/3 trên; câu vừa đọc cuộn khuất (chạm nửa trên để lùi, nửa dưới để tiến, chạm giữ để tạm dừng). Số to là thời gian đã live. Máy ngang: đồng hồ và "Kết thúc" ở cột trái. Kết thúc phải giữ 1 giây.',
+            'Nhãn chế độ "Theo giọng", vạch vàng ở câu đang đọc.'],
+    red:['Từ cấm mức 3: viền đỏ nhấp nháy 3 giây (2 lần/giây), rung 200ms, banner 5 giây kèm từ thay thế, nằm dưới vùng đọc và dưới câu đang đọc. Cùng một từ không báo lại trong 10 giây.',
+         'Cỡ chữ banner 30sp. Bản xem thử giữ viền và banner để bạn nhìn kỹ.'],
+    yellow:['Mức 2: banner vàng 3 giây, không rung. (Bản xem thử giữ banner lại.)','Cỡ chữ banner. Mức 1 không hiện gì khi đang live, chỉ ghi vào báo cáo.'],
+    remind:['Thẻ xanh dương "Nhắc: hãy nói …" ở lại tới khi nói đủ câu (≥80% âm tiết) rồi đánh ✓ và tắt sau 3 giây.','Cỡ chữ thẻ.'],
+    mile:['Đến mốc: banner lớn, âm "Ting" tùy chọn, rung; nút "Xong" / "Bỏ qua" (≥64dp).','Khung vàng, câu chữ của mốc.'],
+    propose:['ASR lỗi ≥3 lần trong 60 giây thì đề xuất cuộn đều với hai lựa chọn "Cuộn đều" và "Bỏ qua". Bỏ qua thì phiên vẫn theo giọng. Ở đây giả lập ASR đã không nghe quá 2 giây nên có dòng "Cảnh báo từ cấm đang tắt"; nghe lại được thì dòng tắt, chưa nghe lại thì dòng còn dù đã bỏ qua.','Câu chữ trên khối này.'],
+    fixed:['Cuộn đều 80–200 từ/phút, mặc định 120, bước 10. Cảnh báo từ cấm và nhắc câu bắt buộc tạm ngừng, nên có dòng cố định "Cảnh báo từ cấm đang tắt".','Dòng báo đặt ngay trên hàng điều khiển, cạnh nút "Theo giọng".'],
+    hold:['Đang cuộn đều, chạm giữ để tạm dừng và chạm giữ lần nữa để chạy tiếp; chạm nửa trên/dưới để lùi/tiến một câu. Cảnh báo từ cấm vẫn tắt.','Khung hướng dẫn chạm (SRS không yêu cầu).'],
+    mic:['Cuộc gọi hoặc mất micro: banner "Mất micro", đồng hồ vẫn chạy, tự nghe lại trong ≤2 giây. Cảnh báo từ cấm ngừng nên hiện cùng dòng báo.','Kiểu viền đỏ đứt đoạn và dòng giải thích nhỏ.'],
+    panic:['3 nút panic theo loại phiên; đóng khung thì về đúng câu đang đọc. Teleprompter đứng yên khi khung mở.','Khung mở từ dưới vùng đọc. Nội dung mẫu là giả.'],
+    ended:['Chỉ kết thúc khi giữ nút "Kết thúc" đủ 1 giây, có thanh tiến độ; thả sớm hoặc trượt ra ngoài thì không làm gì.','Câu "Đang giữ để kết thúc phiên…".']
+  },
+  s09:{
+    initial:['5 mục kiểm tra. Test micro không tự chạy, người dùng bấm.','Nhãn "Bắt đầu", "Mở cài đặt", bố cục thẻ.'],
+    testing:['Test micro 5 giây, đo mức tín hiệu.','Kiểu thanh đo mức.'],
+    ok:['Cả 5 mục xong thì bấm "Bắt đầu" để vào màn đang live.','Gợi ý Không làm phiền chỉ là nhắc, không chặn.'],
+    fail:['Pin dưới 30% và không sạc: mục chưa đạt, có gợi ý cắm sạc.','Câu chữ gợi ý.'],
+    override:['Còn mục chưa đạt: hộp xác nhận liệt kê từng mục (chưa live nên được dùng hộp thoại).','Tên hai nút "Vẫn bắt đầu" / "Quay lại" (SRS không quy định).']
+  },
+  s07:{
+    marks:['Mức 3 nền đỏ chữ trắng, mức 2 nền vàng chữ đen, mức 1 gạch chân. Thiếu câu bắt buộc thì có nút "Chèn vào Block". Đánh dấu chỉ là gợi ý, không bảo đảm gì về tuân thủ.','Dòng đếm phía trên nút "Bắt đầu Live", chỗ đặt cảnh báo thiếu câu. Chạm vào chỗ đánh dấu để thử.'],
+    popover:['Khung nhỏ có lý do, nguồn chính sách, gợi ý thay thế, nút thay 1 chạm. SRS PreCheck đặt khung này nền đen ở mọi chủ đề.','Bản xem thử đặt khung ở đáy màn thay vì cạnh chữ.'],
+    confirm:['Còn mức 3 hoặc thiếu câu bắt buộc: hộp xác nhận, cho phép tiếp tục.','Tên hai nút; nút nổi bật là "Quay lại sửa".'],
+    clean:['Không còn đánh dấu. Màn không ghi câu nào kiểu "đã tuân thủ" hay "an toàn".','Câu "Lần quét vừa rồi không đánh dấu chỗ nào." là tự chọn.']
+  },
+  s03:{
+    list:['Danh sách phiên, trạng thái nháp/sẵn sàng, nhân bản phiên.','Tên nhãn trạng thái, nút trên từng thẻ, bố cục (SRS chưa vẽ màn này).'],
+    resume:['App bị tắt giữa phiên: mở lại thì đề nghị "Tiếp tục phiên" kèm tên phiên và giờ đã live.','Tên nút từ chối "Kết thúc phiên".'],
+    empty:['Chưa có phiên.','Toàn bộ chữ của trạng thái trống.']
+  }
+};
+function renderNote(){
+  const st = S.st[S.screen];
+  const [srs, own] = NOTES[S.screen][st];
+  let h = `<p><b>${S.screen==='s10'?'Theo SRS và PROP-03':'Theo SRS'}:</b> ${srs}</p><p><b>Tự chọn / cần góp ý:</b> ${own}</p>`;
+  if(S.screen==='s10'){
+    if(st==='normal') h += `<button class="chipbtn" data-act="sim" aria-pressed="${S.sim}">${S.sim?'Dừng mô phỏng':'Chạy mô phỏng đọc theo giọng'}</button>`;
+    if(st==='red'||st==='yellow') h += '<button class="chipbtn" data-act="realtime">Phát đúng thời gian thật rồi tắt</button>';
+    if(st==='remind') h += '<button class="chipbtn" data-act="saidIt">Giả lập: đã nói đủ câu</button>';
+    if(S.dismissed && st==='normal') h += '<p>Đã bỏ qua đề xuất, phiên vẫn theo giọng (bản xem thử giả sử ASR đã nghe lại).</p>';
+    if(S.mileResult && st==='normal') h += `<p>Đã ghi mốc: ${S.mileResult}.</p>`;
+  }
+  $('note').innerHTML = h;
+}
+
+/* ================= dựng và co giãn ================= */
+function fit(){
+  const [W,H] = size();
+  const dw = W+28, dh = H+28;
+  const viewer = document.querySelector('.viewer');
+  const availW = Math.max(280, viewer.clientWidth);
+  const availH = Math.max(360, window.innerHeight - 90);
+  const k = Math.min(1, availW/dw, availH/dh);
+  $('screen').style.width = W+'px'; $('screen').style.height = H+'px';
+  $('device').style.transform = `scale(${k})`;
+  $('fit').style.width = (dw*k)+'px'; $('fit').style.height = (dh*k)+'px';
+}
+function render(){
+  clearTimeout(autoTimer);
+  renderPanel();
+  fit();
+  if(S.screen==='s10') renderLive();
+  else { lastY=null; ({s09:renderS09, s07:renderS07, s03:renderS03})[S.screen](); }
+  renderNote();
+  scheduleScroll();
+}
+
+function shake(){
+  const d = $('device');
+  d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake');
+}
+function setState(screen, st){
+  clearTimeout(stepTimer);
+  if(screen!=='s10' || st==='ended') cancelHold();
+  if(st!=='normal') S.dismissed = false;
+  S.screen = screen; S.st[screen] = st;
+  if(screen==='s10'){
+    S.realtime = false; S.said = false; S.paused = false;
+    if(st!=='normal') S.sim = false;
+    if(st==='mile') S.elapsed = 1200;
+    else if(S.elapsed>=1200) S.elapsed = 754;
+  }
+  if(screen==='s09' && st==='override' && !S.overrideFrom) S.overrideFrom = 'fail';
+  if(screen==='s07' && st==='marks'){ S.fixedMarks = {}; S.inserted = false; }
+  render();
+  if(screen==='s10' && (st==='red'||st==='mile')) shake();
+  if(screen==='s09' && st==='testing' && !freeze) stepTimer = setTimeout(()=>setState('s09','ok'), 5000);
+}
+
+/* ================= thao tác ================= */
+const ACT = {
+  fsdown(){ S.fs=Math.max(24,fsNow()-4); render(); },
+  fsup(){ S.fs=Math.min(64,fsNow()+4); render(); },
+  fsreset(){ S.fs=null; render(); },
+  panic(el){ S.panicName = el.dataset.name; S.panicFrom = warnOff(S.st.s10) ? S.st.s10 : (S.st.s10==='panic'?S.panicFrom:'normal'); setState('s10','panic'); },
+  closePanic(){ setState('s10', S.panicFrom || 'normal'); },
+  mileDone(){ S.mileResult='Xong'; setState('s10','normal'); },
+  mileSkip(){ S.mileResult='Bỏ qua'; setState('s10','normal'); },
+  toFixed(){ setState('s10','fixed'); },
+  dismiss(){ S.dismissed=true; setState('s10','normal'); },
+  toVoice(){ setState('s10','normal'); },
+  slower(){ S.wpm=Math.max(80,S.wpm-10); renderLive(); scheduleScroll(); },
+  faster(){ S.wpm=Math.min(200,S.wpm+10); renderLive(); scheduleScroll(); },
+  restart(){ S.elapsed=754; S.cur=2; setState('s10','normal'); },
+  sim(){ S.sim=!S.sim; if(S.sim && S.cur>=SENTENCES.length-1) S.cur=0; render(); },
+  saidIt(){ S.said=true; renderLive(); clearTimeout(stepTimer); stepTimer=setTimeout(()=>setState('s10','normal'),3000); },
+  realtime(){
+    const st = S.st.s10; S.realtime = true; renderLive(); shake();
+    clearTimeout(stepTimer); stepTimer = setTimeout(()=>setState('s10','normal'), st==='red'?5000:3000);
+  },
+  testMic(){ setState('s09','testing'); },
+  start(){
+    const st = S.st.s09;
+    if(st==='ok'){ ACT.goLive(); return; }
+    S.overrideFrom = st==='fail' ? 'fail' : 'initial'; setState('s09','override');
+  },
+  cancelStart(){ setState('s09', S.overrideFrom||'initial'); },
+  goLive(){ S.elapsed=0; S.cur=0; lastY=null; setState('s10','normal'); },
+  openPop(el){ S.popTarget = el.dataset.target; S.st.s07='popover'; render(); },
+  closePop(){ S.st.s07='marks'; render(); },
+  replace(){ S.fixedMarks[S.popTarget]=true; S.st.s07='marks'; render(); },
+  insert(){ S.inserted=true; render(); },
+  startLive(){ if(sev3Count()||missingCount()) { S.st.s07='confirm'; render(); } else setState('s09','initial'); },
+  backEdit(){ S.st.s07='marks'; render(); },
+  toCheck(){ setState('s09','initial'); },
+  resume(){ S.elapsed=625; S.cur=6; lastY=null; setState('s10','normal'); },
+  declineResume(){ setState('s03','list'); },
+  toS09(){ setState('s09','initial'); },
+  toS07(){ setState('s07','marks'); }
+};
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b || b.disabled) return;
+  if(b.dataset.set){
+    const k = b.dataset.set; let v = b.dataset.val;
+    if(v==='true') v=true; else if(v==='false') v=false;
+    if(k==='screen'){ lastY=null; setState(v, S.st[v]); return; }
+    if(k==='state'){
+      if(S.screen==='s09' && v==='override') S.overrideFrom='fail';
+      setState(S.screen, v); return;
+    }
+    if(k==='lh') v=Number(v);
+    S[k]=v;
+    if(k==='orient') lastY=null;
+    render(); return;
+  }
+  if(b.id==='endbtn') return;   /* chạm một lần không kết thúc: phải giữ */
+  if(b.dataset.act && ACT[b.dataset.act]){ ACT[b.dataset.act](b); return; }
+  if(b.closest('#screen')){
+    renderNote();
+    $('note').insertAdjacentHTML('beforeend', `<p>Nút "${esc(b.textContent.trim())}" chỉ để xem: bản xem thử chưa có bước tiếp theo.</p>`);
+  }
+});
+
+/* nút kết thúc kiểu giữ, và cử chỉ trên vùng chữ */
+let holdTimer = null, press = null;
+document.addEventListener('pointerdown', e=>{
+  if(e.target.closest('#endbtn')){
+    if(e.button===0) startHold();
+    return;
+  }
+  const stage = e.target.closest('#stage');
+  if(!stage) return;
+  const r = $('screen').getBoundingClientRect();
+  press = {upper: e.clientY < r.top + r.height/2, held:false};
+  holdTimer = setTimeout(()=>{
+    press.held = true;
+    const st = S.st.s10;
+    if(st==='fixed') setState('s10','hold');
+    else if(st==='hold') setState('s10','fixed');
+    else if(st==='normal'){ S.paused=!S.paused; renderLive(); scheduleScroll(); }
+  }, 500);
+});
+function release(e){
+  clearTimeout(holdTimer);
+  cancelHold();
+  if(press){
+    const st = S.st.s10;
+    if(e.type==='pointerup' && !press.held && st!=='panic' && st!=='ended' && st!=='mic') step(press.upper?-1:1);
+    press = null;
+  }
+}
+document.addEventListener('pointerup', release);
+document.addEventListener('pointercancel', release);
+/* thả sớm, trượt ra ngoài nút hoặc rời cửa sổ thì huỷ giữ */
+document.addEventListener('pointermove', e=>{
+  const btn = $('endbtn');
+  if(S.holdStart===null || !btn) return;
+  const r = btn.getBoundingClientRect();
+  if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) cancelHold();
+});
+document.addEventListener('keydown', e=>{
+  if((e.key==='Enter'||e.key===' ') && e.target.id==='endbtn'){ e.preventDefault(); if(!e.repeat) startHold(); }
+});
+document.addEventListener('keyup', e=>{ if(e.key==='Enter'||e.key===' ') cancelHold(); });
+document.addEventListener('contextmenu', e=>{ if(e.target.closest('.live')) e.preventDefault(); });
+window.addEventListener('blur', cancelHold);
+window.addEventListener('resize', fit);
+
+/* đồng hồ */
+setInterval(()=>{
+  if(freeze || S.screen!=='s10' || S.st.s10==='ended') return;
+  S.elapsed++;
+  const a=$('elapsed'), b=$('remain');
+  if(a) a.textContent = mmss(S.elapsed);
+  if(b) b.textContent = mmss(Math.max(0,3600-S.elapsed));
+}, 1000);
+
+/* liên kết sâu: #screen=s10&state=red&orient=land ... */
+function fromHash(){
+  const q = new URLSearchParams(location.hash.slice(1));
+  ['orient','theme','type','panicName'].forEach(k=>{ if(q.has(k)) S[k]=q.get(k); });
+  if(q.has('fs')) S.fs = Math.min(64,Math.max(24,Number(q.get('fs'))||40));
+  if(q.has('zone')) S.zone = q.get('zone')==='1';
+  if(q.has('mirror')) S.mirror = q.get('mirror')==='1';
+  if(q.has('freeze')){ freeze = true; noAnim = true; }
+  const scr = SCREENS.some(x=>x[0]===q.get('screen')) ? q.get('screen') : S.screen;
+  const st = STATES[scr].some(x=>x[0]===q.get('state')) ? q.get('state') : S.st[scr];
+  lastY = null;
+  setState(scr, st);
+}
+window.addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>
