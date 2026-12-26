@@ -1,16 +1,51 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Files for the ART/Dalvik VM
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+release/
+
+# Gradle & Build outputs
+.gradle/
+**/build/
+.kotlin/
 /captures
 .externalNativeBuild
 .cxx
+
+# Local configuration (SDK path, keystores)
 local.properties
+*.jks
+*.keystore
+
+# IDE (Android Studio / IntelliJ / VS Code)
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.hprof
+*.tmp
+*.swp
+*~
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Project scratch
 /swe1_inbox_v2
